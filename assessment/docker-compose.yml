@@ -1,0 +1,79 @@
+# Docker Compose file for Spark Cluster
+# Including Jupyter Notebook Server
+
+networks:
+  spark-network:
+    driver: bridge
+    name: spark-cluster-net
+
+services:
+  spark-master:
+    image: apache/spark:3.5.0
+    container_name: spark-master
+    networks:
+      - spark-network
+    environment:
+      - SPARK_MODE=master
+    ports:
+      - "8080:8080"   # Spark Master Web UI
+      - "7077:7077"   # Spark Master RPC port
+    volumes:
+      - ./datasets:/opt/spark/data
+    entrypoint: ["/opt/spark/bin/spark-class"]
+    command: ["org.apache.spark.deploy.master.Master"]
+
+  spark-worker-1:
+    image: apache/spark:3.5.0
+    container_name: spark-worker-1
+    networks:
+      - spark-network
+    depends_on:
+      - spark-master
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_WORKER_CORES=${SPARK_WORKER_CORES:-2}     # Default to 2 cores 
+      - SPARK_WORKER_MEMORY=${SPARK_WORKER_MEMORY:-4G}  # Default to 4G memory 
+    ports:
+      - "8081:8081"   # Spark Worker Web UI
+    volumes:
+      - ./datasets:/opt/spark/data
+    entrypoint: ["/opt/spark/bin/spark-class"]
+    command: ["org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+
+  spark-worker-2:
+    image: apache/spark:3.5.0
+    container_name: spark-worker-2
+    networks:
+      - spark-network
+    depends_on:
+      - spark-master
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_WORKER_CORES=${SPARK_WORKER_CORES:-2}     # Default to 2 cores 
+      - SPARK_WORKER_MEMORY=${SPARK_WORKER_MEMORY:-4G}  # Default to 4G memory 
+    ports:
+      - "8082:8081"   # Spark Worker Web UI
+    volumes:
+      - ./datasets:/opt/spark/data
+    entrypoint: ["/opt/spark/bin/spark-class"]
+    command: ["org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+
+
+  jupyter:
+    image: jupyter/pyspark-notebook:latest
+    container_name: jupyter-spark
+    networks:
+      - spark-network
+    depends_on:
+      - spark-master
+    ports:
+      - "8888:8888"   # Jupyter Web Interface
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - JUPYTER_TOKEN=${JUPYTER_SECRET_TOKEN}  # Set a token for Jupyter access
+      - NB_USER=sparkuser                      # Changes container username 
+      - CHOWN_HOME=yes
+    volumes:
+      - ./notebooks:/opt/notebooks
+      - ./datasets:/opt/spark/data
+    command: ["start-notebook.sh", "--NotebookApp.notebook_dir=/opt"]
