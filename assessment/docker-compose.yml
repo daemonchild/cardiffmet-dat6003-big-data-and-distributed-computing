@@ -40,23 +40,23 @@ services:
     entrypoint: ["/opt/spark/bin/spark-class"]
     command: ["org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
 
-  spark-worker-2:
-    image: apache/spark:3.5.0
-    container_name: spark-worker-2
-    networks:
-      - spark-network
-    depends_on:
-      - spark-master
-    environment:
-      - SPARK_MODE=worker
-      - SPARK_WORKER_CORES=${SPARK_WORKER_CORES:-2}     # Default to 2 cores 
-      - SPARK_WORKER_MEMORY=${SPARK_WORKER_MEMORY:-4G}  # Default to 4G memory 
-    ports:
-      - "8082:8081"   # Spark Worker Web UI
-    volumes:
-      - ./datasets:/opt/spark/data
-    entrypoint: ["/opt/spark/bin/spark-class"]
-    command: ["org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+  #spark-worker-2:
+  #  image: apache/spark:3.5.0
+  #  container_name: spark-worker-2
+  #  networks:
+  #    - spark-network
+  #  depends_on:
+  #    - spark-master
+  #  environment:
+  #    - SPARK_MODE=worker
+  #    - SPARK_WORKER_CORES=${SPARK_WORKER_CORES:-2}     # Default to 2 cores 
+  #    - SPARK_WORKER_MEMORY=${SPARK_WORKER_MEMORY:-4G}  # Default to 4G memory 
+  #  ports:
+  #    - "8082:8081"   # Spark Worker Web UI
+  #  volumes:
+  #    - ./datasets:/opt/spark/data
+  #  entrypoint: ["/opt/spark/bin/spark-class"]
+ #   command: ["org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
 
 
   jupyter:
