@@ -2,3 +2,5 @@ requests
 pathlib
 colorama
 pyspark
+pandas
+numpy
