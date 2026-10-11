@@ -49,7 +49,7 @@ def check_internet (url_list = None, ssl_verify = True, debug = False) -> bool:
             # Attempt to connect to the URL with a timeout of 3 seconds
             # SSL verification can be disabled by setting 'ssl_verify' to False
             response = requests.get(_url, timeout=3, verify=ssl_verify)
-            if response.status_code == 200:
+            if str(response.status_code).startswith('2'):
                 online = True
                 if debug:
                     output_string = f'Check Internet succeeded for {_url}'

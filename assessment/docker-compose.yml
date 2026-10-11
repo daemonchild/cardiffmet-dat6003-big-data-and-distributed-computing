@@ -1,6 +1,8 @@
 # Docker Compose file for Spark Cluster
 # Including Jupyter Notebook Server
 
+# ISSUE: The /opt/spark/data directory is not writable.
+
 networks:
   spark-network:
     driver: bridge
