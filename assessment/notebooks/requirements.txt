@@ -1,6 +1,7 @@
 requests
 pathlib
 colorama
-pyspark
+matplotlib
+pyspark==4.0.4
 pandas
 numpy

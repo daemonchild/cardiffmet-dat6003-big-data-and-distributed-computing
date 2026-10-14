@@ -1,0 +1,64 @@
+docker rm -f spark-master 2>/dev/null || true
+docker run -d \
+        --name spark-master \
+        -p 7077:7077 \
+        -p 8080:8080 \
+        -v /mnt/nfs/sparkdata/DAT6003-Citibike/data:/opt/spark/data \
+        --network host \
+        --add-host sirius.daemonchild.net:10.12.0.140 \
+        --add-host sirius:10.12.0.140 \
+        -e SPARK_MASTER_HOST=10.12.0.140 \
+        -e SPARK_MASTER_PORT=7077 \
+        apache/spark:3.5.0\
+        /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+
+
+docker rm -f spark-worker 2>/dev/null || true
+docker run -d \
+    --name spark-worker \
+    -v /mnt/nfs/sparkdata/DAT6003-Citibike/data:/opt/spark/data \
+    --network host \
+    --add-host sirius.daemonchild.net:10.12.0.140 \
+    --add-host sirius:10.12.0.140 \
+    --add-host alpha-centauri.daemonchild.net:10.12.0.141 \
+    --add-host alpha-centauri:10.12.0.141 \
+    -e SPARK_MASTER_HOST=10.12.0.140 \
+    -e SPARK_MASTER_PORT=7077 \
+    -e SPARK_LOCAL_IP=10.12.0.141 \
+    apache/spark:3.5.0\
+    /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://10.12.0.140:7077
+
+
+docker rm -f spark-worker 2>/dev/null || true
+docker run -d \
+    --name spark-worker \
+    -v /mnt/nfs/sparkdata/DAT6003-Citibike/data:/opt/spark/data \
+    --network host \
+    --add-host sirius.daemonchild.net:10.12.0.140 \
+    --add-host sirius:10.12.0.140 \
+    --add-host betelgeuse.daemonchild.net:10.12.0.142\
+    --add-host betelgeuse:10.12.0.142 \
+    -e SPARK_MASTER_HOST=10.12.0.140 \
+    -e SPARK_MASTER_PORT=7077 \
+    -e SPARK_LOCAL_IP=10.12.0.142 \
+    apache/spark:3.5.0 \
+    /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://10.12.0.140:7077
+
+
+
+docker rm -f jupyter-server 2>/dev/null || true
+docker run -d \
+        --name jupyter-server \
+        -p 8888:8888 \
+        -p 4040:4040 \
+        --network host \
+        -v /mnt/nfs/sparkdata/DAT6003-Citibike/notebooks:/home/jovyan/work \
+        -v /mnt/nfs/sparkdata/DAT6003-Citibike/data:/opt/spark/data \
+        jupyter/pyspark-notebook:latest \
+        start-notebook.sh --NotebookApp.token='' --NotebookApp.password=''
+
+
+        Updated Directory: /home/jovyan/work
+
+
+        10.12.0.50:/data/SparkClusterData /mnt/nfs/sparkdata  nfs  defaults,nofail  0  0
