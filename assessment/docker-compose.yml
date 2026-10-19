@@ -62,7 +62,7 @@ services:
 
 
   jupyter:
-    image: jupyter/pyspark-notebook:latest
+    image: daemonchild/jupyter-spark:spark-3.5.0
     container_name: jupyter-spark
     networks:
       - spark-network
@@ -70,6 +70,8 @@ services:
       - spark-master
     ports:
       - "8888:8888"   # Jupyter Web Interface
+      - "4040:4040"   # Spark UI for Jupyter jobs
+      - "4041:4041"   # Spark UI for Jupyter jobs (alternate port)
     environment:
       - JUPYTER_ENABLE_LAB=yes
       - JUPYTER_TOKEN=${JUPYTER_SECRET_TOKEN}  # Set a token for Jupyter access

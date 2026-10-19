@@ -10,4 +10,4 @@
 
 from .display import print_output, list_colours, string_padding
 from .internet import check_internet, standard_header
-from .time_and_date import normalise_timestamp, get_current_utc_time, iso_to_datetime
+from .time_and_date import normalise_timestamp, get_current_utc_time, iso_to_datetime, time_a_function
