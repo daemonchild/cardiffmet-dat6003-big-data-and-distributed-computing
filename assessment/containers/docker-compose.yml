@@ -1,13 +1,18 @@
-# Docker Compose file for Spark Cluster
-# Including Jupyter Notebook Server
+#
+# Title:          Docker Compose file for Local Spark Cluster
+#                 Including Jupyter Notebook Server
+# Author:         Tom Rowan, ST20285213
+#
 
-# ISSUE: The /opt/spark/data directory is not writable.
+# Spark Version 3.5.0
 
+# Network
 networks:
   spark-network:
     driver: bridge
     name: spark-cluster-net
 
+# Container Services
 services:
   spark-master:
     image: apache/spark:3.5.0
@@ -20,10 +25,11 @@ services:
       - "8090:8080"   # Spark Master Web UI
       - "7077:7077"   # Spark Master RPC port
     volumes:
-      - ./datasets:/opt/spark/data
+      - ../datasets:/opt/spark/data
     entrypoint: ["/opt/spark/bin/spark-class"]
     command: ["org.apache.spark.deploy.master.Master"]
 
+  # Spark Worker Nodes
   spark-worker-1:
     image: apache/spark:3.5.0
     container_name: spark-worker-1
@@ -33,12 +39,12 @@ services:
       - spark-master
     environment:
       - SPARK_MODE=worker
-      - SPARK_WORKER_CORES=${SPARK_WORKER_CORES:-2}     # Default to 2 cores 
-      - SPARK_WORKER_MEMORY=${SPARK_WORKER_MEMORY:-4G}  # Default to 4G memory 
+      - SPARK_WORKER_CORES=${SPARK_WORKER_CORES:-4}     # Default to 4 cores 
+      - SPARK_WORKER_MEMORY=${SPARK_WORKER_MEMORY:-8G}  # Default to 8G memory 
     ports:
       - "8081:8081"   # Spark Worker Web UI
     volumes:
-      - ./datasets:/opt/spark/data
+      - ../datasets:/opt/spark/data
     entrypoint: ["/opt/spark/bin/spark-class"]
     command: ["org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
 
@@ -61,6 +67,7 @@ services:
  #   command: ["org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
 
 
+# Jupyter Notebook and Spark Driver Container
   jupyter:
     image: daemonchild/jupyter-spark:spark-3.5.0
     container_name: jupyter-spark
@@ -75,9 +82,7 @@ services:
     environment:
       - JUPYTER_ENABLE_LAB=yes
       - JUPYTER_TOKEN=${JUPYTER_SECRET_TOKEN}  # Set a token for Jupyter access
-      - NB_USER=sparkuser                      # Changes container username 
-      - CHOWN_HOME=yes
     volumes:
-      - ./notebooks:/opt/notebooks
-      - ./datasets:/opt/spark/data
+      - ../notebooks:/home/jovyan/work 
+      - ../datasets:/opt/spark/data
     command: ["start-notebook.sh", "--NotebookApp.notebook_dir=/opt"]

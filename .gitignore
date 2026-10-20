@@ -6,7 +6,7 @@
 
 # The Datasets are huge
 assessment/datasets/*.zip
-assessment/datasets/*.csv
+assessment/datasets/*
 # assessment/datasets/citibike_2026_clean.parquet/*
 
 # Byte-compiled / optimized / DLL files

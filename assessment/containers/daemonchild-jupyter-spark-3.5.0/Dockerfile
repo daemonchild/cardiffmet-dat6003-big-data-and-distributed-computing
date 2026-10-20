@@ -14,10 +14,10 @@ RUN apt-get update && \
 ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 ENV PATH="$JAVA_HOME/bin:$PATH"
 
-# Switch back to the non-root jovyan user used by Jupyter
+# Switch back to the jovyan user used by Jupyter
 USER jovyan
 
-# Install the exact matching PySpark and utility packages via pip
+# Install PySpark and utility packages via pip
 RUN pip install --no-cache-dir pyspark==3.5.0 findspark
 
 # Expose Jupyter port
