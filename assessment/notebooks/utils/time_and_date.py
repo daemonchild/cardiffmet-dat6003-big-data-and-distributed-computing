@@ -1,8 +1,6 @@
 #
 # Title: Time Utility Functions
 # Author: Tom Rowan, ST20285213
-# Course: DAT6001
-# Course Tutor: Dr. Rahman
 #
 
 #
@@ -12,10 +10,11 @@
 # External imports
 from time import timezone
 from datetime import datetime, timezone
-from time import time
 
 # Internal imports
 from .display import print_output
+
+print_output("[INFO]","Importing: Time and Date Functions", delim='', colour='blue')
 
 def time_a_function(func, *args, **kwargs):
     """
@@ -27,7 +26,6 @@ def time_a_function(func, *args, **kwargs):
     elapsed_time = end_time - start_time
     print_output("[TIMER]", f"Function {func.__name__} executed in {elapsed_time:.4f} seconds", delim='', colour="blue")
     return result, elapsed_time
-
 
 def get_current_utc_time() -> str:
     """

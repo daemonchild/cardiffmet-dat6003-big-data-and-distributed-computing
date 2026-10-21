@@ -1,0 +1,442 @@
+#
+# Title: Graph Utility Functions
+# Author: Tom Rowan, ST20285213
+#
+
+# Pandas and numpy
+import pandas as pd
+import numpy as np
+
+# Matplot Lib
+import matplotlib.pyplot as plt
+from matplotlib.pyplot import figure
+import matplotlib.colors as mcolors
+
+# Seaborn Graphs
+import seaborn as sns
+
+# Internal imports
+from .display import print_output
+
+print_output("[INFO]","Importing: Graph Functions", delim='', colour='blue')
+
+#
+# Functions
+#
+
+def show_gradients(palette):
+    """
+    Visualises the gradients defined in the provided palette dictionary.
+    """
+    for key in ['cmap_one', 'cmap_two']:
+        if key in palette['figure']:
+            fig, ax = plt.subplots(figsize=(6, 1))
+            fig.subplots_adjust(bottom=0.5)
+
+            # Create gradient data
+            gradient = np.linspace(0, 1, 256).reshape(1, -1)
+            ax.imshow(gradient, aspect="auto", cmap=palette['figure'][key])
+            ax.set_axis_off()
+            plt.show()
+
+
+
+def horizontal_bar_graph(data, palette, x_label, y_label, title, **kwargs):
+    """
+    Creates a horizontal bar graph 
+    Parameters:
+    - df: pandas DataFrame containing the data
+    - graph_palette: Dictionary containing color settings for the graph.
+    
+    Returns:
+    - None: Displays the graph.
+    """
+
+    if data.empty:
+        print_output("[Warning]", "The provided data for the horizontal bar graph is empty. No graph will be generated.", colour='yellow')
+        return
+
+    # Handle kwargs for additional values
+    bar_width = kwargs.get('bar_width', 0.7)
+    colour_index = kwargs.get('colour_index', 0)
+
+    # Extract colour pool dynamically and select colour by index (safely wrapped via modulo)
+    colour_pool = list(palette['foreground'].values())
+    bar_colour = colour_pool[colour_index % len(colour_pool)]
+
+    # Create figure with the palette background
+    fig, ax = plt.subplots(figsize=(12, 6), facecolor=palette['figure']['bgcolour'])
+    ax.set_facecolor(palette['figure']['bgcolour'])
+
+    # Plot top 20 locations
+    data.plot(kind='barh', ax=ax, color=bar_colour, edgecolor='none', width=bar_width)
+
+    # Title and Labels styling
+    ax.set_title(title, fontsize=14, fontweight='bold', pad=15, color=palette['figure']['text_colour'])
+    ax.set_xlabel(x_label, fontsize=11, labelpad=10, color=palette['figure']['text_colour'])
+    ax.set_ylabel(y_label, fontsize=11, labelpad=10, color=palette['figure']['text_colour'])
+
+    # Tick formatting
+    ax.tick_params(axis='x', colors=palette['figure']['text_colour'], labelsize=10)
+    ax.tick_params(axis='y', colors=palette['figure']['text_colour'], labelsize=10)
+
+    # Spine / Border styling (cleaner look)
+    for spine in ['top', 'right']:
+        ax.spines[spine].set_visible(False)
+    for spine in ['bottom', 'left']:
+        ax.spines[spine].set_color(palette['figure']['lines'])
+        ax.spines[spine].set_alpha(0.3)
+
+    # Subtle gridlines behind the bars
+    ax.grid(axis='x', linestyle='--', alpha=0.15, color=palette['figure']['lines'])
+    ax.set_axisbelow(True)
+
+    # Add data labels with comma formatting to the end of each bar
+    for p in ax.patches:
+        width = p.get_width()
+        if width > 0:
+            # Position slightly to the right of the bar edge
+            ax.text(
+                width + (ax.get_xlim()[1] * 0.01), 
+                p.get_y() + p.get_height() / 2.0, 
+                f"{int(width):,}", 
+                va='center', 
+                ha='left', 
+                color=palette['figure']['text_colour'], 
+                fontsize=9,
+                fontweight='medium'
+            )
+
+    plt.tight_layout()
+    plt.show()
+
+
+
+
+def vertical_bar_graph(data, palette, x_label, y_label, title, **kwargs):
+    """
+    Creates a vertical bar graph.
+    """
+
+    if data.empty:
+        print_output("[Warning]", "The provided data for the horizontal bar graph is empty. No graph will be generated.", colour='yellow')
+        return
+
+    # Handle kwargs for additional values
+    bar_width = kwargs.get('bar_width', 0.7)
+    colour_index = kwargs.get('colour_index', 0)
+    label_rotation = kwargs.get('label_rotation', 45)
+
+    # Extract colour pool dynamically and select colour by index (safely wrapped via modulo)
+    colour_pool = list(palette['foreground'].values())
+    bar_colour = colour_pool[colour_index % len(colour_pool)]
+
+    # Create figure with the palette background
+    fig, ax = plt.subplots(figsize=(12, 6), facecolor=palette['figure']['bgcolour'])
+    ax.set_facecolor(palette['figure']['bgcolour'])
+
+    # Plot vertical bars
+    data.plot(kind='bar', ax=ax, color=bar_colour, edgecolor='none', width=bar_width)
+
+    # Title and Labels styling
+    ax.set_title(title, fontsize=14, fontweight='bold', pad=15, color=palette['figure']['text_colour'])
+    ax.set_xlabel(x_label, fontsize=11, labelpad=10, color=palette['figure']['text_colour'])
+    ax.set_ylabel(y_label, fontsize=11, labelpad=10, color=palette['figure']['text_colour'])
+
+    # Tick formatting (with rotation for categories)
+    ax.tick_params(axis='x', colors=palette['figure']['text_colour'], labelsize=10, rotation=label_rotation)
+    ax.tick_params(axis='y', colors=palette['figure']['text_colour'], labelsize=10)
+    plt.setp(ax.get_xticklabels(), ha='center')  # Center-align x-tick labels
+
+    # Spine / Border styling (cleaner look)
+    for spine in ['top', 'right']:
+        ax.spines[spine].set_visible(False)
+    for spine in ['bottom', 'left']:
+        ax.spines[spine].set_color(palette['figure']['lines'])
+        ax.spines[spine].set_alpha(0.3)
+
+    # Subtle gridlines behind the bars (horizontal grid for vertical charts)
+    ax.grid(axis='y', linestyle='--', alpha=0.15, color=palette['figure']['lines'])
+    ax.set_axisbelow(True)
+
+    # Add data labels with comma formatting above each bar
+    for p in ax.patches:
+        height = p.get_height()
+        if height > 0:
+            # Position slightly above the top of the bar
+            ax.text(
+                p.get_x() + p.get_width() / 2.0, 
+                height + (ax.get_ylim()[1] * 0.01), 
+                f"{int(height):,}", 
+                ha='center', 
+                va='bottom', 
+                color=palette['figure']['text_colour'], 
+                fontsize=9,
+                fontweight='medium'
+            )
+
+    # Expand y-axis slightly to ensure top labels fit comfortably
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.12)
+
+    plt.tight_layout()
+    plt.show()
+    
+    
+def vertical_bar_graph_multi(data, palette, x_label, y_label, title, **kwargs):
+    """
+    Creates a vertical bar graph supporting single or multi-series data.
+    """
+
+    if data.empty:
+        print_output("[Warning]", "The provided data for the vertical bar graph is empty. No graph will be generated.", colour='yellow')
+        return
+
+    # Handle kwargs for additional values
+    bar_width = kwargs.get('bar_width', 0.7)
+    colour_index = kwargs.get('colour_index', 0)
+    label_rotation = kwargs.get('label_rotation', 45)
+    show_labels = kwargs.get('show_labels', True) # Optional toggle for data labels
+
+    # Extract colour pool dynamically
+    colour_pool = list(palette['foreground'].values())
+
+    # Determine colors: Multi-series gets a list of colors, single series gets one color
+    if isinstance(data, pd.DataFrame) and data.shape[1] > 1:
+        bar_colour = [colour_pool[(colour_index + i) % len(colour_pool)] for i in range(data.shape[1])]
+    else:
+        bar_colour = colour_pool[colour_index % len(colour_pool)]
+
+    # Create figure with the palette background
+    fig, ax = plt.subplots(figsize=(12, 6), facecolor=palette['figure']['bgcolour'])
+    ax.set_facecolor(palette['figure']['bgcolour'])
+
+    # Plot vertical bars (pandas handles multi-column grouping automatically)
+    data.plot(kind='bar', ax=ax, color=bar_colour, edgecolor='none', width=bar_width)
+
+    # Title and Labels styling
+    ax.set_title(title, fontsize=14, fontweight='bold', pad=15, color=palette['figure']['text_colour'])
+    ax.set_xlabel(x_label, fontsize=11, labelpad=10, color=palette['figure']['text_colour'])
+    ax.set_ylabel(y_label, fontsize=11, labelpad=10, color=palette['figure']['text_colour'])
+
+    # Tick formatting (with rotation for categories)
+    ax.tick_params(axis='x', colors=palette['figure']['text_colour'], labelsize=10, rotation=label_rotation)
+    ax.tick_params(axis='y', colors=palette['figure']['text_colour'], labelsize=10)
+    plt.setp(ax.get_xticklabels(), ha='center')  # Center-align x-tick labels
+
+    # Spine / Border styling (cleaner look)
+    for spine in ['top', 'right']:
+        ax.spines[spine].set_visible(False)
+    for spine in ['bottom', 'left']:
+        ax.spines[spine].set_color(palette['figure']['lines'])
+        ax.spines[spine].set_alpha(0.3)
+
+    # Subtle gridlines behind the bars
+    ax.grid(axis='y', linestyle='--', alpha=0.15, color=palette['figure']['lines'])
+    ax.set_axisbelow(True)
+
+    # Style the legend if multiple series are present
+    if isinstance(data, pd.DataFrame) and data.shape[1] > 1:
+        legend = ax.legend(title="User Type", frameon=True)
+        legend.get_frame().set_facecolor(palette['figure']['bgcolour'])
+        legend.get_frame().set_edgecolor(palette['figure']['lines'])
+        for text in legend.get_texts():
+            text.set_color(palette['figure']['text_colour'])
+        if legend.get_title():
+            legend.get_title().set_color(palette['figure']['text_colour'])
+
+    # Add data labels above each bar (skipped for multi-series with many bars to avoid visual clutter)
+    if show_labels and (not isinstance(data, pd.DataFrame) or data.shape[1] == 1):
+        for p in ax.patches:
+            height = p.get_height()
+            if height > 0:
+                ax.text(
+                    p.get_x() + p.get_width() / 2.0, 
+                    height + (ax.get_ylim()[1] * 0.01), 
+                    f"{int(height):,}", 
+                    ha='center', 
+                    va='bottom', 
+                    color=palette['figure']['text_colour'], 
+                    fontsize=9,
+                    fontweight='medium'
+                )
+
+    # Expand y-axis slightly to ensure top elements fit comfortably
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.12)
+
+    plt.tight_layout()
+    plt.show()
+
+
+
+def pie_chart(data, palette, title="", **kwargs):
+    """
+    Generates a styled pie chart from a pandas Series (e.g., value_counts()).
+    Automatically extracts all available colors from the active palette dictionary.
+    """
+
+    # Handle empty data case
+    if data.empty:
+        print_output("[Warning]", "The provided data for the pie chart is empty. No chart will be generated.", colour='yellow')
+        return
+
+    # Handle kwargs for additional values
+    start_angle = kwargs.get('start_angle', 140)
+
+    # Extract labels and sizes from the Series
+    labels = data.index.tolist()
+    sizes = data.values.tolist()
+
+    # Dynamically extract all colour hex codes from the active palette's foreground dictionary
+    colour_pool = list(palette['foreground'].values())
+    
+    # Cycle colours if there are more categories than colours available in the palette
+    colours = [colour_pool[i % len(colour_pool)] for i in range(len(sizes))]
+
+    # Create figure
+    fig, ax = plt.subplots(figsize=(8, 6), facecolor=palette['figure']['bgcolour'])
+    ax.set_facecolor(palette['figure']['bgcolour'])
+
+    wedges, texts, autotexts = ax.pie(
+        sizes, 
+        labels=labels, 
+        autopct='%1.1f%%', 
+        startangle=start_angle, 
+        colors=colours,
+        textprops={'color': palette['figure']['text_colour']}
+    )
+
+    # Style text colors for dark or light mode readability
+    for text in texts:
+        text.set_color(palette['figure']['text_colour'])
+        text.set_fontsize(10)
+    for autotext in autotexts:
+        autotext.set_color(palette['figure']['text_colour'])
+        autotext.set_fontsize(9)
+        autotext.set_fontweight('bold')
+
+    if title:
+        ax.set_title(title, fontsize=14, fontweight='bold', pad=20, color=palette['figure']['text_colour'])
+
+    plt.tight_layout()
+    plt.show()
+
+
+def heatmap(data, palette, x_label, y_label, title, **kwargs):
+    """
+    Generates a heatmap of tweet activity by Day of the Week vs Hour of the Day.
+    """
+
+    if data.empty:
+        print_output("[Warning]", "The provided data for the heatmap is empty. No heatmap will be generated.", colour='yellow')
+        return
+
+    # Handle kwargs for additional values
+    cmap_choice = kwargs.get('cmap_choice', palette['figure']['cmap_one'])  # Default to the first colormap in the palette
+
+    # Create the Figure 
+    fig, ax = plt.subplots(figsize=(14, 6), facecolor=palette['figure']['bgcolour'])
+    ax.set_facecolor(palette['figure']['bgcolour'])
+
+    # Draw the heatmap using a clean sequential colormap (or a custom gradient from your palette)
+    sns.heatmap(
+        data, 
+        ax=ax, 
+        cmap=cmap_choice,              
+        cbar_kws={'label': x_label, 'orientation': 'vertical'}, 
+        linewidths=0.5, 
+        linecolor=palette['figure']['bgcolour']
+    )
+
+    # Title and Labels styling
+    ax.set_title(title, fontsize=14, fontweight='bold', pad=15, color=palette['figure']['text_colour'])
+    ax.set_xlabel(x_label, fontsize=11, labelpad=10, color=palette['figure']['text_colour'])
+    ax.set_ylabel(y_label, fontsize=11, labelpad=10, color=palette['figure']['text_colour'])
+
+    # Tick formatting
+    ax.tick_params(axis='x', colors=palette['figure']['text_colour'], labelsize=10)
+    ax.tick_params(axis='y', colors=palette['figure']['text_colour'], labelsize=10, rotation=0)
+
+    # Colorbar text styling
+    cbar = ax.collections[0].colorbar
+    cbar.ax.yaxis.set_tick_params(color=palette['figure']['text_colour'])
+    plt.setp(cbar.ax.yaxis.get_ticklabels(), color=palette['figure']['text_colour'])
+    cbar.set_label('Tweet Count', color=palette['figure']['text_colour'])
+
+    plt.tight_layout()
+    plt.show()
+
+
+
+
+def plot_bubble_chart(data, x_col, y_col, size_col, colour_col, palette, title, x_label, y_label, **kwargs):
+    """
+    Creates a generalized bubble chart matching the active scientific dark mode aesthetic.
+    
+    Parameters:
+    - data: pandas DataFrame containing the aggregated variables
+    - x_col: column name for the x-axis (e.g., 'Launch Year' or 'Hour_of_Day')
+    - y_col: column name for the categorical y-axis (e.g., 'Type')
+    - size_col: column name controlling bubble sizing
+    - color_col: column name controlling bubble color mapping
+    - palette: Dictionary containing color settings for the graph
+    - title: Graph title
+    - x_label: Label for the x-axis
+    - y_label: Label for the y-axis
+    
+    Returns:
+    - None: Displays the graph.
+    """
+
+    # Handle kwargs for additional values
+    cmap_choice = kwargs.get('cmap_choice', palette['figure']['cmap_one'])  
+    bubble_scale = kwargs.get('bubble_scale', 2)  
+    cbar_label = kwargs.get('cbar_label', 'Count') 
+    label_rotation = kwargs.get('label_rotation', 45)
+
+    # Extract color properties safely from your palette dictionary
+    bg_color = palette['figure']['bgcolour']
+    text_color = palette['figure']['text_colour']
+    line_color = palette['figure']['lines']
+    
+    # Create figure with the palette background
+    fig, ax = plt.subplots(figsize=(14, 8), facecolor=bg_color)
+    ax.set_facecolor(bg_color)
+
+    # Scatter plot mapping bubbles
+    scatter = ax.scatter(
+        data[x_col],
+        data[y_col],
+        s=data[size_col] * bubble_scale,      
+        alpha=0.6,
+        c=data[colour_col],
+        cmap=cmap_choice,          
+        edgecolors=line_color,
+        linewidths=0.5
+    )
+
+    # Title and Labels styling
+    ax.set_title(title, fontsize=14, fontweight='bold', pad=15, color=text_color)
+    ax.set_xlabel(x_label, fontsize=11, labelpad=10, color=text_color)
+    ax.set_ylabel(y_label, fontsize=11, labelpad=10, color=text_color)
+
+    # Tick formatting
+    ax.tick_params(axis='x', colors=text_color, labelsize=10, rotation=label_rotation)
+    ax.tick_params(axis='y', colors=text_color, labelsize=10)
+
+    # Spine styling
+    for spine in ax.spines.values():
+        spine.set_color(line_color)
+        spine.set_alpha(0.3)
+
+    # Gridlines behind bubbles
+    ax.grid(True, color=line_color, alpha=0.15, linestyle='--')
+    ax.set_axisbelow(True)
+
+    # Colorbar styling with matching text colors
+    cbar = plt.colorbar(scatter, ax=ax)
+    cbar.set_label(cbar_label, color=text_color, labelpad=10)
+    cbar.ax.yaxis.set_tick_params(color=text_color)
+    plt.setp(cbar.ax.get_yticklabels(), color=text_color)
+
+    plt.tight_layout()
+    plt.show()

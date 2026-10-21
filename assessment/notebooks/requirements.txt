@@ -6,3 +6,4 @@ seaborn
 pyspark==3.5.0  
 pandas
 numpy
+folium

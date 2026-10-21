@@ -1,8 +1,6 @@
 #
 # Title: Display Utility Functions
 # Author: Tom Rowan, ST20285213
-# Course: DAT6001
-# Course Tutor: Dr. Rahman
 #
 
 #
@@ -33,7 +31,6 @@ def print_output (str1=None, str2=None, delim=':', colour='yellow', newline=True
     print (f'{colour}{str(str1)}{delim}{Style.RESET_ALL} {str(str2)}', end='\n' if newline else '')
 
 
-
 def list_colours() -> list:
     """
     Lists all available colours in the colorama.Fore module.
@@ -59,5 +56,9 @@ def string_padding (a_string=None, length=0 ,side="right") -> str:
     else:
         # Truncate the string to the specified length
         return a_string[:length]
-    
+
+
+
+print_output("[INFO]","Importing: Display Functions", delim='', colour='blue') 
+
 

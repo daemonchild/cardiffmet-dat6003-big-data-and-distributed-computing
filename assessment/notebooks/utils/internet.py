@@ -1,8 +1,6 @@
 #
 # Title: Internet Utility Functions
 # Author: Tom Rowan, ST20285213
-# Course: DAT6001
-# Course Tutor: Dr. Rahman
 #
 
 #
@@ -15,6 +13,10 @@ from requests import exceptions
 
 # Internal imports
 from .display import print_output
+
+print_output("[INFO]","Importing: Internet Functions", delim='', colour='blue')
+
+
 
  # Custom Browser User Agent for this project
 standard_header = {
@@ -49,7 +51,7 @@ def check_internet (url_list = None, ssl_verify = True, debug = False) -> bool:
             # Attempt to connect to the URL with a timeout of 3 seconds
             # SSL verification can be disabled by setting 'ssl_verify' to False
             response = requests.get(_url, timeout=3, verify=ssl_verify)
-            if str(response.status_code).startswith('2'):
+            if response.status_code == 200:
                 online = True
                 if debug:
                     output_string = f'Check Internet succeeded for {_url}'
