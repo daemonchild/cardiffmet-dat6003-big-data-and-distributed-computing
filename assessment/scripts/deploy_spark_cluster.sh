@@ -16,7 +16,9 @@ JUPYTER_IP="10.12.0.150"
 MASTER_IP="${JUPYTER_IP}"  # Master runs on the Jupyter server node
 
 # Worker IPs array
-WORKER_IPS=("10.12.0.140" "10.12.0.141" "10.12.0.142")
+#WORKER_IPS=("10.12.0.140" "10.12.0.141" "10.12.0.142" "10.12.0.143")
+WORKER_IPS=("10.12.0.141" "10.12.0.142" "10.12.0.143")
+
 
 SPARK_VERSION="3.5.0"
 JUPYTER_IMAGE="daemonchild/jupyter-spark:spark-${SPARK_VERSION}"

@@ -59,6 +59,7 @@ def horizontal_bar_graph(data, palette, x_label, y_label, title, **kwargs):
     # Handle kwargs for additional values
     bar_width = kwargs.get('bar_width', 0.7)
     colour_index = kwargs.get('colour_index', 0)
+    file_name = kwargs.get('file_name', None)
 
     # Extract colour pool dynamically and select colour by index (safely wrapped via modulo)
     colour_pool = list(palette['foreground'].values())
@@ -107,6 +108,9 @@ def horizontal_bar_graph(data, palette, x_label, y_label, title, **kwargs):
                 fontweight='medium'
             )
 
+    if file_name:
+        plt.savefig(file_name, bbox_inches='tight', facecolor=palette['figure']['bgcolour'])
+
     plt.tight_layout()
     plt.show()
 
@@ -126,6 +130,7 @@ def vertical_bar_graph(data, palette, x_label, y_label, title, **kwargs):
     bar_width = kwargs.get('bar_width', 0.7)
     colour_index = kwargs.get('colour_index', 0)
     label_rotation = kwargs.get('label_rotation', 45)
+    file_name = kwargs.get('file_name', None)
 
     # Extract colour pool dynamically and select colour by index (safely wrapped via modulo)
     colour_pool = list(palette['foreground'].values())
@@ -178,6 +183,9 @@ def vertical_bar_graph(data, palette, x_label, y_label, title, **kwargs):
     # Expand y-axis slightly to ensure top labels fit comfortably
     ax.set_ylim(0, ax.get_ylim()[1] * 1.12)
 
+    if file_name:
+        plt.savefig(file_name, bbox_inches='tight', facecolor=palette['figure']['bgcolour'])
+
     plt.tight_layout()
     plt.show()
     
@@ -194,8 +202,10 @@ def vertical_bar_graph_multi(data, palette, x_label, y_label, title, **kwargs):
     # Handle kwargs for additional values
     bar_width = kwargs.get('bar_width', 0.7)
     colour_index = kwargs.get('colour_index', 0)
-    label_rotation = kwargs.get('label_rotation', 45)
-    show_labels = kwargs.get('show_labels', True) # Optional toggle for data labels
+    label_rotation = kwargs.get('label_rotation', 0)
+    value_label_rotation = kwargs.get('value_label_rotation', 0)
+    show_value_labels = kwargs.get('show_value_labels', True) # Optional toggle for data labels
+    file_name = kwargs.get('file_name', None)
 
     # Extract colour pool dynamically
     colour_pool = list(palette['foreground'].values())
@@ -244,8 +254,7 @@ def vertical_bar_graph_multi(data, palette, x_label, y_label, title, **kwargs):
         if legend.get_title():
             legend.get_title().set_color(palette['figure']['text_colour'])
 
-    # Add data labels above each bar (skipped for multi-series with many bars to avoid visual clutter)
-    if show_labels and (not isinstance(data, pd.DataFrame) or data.shape[1] == 1):
+    if show_value_labels:
         for p in ax.patches:
             height = p.get_height()
             if height > 0:
@@ -256,12 +265,16 @@ def vertical_bar_graph_multi(data, palette, x_label, y_label, title, **kwargs):
                     ha='center', 
                     va='bottom', 
                     color=palette['figure']['text_colour'], 
-                    fontsize=9,
-                    fontweight='medium'
+                    fontsize=7,  # Smaller font to prevent crowding
+                    fontweight='medium',
+                    rotation=value_label_rotation  # Optional: vertical text if bars are tightly packed
                 )
 
     # Expand y-axis slightly to ensure top elements fit comfortably
     ax.set_ylim(0, ax.get_ylim()[1] * 1.12)
+
+    if file_name:
+        plt.savefig(file_name, bbox_inches='tight', facecolor=palette['figure']['bgcolour'])
 
     plt.tight_layout()
     plt.show()
@@ -281,6 +294,7 @@ def pie_chart(data, palette, title="", **kwargs):
 
     # Handle kwargs for additional values
     start_angle = kwargs.get('start_angle', 140)
+    file_name = kwargs.get('file_name', None)
 
     # Extract labels and sizes from the Series
     labels = data.index.tolist()
@@ -317,6 +331,9 @@ def pie_chart(data, palette, title="", **kwargs):
     if title:
         ax.set_title(title, fontsize=14, fontweight='bold', pad=20, color=palette['figure']['text_colour'])
 
+    if file_name:
+        plt.savefig(file_name, bbox_inches='tight', facecolor=palette['figure']['bgcolour'])    
+
     plt.tight_layout()
     plt.show()
 
@@ -332,6 +349,7 @@ def heatmap(data, palette, x_label, y_label, title, **kwargs):
 
     # Handle kwargs for additional values
     cmap_choice = kwargs.get('cmap_choice', palette['figure']['cmap_one'])  # Default to the first colormap in the palette
+    file_name = kwargs.get('file_name', None)
 
     # Create the Figure 
     fig, ax = plt.subplots(figsize=(14, 6), facecolor=palette['figure']['bgcolour'])
@@ -361,6 +379,9 @@ def heatmap(data, palette, x_label, y_label, title, **kwargs):
     cbar.ax.yaxis.set_tick_params(color=palette['figure']['text_colour'])
     plt.setp(cbar.ax.yaxis.get_ticklabels(), color=palette['figure']['text_colour'])
     cbar.set_label('Tweet Count', color=palette['figure']['text_colour'])
+
+    if file_name:
+        plt.savefig(file_name, bbox_inches='tight', facecolor=palette['figure']['bgcolour'])
 
     plt.tight_layout()
     plt.show()
@@ -392,6 +413,7 @@ def plot_bubble_chart(data, x_col, y_col, size_col, colour_col, palette, title, 
     bubble_scale = kwargs.get('bubble_scale', 2)  
     cbar_label = kwargs.get('cbar_label', 'Count') 
     label_rotation = kwargs.get('label_rotation', 45)
+    file_name = kwargs.get('file_name', None)
 
     # Extract color properties safely from your palette dictionary
     bg_color = palette['figure']['bgcolour']
@@ -437,6 +459,9 @@ def plot_bubble_chart(data, x_col, y_col, size_col, colour_col, palette, title, 
     cbar.set_label(cbar_label, color=text_color, labelpad=10)
     cbar.ax.yaxis.set_tick_params(color=text_color)
     plt.setp(cbar.ax.get_yticklabels(), color=text_color)
+
+    if file_name:
+        plt.savefig(file_name, bbox_inches='tight', facecolor=bg_color)
 
     plt.tight_layout()
     plt.show()
