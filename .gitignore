@@ -5,7 +5,6 @@
 .env
 
 # The Datasets are huge
-assessment/datasets/*.zip
 assessment/datasets/*
 # assessment/datasets/citibike_2026_clean.parquet/*
 

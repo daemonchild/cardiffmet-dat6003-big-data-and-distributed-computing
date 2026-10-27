@@ -604,6 +604,7 @@ def scatter_graph(x, y, palette, x_label, y_label, title, **kwargs):
   # Handle kwargs
   s = kwargs.get("s", 30)
   alpha = kwargs.get("alpha", 0.7)
+  zorder = kwargs.get("zorder", 2)
   colour_index = kwargs.get("colour_index", 0)
   label_rotation = kwargs.get("label_rotation", 0)
   file_name = kwargs.get("file_name", None)
@@ -637,6 +638,7 @@ def scatter_graph(x, y, palette, x_label, y_label, title, **kwargs):
           alpha=alpha,
           edgecolors="none",
           label=f"Cluster {int(cluster_id)}",
+          zorder=zorder
       )
 
     # Style the legend for discrete clusters

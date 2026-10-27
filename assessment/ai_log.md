@@ -31,4 +31,57 @@ Here is the Harvard reference for the Medium article:Reference List EntryShresth
 
 
 Prompt:
+I've got an issue.
+I created the parquet files along with all my work today, and added a git commit.
+The upload failed because the git repo is too big.
+I just updated gitignore and commited again.
+
+How can I go back to where I didn't commit the parquet files?
+
+Response:
+
+To fix this, you want to remove the parquet files and the extra commit from your Git history while **keeping your actual files intact** on your hard drive.
+
+Here are the safe steps to roll back that last commit, make sure `.gitignore` is properly respected, and leave your working directory clean:
+
+### Step 1: Soft reset to undo the commit (keeping your files)
+
+Run this command in your terminal. A `--soft` reset undoes the last commit(s) but leaves all your modified and newly added files sitting safely in your working directory:
+
+```bash
+git reset --soft HEAD~1
+
+```
+
+*(If you made more than one commit with the large files, change `HEAD~1` to however many commits you need to step back, e.g., `HEAD~2`).*
+
+### Step 2: Verify your `.gitignore` is catching the files
+
+Now that the files are unstaged, check your status to make sure Git is successfully ignoring them:
+
+```bash
+git status
+
+```
+
+You should **not** see the `.parquet` files or directories listed under "Untracked files" (or if they were previously tracked, they might show up under changes to be committed). If they are still showing up, double-check that your `.gitignore` file includes the exact folder name or extension (e.g., `*.parquet` or `best_citibike_predictions.parquet/`).
+
+### Step 3: Stage and commit cleanly
+
+Now you can re-stage your code changes and make a clean commit without the large binaries:
+
+```bash
+git add .
+git commit -m "Complete K-Means clustering and evaluation workflow"
+
+```
+
+### Step 4: Force push (if you already pushed the bad commit)
+
+If you already attempted to push the oversized repo to GitHub/GitLab before realizing it failed, your remote branch has that bad commit history. To overwrite the remote branch with your clean history, run:
+
+```bash
+git push origin <your-branch-name> --force
+
+```
 
