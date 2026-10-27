@@ -3,7 +3,7 @@ pathlib
 colorama
 matplotlib
 seaborn
-pyspark==3.5.0  
+pyspark 
 pandas
 numpy
 folium

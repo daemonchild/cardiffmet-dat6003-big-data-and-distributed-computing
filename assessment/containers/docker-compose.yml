@@ -22,7 +22,7 @@ services:
     environment:
       - SPARK_MODE=master
     ports:
-      - "8090:8080"   # Spark Master Web UI
+      - "8080:8080"   # Spark Master Web UI
       - "7077:7077"   # Spark Master RPC port
     volumes:
       - ../datasets:/opt/spark/data

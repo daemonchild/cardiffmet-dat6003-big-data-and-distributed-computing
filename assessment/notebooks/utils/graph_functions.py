@@ -465,3 +465,235 @@ def plot_bubble_chart(data, x_col, y_col, size_col, colour_col, palette, title, 
 
     plt.tight_layout()
     plt.show()
+
+
+
+def line_graph_multi(data, palette, x_label, y_label, title, **kwargs):
+  """Creates a line graph supporting single or multi-series data,
+
+  matching the project's custom visual style.
+  """
+  if isinstance(data, pd.DataFrame) and data.empty:
+    print_output(
+        "[Warning]",
+        "The provided data for the line graph is empty. No graph will be"
+        " generated.",
+        colour="yellow",
+    )
+    return
+  elif isinstance(data, pd.Series) and data.empty:
+    print_output(
+        "[Warning]",
+        "The provided data for the line graph is empty. No graph will be"
+        " generated.",
+        colour="yellow",
+    )
+    return
+
+  # Handle kwargs for custom configuration
+  linewidth = kwargs.get("linewidth", 2)
+  marker = kwargs.get("marker", "o")
+  colour_index = kwargs.get("colour_index", 0)
+  label_rotation = kwargs.get("label_rotation", 0)
+  file_name = kwargs.get("file_name", None)
+
+  colour_pool = list(palette["foreground"].values())
+
+  # Determine colors for single vs multi-series
+  if isinstance(data, pd.DataFrame) and data.shape[1] > 1:
+    line_colours = [
+        colour_pool[(colour_index + i) % len(colour_pool)]
+        for i in range(data.shape[1])
+    ]
+  else:
+    line_colours = colour_pool[colour_index % len(colour_pool)]
+
+  # Create figure with the palette background
+  fig, ax = plt.subplots(
+      figsize=(12, 6), facecolor=palette["figure"]["bgcolour"]
+  )
+  ax.set_facecolor(palette["figure"]["bgcolour"])
+
+  # Plot lines
+  if isinstance(data, pd.DataFrame):
+    data.plot(
+        kind="line",
+        ax=ax,
+        color=line_colours,
+        linewidth=linewidth,
+        marker=marker,
+    )
+  else:
+    ax.plot(
+        data.index,
+        data.values,
+        color=line_colours,
+        linewidth=linewidth,
+        marker=marker,
+    )
+
+  # Title and Labels styling
+  ax.set_title(
+      title,
+      fontsize=14,
+      fontweight="bold",
+      pad=15,
+      color=palette["figure"]["text_colour"],
+  )
+  ax.set_xlabel(
+      x_label, fontsize=11, labelpad=10, color=palette["figure"]["text_colour"]
+  )
+  ax.set_ylabel(
+      y_label, fontsize=11, labelpad=10, color=palette["figure"]["text_colour"]
+  )
+
+  # Tick formatting
+  ax.tick_params(
+      axis="x",
+      colors=palette["figure"]["text_colour"],
+      labelsize=10,
+      rotation=label_rotation,
+  )
+  ax.tick_params(
+      axis="y", colors=palette["figure"]["text_colour"], labelsize=10
+  )
+
+  # Spine / Border styling
+  for spine in ["top", "right"]:
+    ax.spines[spine].set_visible(False)
+  for spine in ["bottom", "left"]:
+    ax.spines[spine].set_color(palette["figure"]["lines"])
+    ax.spines[spine].set_alpha(0.3)
+
+  # Subtle gridlines
+  ax.grid(
+      axis="both", linestyle="--", alpha=0.15, color=palette["figure"]["lines"]
+  )
+  ax.set_axisbelow(True)
+
+  # Legend styling for multi-series
+  if isinstance(data, pd.DataFrame) and data.shape[1] > 1:
+    legend = ax.legend(frameon=True)
+    legend.get_frame().set_facecolor(palette["figure"]["bgcolour"])
+    legend.get_frame().set_edgecolor(palette["figure"]["lines"])
+    for text in legend.get_texts():
+      text.set_color(palette["figure"]["text_colour"])
+
+  if file_name:
+    plt.savefig(
+        file_name, bbox_inches="tight", facecolor=palette["figure"]["bgcolour"]
+    )
+
+  plt.tight_layout()
+  plt.show()
+
+def scatter_graph(x, y, palette, x_label, y_label, title, **kwargs):
+  """Creates a scatter plot matching the project's custom visual style,
+
+  supporting discrete multi-class color mapping from the foreground color pool.
+  """
+  if len(x) == 0 or len(y) == 0:
+    print_output(
+        "[Warning]",
+        "The provided data for the scatter graph is empty. No graph will be"
+        " generated.",
+        colour="yellow",
+    )
+    return
+
+  # Handle kwargs
+  s = kwargs.get("s", 30)
+  alpha = kwargs.get("alpha", 0.7)
+  colour_index = kwargs.get("colour_index", 0)
+  label_rotation = kwargs.get("label_rotation", 0)
+  file_name = kwargs.get("file_name", None)
+  c = kwargs.get("c", None)  # Optional array for cluster/category ids
+
+  # Create figure with the palette background
+  fig, ax = plt.subplots(
+      figsize=(12, 6), facecolor=palette["figure"]["bgcolour"]
+  )
+  ax.set_facecolor(palette["figure"]["bgcolour"])
+
+  # Extract colour pool list
+  colour_pool = list(palette["foreground"].values())
+
+  # Determine if plotting discrete categories or a single color
+  if c is not None:
+    import numpy as np
+
+    c_arr = np.array(c)
+    unique_clusters = np.unique(c_arr)
+
+    # Plot each cluster separately so we can assign distinct, high-contrast palette colors & legend labels
+    for i, cluster_id in enumerate(unique_clusters):
+      mask = c_arr == cluster_id
+      cluster_color = colour_pool[i % len(colour_pool)]
+      ax.scatter(
+          np.array(x)[mask],
+          np.array(y)[mask],
+          color=cluster_color,
+          s=s,
+          alpha=alpha,
+          edgecolors="none",
+          label=f"Cluster {int(cluster_id)}",
+      )
+
+    # Style the legend for discrete clusters
+    legend = ax.legend(frameon=True, title="Clusters")
+    legend.get_frame().set_facecolor(palette["figure"]["bgcolour"])
+    legend.get_frame().set_edgecolor(palette["figure"]["lines"])
+    for text in legend.get_texts():
+      text.set_color(palette["figure"]["text_colour"])
+    if legend.get_title():
+      legend.get_title().set_color(palette["figure"]["text_colour"])
+  else:
+    scatter_colour = colour_pool[colour_index % len(colour_pool)]
+    ax.scatter(x, y, color=scatter_colour, s=s, alpha=alpha, edgecolors="none")
+
+  # Title and Labels styling
+  ax.set_title(
+      title,
+      fontsize=14,
+      fontweight="bold",
+      pad=15,
+      color=palette["figure"]["text_colour"],
+  )
+  ax.set_xlabel(
+      x_label, fontsize=11, labelpad=10, color=palette["figure"]["text_colour"]
+  )
+  ax.set_ylabel(
+      y_label, fontsize=11, labelpad=10, color=palette["figure"]["text_colour"]
+  )
+
+  # Tick formatting
+  ax.tick_params(
+      axis="x",
+      colors=palette["figure"]["text_colour"],
+      labelsize=10,
+      rotation=label_rotation,
+  )
+  ax.tick_params(
+      axis="y", colors=palette["figure"]["text_colour"], labelsize=10
+  )
+
+  # Spine / Border styling
+  for spine in ["top", "right"]:
+    ax.spines[spine].set_visible(False)
+  for spine in ["bottom", "left"]:
+    ax.spines[spine].set_color(palette["figure"]["lines"])
+    ax.spines[spine].set_alpha(0.3)
+
+  # Subtle gridlines
+  ax.grid(
+      axis="both", linestyle="--", alpha=0.15, color=palette["figure"]["lines"]
+  )
+  ax.set_axisbelow(True)
+
+  if file_name:
+    plt.savefig(
+        file_name, bbox_inches="tight", facecolor=palette["figure"]["bgcolour"]
+    )
+
+  plt.tight_layout()
+  plt.show()

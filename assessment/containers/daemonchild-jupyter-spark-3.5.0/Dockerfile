@@ -17,7 +17,7 @@ ENV PATH="$JAVA_HOME/bin:$PATH"
 # Switch back to the jovyan user used by Jupyter
 USER jovyan
 
-# Install PySpark and utility packages via pip
+# Install PySpark 3.5.0 and utility packages via pip
 RUN pip install --no-cache-dir pyspark==3.5.0 findspark
 
 # Expose Jupyter port
