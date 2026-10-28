@@ -234,7 +234,7 @@ def vertical_bar_graph_multi(data, palette, x_label, y_label, title, **kwargs):
     label_rotation = kwargs.get('label_rotation', 0)
     value_label_rotation = kwargs.get('value_label_rotation', 0)
     show_value_labels = kwargs.get('show_value_labels', True) # Optional toggle for data labels
-    file_name = kwargs.get('file_name', None),
+    file_name = kwargs.get('file_name', None)
     legend_title = kwargs.get('legend_title', 'Legend')  # Optional legend title for multi-series
 
     # Extract colour pool dynamically

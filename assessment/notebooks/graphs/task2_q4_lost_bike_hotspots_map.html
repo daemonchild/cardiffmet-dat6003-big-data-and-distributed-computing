@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_dac5db960b17f97fab5d310f9db64ca0 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 1000.0px;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_dac5db960b17f97fab5d310f9db64ca0" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_dac5db960b17f97fab5d310f9db64ca0 = L.map(
+                "map_dac5db960b17f97fab5d310f9db64ca0",
+                {
+                    center: [40.7128, -74.006],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_2cb44fefa036afe67ea918b17606e826 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Europe), and the GIS User Community",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_2cb44fefa036afe67ea918b17606e826.addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+            var circle_marker_5b83fffdcc0c57fb72e7851a474df308 = L.circleMarker(
+                [40.692566, -74.015936],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 24.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_ce28a1d794ed2f5abf2008a321fbd0b7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e22515a2e0aca25140642a821e8595c5 = $(`<div id="html_e22515a2e0aca25140642a821e8595c5" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Soissons Landing<br>         <b>Lost Bikes:</b> 4<br>         <b>Fees Charged:</b> $4,800.00     </div>     </div>`)[0];
+                popup_ce28a1d794ed2f5abf2008a321fbd0b7.setContent(html_e22515a2e0aca25140642a821e8595c5);
+            
+        
+
+        circle_marker_5b83fffdcc0c57fb72e7851a474df308.bindPopup(popup_ce28a1d794ed2f5abf2008a321fbd0b7)
+        ;
+
+        
+    
+    
+            var circle_marker_8fe5a8c50e8aed264fd53d4d72dad4b3 = L.circleMarker(
+                [40.799484, -73.955613],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_d2ffbe5afb324a4f96cba265b6e89b02 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_053bc44e4b166a4926d09511badbac56 = $(`<div id="html_053bc44e4b166a4926d09511badbac56" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Central Park North & Adam Clayton Powell Blvd<br>         <b>Lost Bikes:</b> 3<br>         <b>Fees Charged:</b> $3,600.00     </div>     </div>`)[0];
+                popup_d2ffbe5afb324a4f96cba265b6e89b02.setContent(html_053bc44e4b166a4926d09511badbac56);
+            
+        
+
+        circle_marker_8fe5a8c50e8aed264fd53d4d72dad4b3.bindPopup(popup_d2ffbe5afb324a4f96cba265b6e89b02)
+        ;
+
+        
+    
+    
+            var circle_marker_9fb30bb9bb4e88380c256ec28bb7df2e = L.circleMarker(
+                [40.75640548, -73.9900262],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_03c6227e21c8e6b29e6cf3be1a6f21e8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1b5a90b32298162b45f8a6b909203e0d = $(`<div id="html_1b5a90b32298162b45f8a6b909203e0d" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> W 41 St & 8 Ave<br>         <b>Lost Bikes:</b> 3<br>         <b>Fees Charged:</b> $3,600.00     </div>     </div>`)[0];
+                popup_03c6227e21c8e6b29e6cf3be1a6f21e8.setContent(html_1b5a90b32298162b45f8a6b909203e0d);
+            
+        
+
+        circle_marker_9fb30bb9bb4e88380c256ec28bb7df2e.bindPopup(popup_03c6227e21c8e6b29e6cf3be1a6f21e8)
+        ;
+
+        
+    
+    
+            var circle_marker_7c5ab32b192169f96de6b2bfd2fca5e4 = L.circleMarker(
+                [40.78232260730881, -73.95987510681152],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_e9f8ff94cfbce0fb1453ead1ee02133b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_420a12db7cb065279918b136873605ae = $(`<div id="html_420a12db7cb065279918b136873605ae" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> 5 Ave & E 87 St<br>         <b>Lost Bikes:</b> 3<br>         <b>Fees Charged:</b> $3,600.00     </div>     </div>`)[0];
+                popup_e9f8ff94cfbce0fb1453ead1ee02133b.setContent(html_420a12db7cb065279918b136873605ae);
+            
+        
+
+        circle_marker_7c5ab32b192169f96de6b2bfd2fca5e4.bindPopup(popup_e9f8ff94cfbce0fb1453ead1ee02133b)
+        ;
+
+        
+    
+    
+            var circle_marker_972268fc22db53214881e9cd4250989c = L.circleMarker(
+                [40.73266, -73.95826],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_c3391e3fbbdf563994fbd78d2f020168 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_acf6ceb68c743ff71f652c64cd4e8669 = $(`<div id="html_acf6ceb68c743ff71f652c64cd4e8669" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Huron St & Franklin St<br>         <b>Lost Bikes:</b> 3<br>         <b>Fees Charged:</b> $3,600.00     </div>     </div>`)[0];
+                popup_c3391e3fbbdf563994fbd78d2f020168.setContent(html_acf6ceb68c743ff71f652c64cd4e8669);
+            
+        
+
+        circle_marker_972268fc22db53214881e9cd4250989c.bindPopup(popup_c3391e3fbbdf563994fbd78d2f020168)
+        ;
+
+        
+    
+    
+            var circle_marker_6d300a4deb1996c22ed9ebbbfc75d4ce = L.circleMarker(
+                [40.722055, -73.989111],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_4d9f2e4fbfdb2d2f95b27eee73968387 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ee5188cf0e981db66d5ae7f3e17005aa = $(`<div id="html_ee5188cf0e981db66d5ae7f3e17005aa" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Allen St & Stanton St<br>         <b>Lost Bikes:</b> 3<br>         <b>Fees Charged:</b> $3,600.00     </div>     </div>`)[0];
+                popup_4d9f2e4fbfdb2d2f95b27eee73968387.setContent(html_ee5188cf0e981db66d5ae7f3e17005aa);
+            
+        
+
+        circle_marker_6d300a4deb1996c22ed9ebbbfc75d4ce.bindPopup(popup_4d9f2e4fbfdb2d2f95b27eee73968387)
+        ;
+
+        
+    
+    
+            var circle_marker_e052bb6a6d4c8dbc2ee5593e7707a0d0 = L.circleMarker(
+                [40.72170005235607, -74.00238141417502],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_f8fe7cadc7386591534bed35ceccc3e9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a4efdbda8cf7e2004c03c633ed1f5b41 = $(`<div id="html_a4efdbda8cf7e2004c03c633ed1f5b41" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Grand St & Greene St<br>         <b>Lost Bikes:</b> 2<br>         <b>Fees Charged:</b> $2,400.00     </div>     </div>`)[0];
+                popup_f8fe7cadc7386591534bed35ceccc3e9.setContent(html_a4efdbda8cf7e2004c03c633ed1f5b41);
+            
+        
+
+        circle_marker_e052bb6a6d4c8dbc2ee5593e7707a0d0.bindPopup(popup_f8fe7cadc7386591534bed35ceccc3e9)
+        ;
+
+        
+    
+    
+            var circle_marker_fc186fe86a71e2306b8ac62275899ac7 = L.circleMarker(
+                [40.6849668, -73.98620772],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_dd596016731ebc71c8c921b5692add17 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_13986f11a3316bb10be7e2027dc2afc7 = $(`<div id="html_13986f11a3316bb10be7e2027dc2afc7" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Bond St & Bergen St<br>         <b>Lost Bikes:</b> 2<br>         <b>Fees Charged:</b> $2,400.00     </div>     </div>`)[0];
+                popup_dd596016731ebc71c8c921b5692add17.setContent(html_13986f11a3316bb10be7e2027dc2afc7);
+            
+        
+
+        circle_marker_fc186fe86a71e2306b8ac62275899ac7.bindPopup(popup_dd596016731ebc71c8c921b5692add17)
+        ;
+
+        
+    
+    
+            var circle_marker_bf9335533dd1d90e5ae89f1fbbce0793 = L.circleMarker(
+                [40.763189, -73.978434],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_1ac9e11be00567bfe5c270bc79c67671 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e078fe7627b7ef84f9d8195e6ff52282 = $(`<div id="html_e078fe7627b7ef84f9d8195e6ff52282" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> W 55 St & 6 Ave<br>         <b>Lost Bikes:</b> 2<br>         <b>Fees Charged:</b> $2,400.00     </div>     </div>`)[0];
+                popup_1ac9e11be00567bfe5c270bc79c67671.setContent(html_e078fe7627b7ef84f9d8195e6ff52282);
+            
+        
+
+        circle_marker_bf9335533dd1d90e5ae89f1fbbce0793.bindPopup(popup_1ac9e11be00567bfe5c270bc79c67671)
+        ;
+
+        
+    
+    
+            var circle_marker_71c4c20f055d8703bc109dbe0350a130 = L.circleMarker(
+                [40.720253, -73.957082],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_346ff2ac02ffd2ddcad698bc610481fc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_da83c612d4cbcb9942671207b4395026 = $(`<div id="html_da83c612d4cbcb9942671207b4395026" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> N 10 St & Berry St<br>         <b>Lost Bikes:</b> 2<br>         <b>Fees Charged:</b> $2,400.00     </div>     </div>`)[0];
+                popup_346ff2ac02ffd2ddcad698bc610481fc.setContent(html_da83c612d4cbcb9942671207b4395026);
+            
+        
+
+        circle_marker_71c4c20f055d8703bc109dbe0350a130.bindPopup(popup_346ff2ac02ffd2ddcad698bc610481fc)
+        ;
+
+        
+    
+    
+            var circle_marker_2bc59c7c1cd0e087e7f637a95d7d91a3 = L.circleMarker(
+                [40.68382604, -73.97632328],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_ef9e623c4cf2078bc348ca24b6028695 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a1a53ec6801463c85b8179c73603b345 = $(`<div id="html_a1a53ec6801463c85b8179c73603b345" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Atlantic Ave & Fort Greene Pl<br>         <b>Lost Bikes:</b> 2<br>         <b>Fees Charged:</b> $2,400.00     </div>     </div>`)[0];
+                popup_ef9e623c4cf2078bc348ca24b6028695.setContent(html_a1a53ec6801463c85b8179c73603b345);
+            
+        
+
+        circle_marker_2bc59c7c1cd0e087e7f637a95d7d91a3.bindPopup(popup_ef9e623c4cf2078bc348ca24b6028695)
+        ;
+
+        
+    
+    
+            var circle_marker_67c954dd1d0fdad35e57f84a8f4ed684 = L.circleMarker(
+                [40.651566, -73.972212],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_cb6df7a81ade4e6b621dbaa85268f107 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2f32ede881ccb4e54d495ef4febda61f = $(`<div id="html_2f32ede881ccb4e54d495ef4febda61f" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Park Circle & East Dr<br>         <b>Lost Bikes:</b> 2<br>         <b>Fees Charged:</b> $2,400.00     </div>     </div>`)[0];
+                popup_cb6df7a81ade4e6b621dbaa85268f107.setContent(html_2f32ede881ccb4e54d495ef4febda61f);
+            
+        
+
+        circle_marker_67c954dd1d0fdad35e57f84a8f4ed684.bindPopup(popup_cb6df7a81ade4e6b621dbaa85268f107)
+        ;
+
+        
+    
+    
+            var circle_marker_9b7825213b8007a3aeb0c9b15c61f4ae = L.circleMarker(
+                [40.73726186, -73.99238967],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_d506d09a492328a42b863dbed43e7504 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f493e54af36bd26f447fb3f995d72df6 = $(`<div id="html_f493e54af36bd26f447fb3f995d72df6" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> E 16 St & 5 Ave<br>         <b>Lost Bikes:</b> 2<br>         <b>Fees Charged:</b> $2,400.00     </div>     </div>`)[0];
+                popup_d506d09a492328a42b863dbed43e7504.setContent(html_f493e54af36bd26f447fb3f995d72df6);
+            
+        
+
+        circle_marker_9b7825213b8007a3aeb0c9b15c61f4ae.bindPopup(popup_d506d09a492328a42b863dbed43e7504)
+        ;
+
+        
+    
+    
+            var circle_marker_78fffe5ec14dfadff0dfc8c1037505e7 = L.circleMarker(
+                [40.7449067, -73.9534573],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_f07cc0bca09de09829e76cd710ae5959 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c445c118f6458ccd241ba1045caf1ef1 = $(`<div id="html_c445c118f6458ccd241ba1045caf1ef1" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Vernon Blvd & 47 Rd<br>         <b>Lost Bikes:</b> 2<br>         <b>Fees Charged:</b> $2,400.00     </div>     </div>`)[0];
+                popup_f07cc0bca09de09829e76cd710ae5959.setContent(html_c445c118f6458ccd241ba1045caf1ef1);
+            
+        
+
+        circle_marker_78fffe5ec14dfadff0dfc8c1037505e7.bindPopup(popup_f07cc0bca09de09829e76cd710ae5959)
+        ;
+
+        
+    
+    
+            var circle_marker_0a5ca5f6d78578a88092bd5fa8fc28bc = L.circleMarker(
+                [40.6938, -73.93114],
+                {"bubblingMouseEvents": true, "color": "#ED6A24", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ED6A24", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 2}
+            ).addTo(map_dac5db960b17f97fab5d310f9db64ca0);
+        
+    
+        var popup_67639fa0bf73c5cea5f8488aed557fd7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_33a4903bad2f2eb088229cc42a45896f = $(`<div id="html_33a4903bad2f2eb088229cc42a45896f" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Malcolm X Blvd & DeKalb Ave<br>         <b>Lost Bikes:</b> 2<br>         <b>Fees Charged:</b> $2,400.00     </div>     </div>`)[0];
+                popup_67639fa0bf73c5cea5f8488aed557fd7.setContent(html_33a4903bad2f2eb088229cc42a45896f);
+            
+        
+
+        circle_marker_0a5ca5f6d78578a88092bd5fa8fc28bc.bindPopup(popup_67639fa0bf73c5cea5f8488aed557fd7)
+        ;
+
+        
+    
+</script>
+</html>

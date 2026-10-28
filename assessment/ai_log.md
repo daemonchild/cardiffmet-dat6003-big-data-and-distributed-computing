@@ -159,3 +159,7 @@ Here is how you can update the label-rendering section inside your vertical_bar_
 
 [function redacted for brevity]
 
+Prompt:
+
+I've been asked to create a presentation about the spark cluster I've built. Could you help please?
+
