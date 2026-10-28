@@ -119,11 +119,11 @@ def horizontal_bar_graph(data, palette, x_label, y_label, title, **kwargs):
 
 def vertical_bar_graph(data, palette, x_label, y_label, title, **kwargs):
     """
-    Creates a vertical bar graph.
+    Creates a vertical bar graph, supporting optional column selection for x-axis labels.
     """
 
     if data.empty:
-        print_output("[Warning]", "The provided data for the horizontal bar graph is empty. No graph will be generated.", colour='yellow')
+        print_output("[Warning]", "The provided data for the vertical bar graph is empty. No graph will be generated.", colour='yellow')
         return
 
     # Handle kwargs for additional values
@@ -131,6 +131,8 @@ def vertical_bar_graph(data, palette, x_label, y_label, title, **kwargs):
     colour_index = kwargs.get('colour_index', 0)
     label_rotation = kwargs.get('label_rotation', 45)
     file_name = kwargs.get('file_name', None)
+    x_col = kwargs.get('x_col', None)  # New keyword argument for custom x-axis column
+    y_col = kwargs.get('y_col', None)  # Optional specific y-axis column if passing full DataFrame
 
     # Extract colour pool dynamically and select colour by index (safely wrapped via modulo)
     colour_pool = list(palette['foreground'].values())
@@ -140,8 +142,21 @@ def vertical_bar_graph(data, palette, x_label, y_label, title, **kwargs):
     fig, ax = plt.subplots(figsize=(12, 6), facecolor=palette['figure']['bgcolour'])
     ax.set_facecolor(palette['figure']['bgcolour'])
 
-    # Plot vertical bars
-    data.plot(kind='bar', ax=ax, color=bar_colour, edgecolor='none', width=bar_width)
+    # Plot bars based on whether an explicit x_col was specified
+    if x_col is not None and y_col is not None:
+        x_data = data[x_col]
+        y_data = data[y_col]
+        ax.bar(x_data, y_data, color=bar_colour, edgecolor='none', width=bar_width)
+        # Ensure x-ticks align with category positions if they are strings/categorical
+        ax.set_xticks(range(len(x_data)))
+        ax.set_xticklabels(x_data)
+    elif x_col is not None:
+        # If y_col isn't specified, assume the DataFrame index or remaining structure handles it, 
+        # or treat the second column as values if data has 2 columns.
+        raise ValueError("Please provide both 'x_col' and 'y_col' if plotting directly from a DataFrame column.")
+    else:
+        # Fallback to default pandas plot behavior using the index
+        data.plot(kind='bar', ax=ax, color=bar_colour, edgecolor='none', width=bar_width)
 
     # Title and Labels styling
     ax.set_title(title, fontsize=14, fontweight='bold', pad=15, color=palette['figure']['text_colour'])
@@ -164,22 +179,36 @@ def vertical_bar_graph(data, palette, x_label, y_label, title, **kwargs):
     ax.grid(axis='y', linestyle='--', alpha=0.15, color=palette['figure']['lines'])
     ax.set_axisbelow(True)
 
-    # Add data labels with comma formatting above each bar
+    # Determine if the y-axis values are floating-point or integers
+    is_float_data = False
+    if y_col is not None and y_col in data.columns:
+        is_float_data = np.issubdtype(data[y_col].dtype, np.floating)
+    else:
+        # Fallback check: see if any bar height has a non-zero decimal part
+        is_float_data = any(not float(p.get_height()).is_integer() for p in ax.patches if p.get_height() > 0)
+
+    # Add data labels with dynamic formatting above each bar
     for p in ax.patches:
         height = p.get_height()
         if height > 0:
+            # Format dynamically based on whether it's a float or integer
+            if is_float_data:
+                label_text = f"{height:.2f}"  # Keeps precision clean for floats
+            else:
+                label_text = f"{int(height):,}"  # Keeps comma separation for large integers
+
             # Position slightly above the top of the bar
             ax.text(
                 p.get_x() + p.get_width() / 2.0, 
                 height + (ax.get_ylim()[1] * 0.01), 
-                f"{int(height):,}", 
+                label_text, 
                 ha='center', 
                 va='bottom', 
                 color=palette['figure']['text_colour'], 
                 fontsize=9,
                 fontweight='medium'
             )
-
+            
     # Expand y-axis slightly to ensure top labels fit comfortably
     ax.set_ylim(0, ax.get_ylim()[1] * 1.12)
 
@@ -205,7 +234,8 @@ def vertical_bar_graph_multi(data, palette, x_label, y_label, title, **kwargs):
     label_rotation = kwargs.get('label_rotation', 0)
     value_label_rotation = kwargs.get('value_label_rotation', 0)
     show_value_labels = kwargs.get('show_value_labels', True) # Optional toggle for data labels
-    file_name = kwargs.get('file_name', None)
+    file_name = kwargs.get('file_name', None),
+    legend_title = kwargs.get('legend_title', 'Legend')  # Optional legend title for multi-series
 
     # Extract colour pool dynamically
     colour_pool = list(palette['foreground'].values())
@@ -246,7 +276,7 @@ def vertical_bar_graph_multi(data, palette, x_label, y_label, title, **kwargs):
 
     # Style the legend if multiple series are present
     if isinstance(data, pd.DataFrame) and data.shape[1] > 1:
-        legend = ax.legend(title="User Type", frameon=True)
+        legend = ax.legend(title=legend_title, frameon=True)
         legend.get_frame().set_facecolor(palette['figure']['bgcolour'])
         legend.get_frame().set_edgecolor(palette['figure']['lines'])
         for text in legend.get_texts():

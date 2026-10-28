@@ -85,3 +85,76 @@ git push origin <your-branch-name> --force
 
 ```
 
+## 28th Oct 2026
+
+Prompt:
+
+I have a dataframe that I've exported from spark using a groupby then count. It has an index, then a rideable_type column, and a count column.
+
+I have a pie_chart function that takes a series (like a df['feature'].value_counts() output.
+
+How can I convert it using numpy?
+
+Response:
+
+To convert your DataFrame into the exact Pandas Series format required by your `pie_chart` function (where the categories are the index and the counts are the values) using NumPy, you can extract the columns into NumPy arrays and construct a new Series:
+
+```python
+import numpy as np
+import pandas as pd
+
+# 1. Extract the columns into NumPy arrays
+categories = df["rideable_type"].to_numpy()
+counts = df["count"].to_numpy()
+
+# 2. Rebuild as a Pandas Series matching value_counts() structure
+series_for_pie = pd.Series(counts, index=categories)
+
+# 3. Pass it to your pie chart function
+pie_chart(series_for_pie, palette=graph_palette, title="Rideable Types Distribution")
+
+```
+
+This uses NumPy to cleanly pull the underlying data arrays and maps `rideable_type` back to the index just like a standard `.value_counts()` output.
+
+Prompt:
+
+I am trying to draw a bar graph using my function. 
+The graph x axis labels are coming from the index of the data rather the specified column. I can see that I need to add another kwargs parameter to specify which column. Can you help me modify this function?
+
+def vertical_bar_graph(data, palette, x_label, y_label, title, **kwargs):
+[redacted for brevity]
+
+Response:
+
+Here is the modified vertical_bar_graph function.
+
+We can add a x_col keyword argument (kwargs.get('x_col', None)). If you pass a specific column name to x_col, it will use that column for the x-axis categories instead of falling back to the Pandas DataFrame index. We also change from data.plot(kind='bar', ...) to standard matplotlib ax.bar(...) when x_col is provided, which gives us explicit control over the x and y data arrays.
+
+[function redacted for brevity]
+
+Prompt:
+
+The graph looks silly because there is 3.5 and a 3.7 value and the labels both say 3! This is the offending piece of code. It would be best if we could detect whether a column is a float or integer and work on that basis. For a float, perhaps assume the user set the precision?
+
+ # Position slightly above the top of the bar
+            ax.text(
+                p.get_x() + p.get_width() / 2.0, 
+                height + (ax.get_ylim()[1] * 0.01), 
+                f"{int(height):}", 
+                ha='center', 
+                va='bottom', 
+                color=palette['figure']['text_colour'], 
+                fontsize=9,
+                fontweight='medium'
+            )
+
+Response:
+
+That makes total sense—forcing int(height) truncates any decimal values, turning both 3.5 and 3.7 into a confusing duplicate 3!
+
+To fix this, we can inspect whether the source data column is floating-point or integer-like (or check if the height values have fractional components). If it's a float, we format it with a clean precision (like two decimal places or using the natural float string representation); if it's an integer, we keep the comma-separated integer formatting.
+
+Here is how you can update the label-rendering section inside your vertical_bar_graph function:
+
+[function redacted for brevity]
