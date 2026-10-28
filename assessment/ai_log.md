@@ -158,3 +158,4 @@ To fix this, we can inspect whether the source data column is floating-point or 
 Here is how you can update the label-rendering section inside your vertical_bar_graph function:
 
 [function redacted for brevity]
+
