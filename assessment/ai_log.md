@@ -1,3 +1,43 @@
+# 12 Oct 2026
+
+Prompt:
+Can we create a summary of the null values in a dataset using PySpark?
+I can't find a built in function.
+
+Response:
+To systematically audit data quality and identify missing records across your dataset, you can write a distributed PySpark routine that checks every column for null values, calculates the percentage missing, and transposes the result into a clean summary table.
+
+Here is the PySpark and Pandas snippet to generate a complete null-value audit:
+[redacted for brevity]
+
+Prompt: 
+What about this that I found on Medium. It's neater than yours.
+
+null_df = df_citibike.select([
+        count(when(col(c).isNull(), c)).alias(c) for c in df_citibike.columns
+        ])
+
+This works great, but I'd like to calculate the resultant percentage for each column.
+
+Response:
+
+That list comprehension is a very clean, idiomatic way to do it in Spark!
+
+To add the percentage for each column, you can fetch the total row count first, and then divide each null count by that total multiplied by 100.
+
+```total_rows = df_citibike.count()
+
+null_pct_df = df_citibike.select([
+    (count(when(col(c).isNull(), c)) / total_rows * 100).alias(f"{c}_null_pct") 
+    for c in df_citibike.columns
+])
+
+null_pct_df.show(truncate=False)```
+
+
+
+
+
 # 27 Oct 2026
 
 - Prompt: I'm getting this error when I'm running abig operation on my local instance of Spark. It wasn't an issue when running the code on a cluster.
