@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_dd203f91e4ee6bde1e5ec455670f7380 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 1000.0px;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_dd203f91e4ee6bde1e5ec455670f7380" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_dd203f91e4ee6bde1e5ec455670f7380 = L.map(
+                "map_dd203f91e4ee6bde1e5ec455670f7380",
+                {
+                    center: [40.7128, -74.006],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_e488490e21c02fa970e59f4dff0a4e30 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Europe), and the GIS User Community",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e488490e21c02fa970e59f4dff0a4e30.addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+            var circle_marker_6e1bc9e5d1815884326bed4df31b398b = L.circleMarker(
+                [40.7667405590595, -73.9790689945221],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 216.54, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_a2839e3b36516db1667f5d300af729c3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_61326250ae2309fe471d5fe20cef8322 = $(`<div id="html_61326250ae2309fe471d5fe20cef8322" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> 7 Ave & Central Park South<br>         <b>Round-Trip Count:</b> 10827     </div>     </div>`)[0];
+                popup_a2839e3b36516db1667f5d300af729c3.setContent(html_61326250ae2309fe471d5fe20cef8322);
+            
+        
+
+        circle_marker_6e1bc9e5d1815884326bed4df31b398b.bindPopup(popup_a2839e3b36516db1667f5d300af729c3)
+        ;
+
+        
+    
+    
+            var circle_marker_ecc3e23b3d4f16c68298615c20fbf936 = L.circleMarker(
+                [40.76590936, -73.97634151],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 210.92, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_3f3b586da2fc3ec3f955ee8e294a7482 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2f35f8f2f566f57430d5fd5debc3ab2c = $(`<div id="html_2f35f8f2f566f57430d5fd5debc3ab2c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Central Park S & 6 Ave<br>         <b>Round-Trip Count:</b> 10546     </div>     </div>`)[0];
+                popup_3f3b586da2fc3ec3f955ee8e294a7482.setContent(html_2f35f8f2f566f57430d5fd5debc3ab2c);
+            
+        
+
+        circle_marker_ecc3e23b3d4f16c68298615c20fbf936.bindPopup(popup_3f3b586da2fc3ec3f955ee8e294a7482)
+        ;
+
+        
+    
+    
+            var circle_marker_a2f3793af4b8432fbdb20f6eb6576bac = L.circleMarker(
+                [40.757284, -73.9536],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 105.58, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_4f5ef19aa7fe4e3a70acb7604f1d6387 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6e6bf971d9627f93f0b525ca1ad57a1a = $(`<div id="html_6e6bf971d9627f93f0b525ca1ad57a1a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Roosevelt Island Tramway<br>         <b>Round-Trip Count:</b> 5279     </div>     </div>`)[0];
+                popup_4f5ef19aa7fe4e3a70acb7604f1d6387.setContent(html_6e6bf971d9627f93f0b525ca1ad57a1a);
+            
+        
+
+        circle_marker_a2f3793af4b8432fbdb20f6eb6576bac.bindPopup(popup_4f5ef19aa7fe4e3a70acb7604f1d6387)
+        ;
+
+        
+    
+    
+            var circle_marker_ce636389b6010c94730270fe4b996668 = L.circleMarker(
+                [40.692566, -74.015936],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 104.76, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_685e99e8eda40081ea15442984dd84d7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_693a5ab58fe309ebd57e2544324c584a = $(`<div id="html_693a5ab58fe309ebd57e2544324c584a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Soissons Landing<br>         <b>Round-Trip Count:</b> 5238     </div>     </div>`)[0];
+                popup_685e99e8eda40081ea15442984dd84d7.setContent(html_693a5ab58fe309ebd57e2544324c584a);
+            
+        
+
+        circle_marker_ce636389b6010c94730270fe4b996668.bindPopup(popup_685e99e8eda40081ea15442984dd84d7)
+        ;
+
+        
+    
+    
+            var circle_marker_eec764379f1fd72d36b9d464e0a9d3f9 = L.circleMarker(
+                [40.77282817, -73.96685276],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 88.1, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_8bb2abd302d3c7c49b00656c5a6278f9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_152fa4c51bcf23bac87c7713840ca4aa = $(`<div id="html_152fa4c51bcf23bac87c7713840ca4aa" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> 5 Ave & E 72 St<br>         <b>Round-Trip Count:</b> 4405     </div>     </div>`)[0];
+                popup_8bb2abd302d3c7c49b00656c5a6278f9.setContent(html_152fa4c51bcf23bac87c7713840ca4aa);
+            
+        
+
+        circle_marker_eec764379f1fd72d36b9d464e0a9d3f9.bindPopup(popup_8bb2abd302d3c7c49b00656c5a6278f9)
+        ;
+
+        
+    
+    
+            var circle_marker_1a36257c3e24b0ed8129c68bbcb5eace = L.circleMarker(
+                [40.76695317, -73.98169333],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 82.0, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_662ef05d6e47872f5222a5082b98dc89 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_cd5a394af459ffd3a325371f062ce0a0 = $(`<div id="html_cd5a394af459ffd3a325371f062ce0a0" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Broadway & W 58 St<br>         <b>Round-Trip Count:</b> 4100     </div>     </div>`)[0];
+                popup_662ef05d6e47872f5222a5082b98dc89.setContent(html_cd5a394af459ffd3a325371f062ce0a0);
+            
+        
+
+        circle_marker_1a36257c3e24b0ed8129c68bbcb5eace.bindPopup(popup_662ef05d6e47872f5222a5082b98dc89)
+        ;
+
+        
+    
+    
+            var circle_marker_224df0128d7cdc582e4fc758f8810635 = L.circleMarker(
+                [40.77579376683666, -73.9762057363987],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 73.78, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_b56666ebc4ccf2e2e7dc76787a927052 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_66c3a626d1d297d791bd8fa26a9a1147 = $(`<div id="html_66c3a626d1d297d791bd8fa26a9a1147" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Central Park W & W 72 St<br>         <b>Round-Trip Count:</b> 3689     </div>     </div>`)[0];
+                popup_b56666ebc4ccf2e2e7dc76787a927052.setContent(html_66c3a626d1d297d791bd8fa26a9a1147);
+            
+        
+
+        circle_marker_224df0128d7cdc582e4fc758f8810635.bindPopup(popup_b56666ebc4ccf2e2e7dc76787a927052)
+        ;
+
+        
+    
+    
+            var circle_marker_ed402f3bf2757164580c14d1acef07df = L.circleMarker(
+                [40.78232260730881, -73.95987510681152],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 72.44, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_476008256a36171d611dc6d630229d1e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b6e1de60b49168a66ea9b40a46dd77d7 = $(`<div id="html_b6e1de60b49168a66ea9b40a46dd77d7" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> 5 Ave & E 87 St<br>         <b>Round-Trip Count:</b> 3622     </div>     </div>`)[0];
+                popup_476008256a36171d611dc6d630229d1e.setContent(html_b6e1de60b49168a66ea9b40a46dd77d7);
+            
+        
+
+        circle_marker_ed402f3bf2757164580c14d1acef07df.bindPopup(popup_476008256a36171d611dc6d630229d1e)
+        ;
+
+        
+    
+    
+            var circle_marker_cbe8dc40a704fc85fb4befe31a2e5cd5 = L.circleMarker(
+                [40.7734066, -73.97782542],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 66.12, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_99b6b182be8762624f766531640e0c1e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_14943b9e3f42563c3fae29c9e4846583 = $(`<div id="html_14943b9e3f42563c3fae29c9e4846583" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Central Park W & W 68 St<br>         <b>Round-Trip Count:</b> 3306     </div>     </div>`)[0];
+                popup_99b6b182be8762624f766531640e0c1e.setContent(html_14943b9e3f42563c3fae29c9e4846583);
+            
+        
+
+        circle_marker_cbe8dc40a704fc85fb4befe31a2e5cd5.bindPopup(popup_99b6b182be8762624f766531640e0c1e)
+        ;
+
+        
+    
+    
+            var circle_marker_c656cd7d9b5e2a9a415bcbba82bf1ac5 = L.circleMarker(
+                [40.68706579875912, -74.01675585121666],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 55.5, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_3feea2ae1be97abd42790d230e1de3a9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c9cec1a0bab260f722777d5e8a65a462 = $(`<div id="html_c9cec1a0bab260f722777d5e8a65a462" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Yankee Ferry Terminal<br>         <b>Round-Trip Count:</b> 2775     </div>     </div>`)[0];
+                popup_3feea2ae1be97abd42790d230e1de3a9.setContent(html_c9cec1a0bab260f722777d5e8a65a462);
+            
+        
+
+        circle_marker_c656cd7d9b5e2a9a415bcbba82bf1ac5.bindPopup(popup_3feea2ae1be97abd42790d230e1de3a9)
+        ;
+
+        
+    
+    
+            var circle_marker_10d97b3ea3e9cb2481b88c328ea970ca = L.circleMarker(
+                [40.6610633719006, -73.97945255041122],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 53.36, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_197654ba6dc154eba41cfda4de985127 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_af1f5d8f303ff605ebefa65677b67ec9 = $(`<div id="html_af1f5d8f303ff605ebefa65677b67ec9" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> West Drive & Prospect Park West<br>         <b>Round-Trip Count:</b> 2668     </div>     </div>`)[0];
+                popup_197654ba6dc154eba41cfda4de985127.setContent(html_af1f5d8f303ff605ebefa65677b67ec9);
+            
+        
+
+        circle_marker_10d97b3ea3e9cb2481b88c328ea970ca.bindPopup(popup_197654ba6dc154eba41cfda4de985127)
+        ;
+
+        
+    
+    
+            var circle_marker_ed7eb20546878c79bc3694b4404a926c = L.circleMarker(
+                [40.764555, -73.973473],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 53.18, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_9e27b424bc201c822f011096061310dd = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f69028aa9049096deed2269f22348efa = $(`<div id="html_f69028aa9049096deed2269f22348efa" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Central Park S & Grand Army Plaza<br>         <b>Round-Trip Count:</b> 2659     </div>     </div>`)[0];
+                popup_9e27b424bc201c822f011096061310dd.setContent(html_f69028aa9049096deed2269f22348efa);
+            
+        
+
+        circle_marker_ed7eb20546878c79bc3694b4404a926c.bindPopup(popup_9e27b424bc201c822f011096061310dd)
+        ;
+
+        
+    
+    
+            var circle_marker_f94e8f9131cc8ee65bc5fc783d6ef3a8 = L.circleMarker(
+                [40.799484, -73.955613],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 51.44, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_8af3f34b152b3e593f4e5a56c2b2796e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_466c8026dd982adb05f70f599aca4b00 = $(`<div id="html_466c8026dd982adb05f70f599aca4b00" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Central Park North & Adam Clayton Powell Blvd<br>         <b>Round-Trip Count:</b> 2572     </div>     </div>`)[0];
+                popup_8af3f34b152b3e593f4e5a56c2b2796e.setContent(html_466c8026dd982adb05f70f599aca4b00);
+            
+        
+
+        circle_marker_f94e8f9131cc8ee65bc5fc783d6ef3a8.bindPopup(popup_8af3f34b152b3e593f4e5a56c2b2796e)
+        ;
+
+        
+    
+    
+            var circle_marker_84a83d5fcfc08aa961d7a2eb45e8a9a2 = L.circleMarker(
+                [40.76087502, -74.00277668],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 48.26, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_3bff05484c10d2e03e2b0a7645ba9dd3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e8600547b37d0b1443e6fa99d447e332 = $(`<div id="html_e8600547b37d0b1443e6fa99d447e332" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> 12 Ave & W 40 St<br>         <b>Round-Trip Count:</b> 2413     </div>     </div>`)[0];
+                popup_3bff05484c10d2e03e2b0a7645ba9dd3.setContent(html_e8600547b37d0b1443e6fa99d447e332);
+            
+        
+
+        circle_marker_84a83d5fcfc08aa961d7a2eb45e8a9a2.bindPopup(popup_3bff05484c10d2e03e2b0a7645ba9dd3)
+        ;
+
+        
+    
+    
+            var circle_marker_d70cc6985d2108eb685987bed48c01a5 = L.circleMarker(
+                [40.77896784, -73.97374737],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 43.38, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_208419174c86a779aa2b353c97891f57 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ed237feda74e1df40e9af12a2c59b46a = $(`<div id="html_ed237feda74e1df40e9af12a2c59b46a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Central Park W & W 76 St<br>         <b>Round-Trip Count:</b> 2169     </div>     </div>`)[0];
+                popup_208419174c86a779aa2b353c97891f57.setContent(html_ed237feda74e1df40e9af12a2c59b46a);
+            
+        
+
+        circle_marker_d70cc6985d2108eb685987bed48c01a5.bindPopup(popup_208419174c86a779aa2b353c97891f57)
+        ;
+
+        
+    
+    
+            var circle_marker_a46b45db688b3ffbfbcbca927a7d89f5 = L.circleMarker(
+                [40.766368, -73.971518],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 41.2, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_96896cab68236a294cb5cfeb8c1b84ec = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_277620b9e414f1aa0cff15cf930c03f1 = $(`<div id="html_277620b9e414f1aa0cff15cf930c03f1" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> 5 Ave & E 63 St<br>         <b>Round-Trip Count:</b> 2060     </div>     </div>`)[0];
+                popup_96896cab68236a294cb5cfeb8c1b84ec.setContent(html_277620b9e414f1aa0cff15cf930c03f1);
+            
+        
+
+        circle_marker_a46b45db688b3ffbfbcbca927a7d89f5.bindPopup(popup_96896cab68236a294cb5cfeb8c1b84ec)
+        ;
+
+        
+    
+    
+            var circle_marker_4b2946c69182a44f90cfce0639c83983 = L.circleMarker(
+                [40.75370225419114, -73.95865201950072],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 38.74, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_455b44322b204ea2179afba5e2b2b1d7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7e45fcdb55ec32c373c0990efcf501f2 = $(`<div id="html_7e45fcdb55ec32c373c0990efcf501f2" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Southpoint Park<br>         <b>Round-Trip Count:</b> 1937     </div>     </div>`)[0];
+                popup_455b44322b204ea2179afba5e2b2b1d7.setContent(html_7e45fcdb55ec32c373c0990efcf501f2);
+            
+        
+
+        circle_marker_4b2946c69182a44f90cfce0639c83983.bindPopup(popup_455b44322b204ea2179afba5e2b2b1d7)
+        ;
+
+        
+    
+    
+            var circle_marker_3c5ff19b4c5e17302f2d9ece0a2065db = L.circleMarker(
+                [40.65485, -73.96217],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 38.58, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_7dabb971a3f4b6de2d8804348c38d437 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b031384ff550a1c82b7081dd3757c484 = $(`<div id="html_b031384ff550a1c82b7081dd3757c484" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Parkside Ave & Ocean Ave<br>         <b>Round-Trip Count:</b> 1929     </div>     </div>`)[0];
+                popup_7dabb971a3f4b6de2d8804348c38d437.setContent(html_b031384ff550a1c82b7081dd3757c484);
+            
+        
+
+        circle_marker_3c5ff19b4c5e17302f2d9ece0a2065db.bindPopup(popup_7dabb971a3f4b6de2d8804348c38d437)
+        ;
+
+        
+    
+    
+            var circle_marker_6089ce2401555052921c54c676f359f0 = L.circleMarker(
+                [40.71273266, -74.0046073],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 38.28, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_f1eabfc99fa2af6940810bb6dc6ca191 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8837123f3dc2ea5c0f28380244d4d7e6 = $(`<div id="html_8837123f3dc2ea5c0f28380244d4d7e6" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Centre St & Chambers St<br>         <b>Round-Trip Count:</b> 1914     </div>     </div>`)[0];
+                popup_f1eabfc99fa2af6940810bb6dc6ca191.setContent(html_8837123f3dc2ea5c0f28380244d4d7e6);
+            
+        
+
+        circle_marker_6089ce2401555052921c54c676f359f0.bindPopup(popup_f1eabfc99fa2af6940810bb6dc6ca191)
+        ;
+
+        
+    
+    
+            var circle_marker_8bc080d29c67e7ddb68c36e10e0dd580 = L.circleMarker(
+                [40.673134, -73.969106],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 36.9, "stroke": true, "weight": 2}
+            ).addTo(map_dd203f91e4ee6bde1e5ec455670f7380);
+        
+    
+        var popup_7657f18bb8b58a34abfe6435f91ca7c1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e6cf2d912fd371ecc17d70fd3f7c5f8e = $(`<div id="html_e6cf2d912fd371ecc17d70fd3f7c5f8e" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; font-size: 12px;">         <b>Station:</b> Plaza St East & Flatbush Ave<br>         <b>Round-Trip Count:</b> 1845     </div>     </div>`)[0];
+                popup_7657f18bb8b58a34abfe6435f91ca7c1.setContent(html_e6cf2d912fd371ecc17d70fd3f7c5f8e);
+            
+        
+
+        circle_marker_8bc080d29c67e7ddb68c36e10e0dd580.bindPopup(popup_7657f18bb8b58a34abfe6435f91ca7c1)
+        ;
+
+        
+    
+</script>
+</html>
