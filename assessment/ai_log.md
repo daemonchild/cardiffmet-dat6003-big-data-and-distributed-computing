@@ -199,7 +199,61 @@ Here is how you can update the label-rendering section inside your vertical_bar_
 
 [function redacted for brevity]
 
+# 04/11/2026
+
 Prompt:
 
-I've been asked to create a presentation about the spark cluster I've built. Could you help please?
+I have an "hour_of_the_day" feature (0-23).
+I'd like to use a sine encoding function before doing kmeans clustering to that 0 hours and 23 hour are 'close' together. Is there a built in function for this? I will also use StandardScaler afterwards.
+
+Response:
+
+There is no single built-in function in PySpark that performs cyclical sine/cosine encoding in a single step, but you can easily implement it using native Spark math functions (sf.sin, sf.cos).
+To preserve the cyclical nature of time (so hour 23 is close to hour 0), you must use both sine and cosine transformations together. If you only use sine, hours 0, 12, and 23 will end up with similar values, which confuses the clustering algorithm. Together, they map the 24-hour cycle onto a 2D circle.
+Here is the complete, scalable pipeline to encode your hour feature, apply StandardScaler, and prepare your data for KMeans.
+
+import numpy as np
+from pyspark.ml.clustering import KMeans
+from pyspark.ml.feature import StandardScaler, VectorAssembler
+from pyspark.sql import SparkSession
+from pyspark.sql import functions as sf
+
+# 1. Generate sample data (0 to 23 hours)
+spark = SparkSession.builder.appName("CyclicalEncoding").getOrCreate()
+data = [(i,) for i in range(24)]
+df = spark.createDataFrame(data, ["hour_of_the_day"])
+
+# 2. Apply Cyclical Sine and Cosine Encoding
+# Formula: 2 * pi * hour / max_val
+df_encoded = df.withColumn(
+    "hour_sin", sf.sin(2 * np.pi * sf.col("hour_of_the_day") / 24)
+).withColumn("hour_cos", sf.cos(2 * np.pi * sf.col("hour_of_the_day") / 24))
+
+# 3. Assemble encoded features into a vector for MLlib
+assembler = VectorAssembler(
+    inputCols=["hour_sin", "hour_cos"], outputCol="cyclical_features"
+)
+df_vector = assembler.transform(df_encoded)
+
+# 4. Apply StandardScaler
+scaler = StandardScaler(
+    inputCol="cyclical_features",
+    outputCol="scaled_features",
+    withStd=True,
+    withMean=True,
+)
+scaler_model = scaler.fit(df_vector)
+df_scaled = scaler_model.transform(df_vector)
+
+# 5. Fit KMeans Clustering
+kmeans = KMeans(featuresCol="scaled_features", predictionCol="cluster", k=4)
+model = kmeans.fit(df_scaled)
+result = model.transform(df_scaled)
+
+# View results showing hour 0 and 23 grouping nicely
+result.select("hour_of_the_day", "hour_sin", "hour_cos", "cluster").show(
+    24, truncate=False
+)
+
+
 
