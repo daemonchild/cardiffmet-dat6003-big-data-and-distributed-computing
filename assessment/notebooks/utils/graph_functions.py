@@ -380,6 +380,7 @@ def heatmap(data, palette, x_label, y_label, title, **kwargs):
     # Handle kwargs for additional values
     cmap_choice = kwargs.get('cmap_choice', palette['figure']['cmap_one'])  # Default to the first colormap in the palette
     file_name = kwargs.get('file_name', None)
+    count_label = kwargs.get('count_label', 'Count')  # Optional label for the colorbar
 
     # Create the Figure 
     fig, ax = plt.subplots(figsize=(14, 6), facecolor=palette['figure']['bgcolour'])
@@ -408,7 +409,7 @@ def heatmap(data, palette, x_label, y_label, title, **kwargs):
     cbar = ax.collections[0].colorbar
     cbar.ax.yaxis.set_tick_params(color=palette['figure']['text_colour'])
     plt.setp(cbar.ax.yaxis.get_ticklabels(), color=palette['figure']['text_colour'])
-    cbar.set_label('Tweet Count', color=palette['figure']['text_colour'])
+    cbar.set_label(count_label, color=palette['figure']['text_colour'])
 
     if file_name:
         plt.savefig(file_name, bbox_inches='tight', facecolor=palette['figure']['bgcolour'])
@@ -440,9 +441,9 @@ def plot_bubble_chart(data, x_col, y_col, size_col, colour_col, palette, title, 
 
     # Handle kwargs for additional values
     cmap_choice = kwargs.get('cmap_choice', palette['figure']['cmap_one'])  
-    bubble_scale = kwargs.get('bubble_scale', 2)  
+    bubble_scale = kwargs.get('bubble_scale', 0.5)  # Scale factor for bubble sizes
     cbar_label = kwargs.get('cbar_label', 'Count') 
-    label_rotation = kwargs.get('label_rotation', 45)
+    label_rotation = kwargs.get('label_rotation', 0)
     file_name = kwargs.get('file_name', None)
 
     # Extract color properties safely from your palette dictionary
@@ -474,6 +475,10 @@ def plot_bubble_chart(data, x_col, y_col, size_col, colour_col, palette, title, 
     # Tick formatting
     ax.tick_params(axis='x', colors=text_color, labelsize=10, rotation=label_rotation)
     ax.tick_params(axis='y', colors=text_color, labelsize=10)
+
+    # Add padding to y-axis limits if the categorical variable has 3 or fewer unique values to prevent overlap of bubbles with axis labels
+    if data[y_col].nunique() <= 3:
+        ax.set_ylim(-0.8, len(data[y_col].unique()) - 0.2)
 
     # Spine styling
     for spine in ax.spines.values():

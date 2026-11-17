@@ -257,3 +257,125 @@ result.select("hour_of_the_day", "hour_sin", "hour_cos", "cluster").show(
 
 
 
+17 Nov 2026
+
+Prompt:
+
+I've got this function:
+
+def process_heatmap(df_agg, index_col, columns_col, values_col, title, x_label, y_label, file_name):
+    for user_type in ['member', 'casual']:
+        # Filter for the specific user type
+        subset = df_agg[df_agg['member_casual'] == user_type]
+        
+        # Pivot the DataFrame to have days of the week as rows and hours as columns
+        pivot_df = subset.pivot(
+            index=index_col, 
+            columns=columns_col, 
+            values=values_col
+        ).fillna(0)
+        
+        # Reorder the index to match the day order (Monday to Sunday)
+        pivot_df = pivot_df.reindex([d for d in day_mapping.values() if d in pivot_df.index])
+
+        heatmap(
+            data=pivot_df,
+            palette=graph_palette,
+            x_label=x_label,
+            y_label=y_label,
+            title=f"Activity Heatmap ({user_type.capitalize()} Riders): {title}",
+            file_name=f"graphs/{file_name}_{user_type}.png"
+        )
+
+I've also got these dataframes:
+
+# Aggregate Day of Week vs Hour of Start
+df_heatmap_agg_dow_hour = df_q1.groupBy(
+    "day_of_week_start_name",
+    "hour_start",
+    "member_casual"
+).count().toPandas()
+
+# Aggregate Month vs Hour of Start
+df_heatmap_agg_month_hour = df_q1.groupBy(
+    "month_start_name",
+    "hour_start", 
+    "member_casual"
+).count().toPandas()
+
+# Aggregate Month vs Day of Week
+df_heatmap_agg_month_dow = df_q1.groupBy(
+    "month_start_name",
+    "day_of_week_start_name", 
+    "member_casual"
+).count().toPandas()
+
+I'd like a dictionary and a loop to efficiently draw these heapmaps.
+
+
+Response:
+
+You can streamline this significantly by mapping your three aggregated DataFrames to a configuration dictionary, allowing a single clean loop to handle the processing and rendering for all of them.
+
+Here is how you can set up the dictionary and loop:
+
+```python
+# 1. Define the configurations for each heatmap analysis
+heatmap_configs = {
+    "dow_hour": {
+        "df": df_heatmap_agg_dow_hour,
+        "index_col": "day_of_week_start_name",
+        "columns_col": "hour_start",
+        "values_col": "count",
+        "title": "Day of Week vs Hour",
+        "x_label": "Hour of Day",
+        "y_label": "Day of Week",
+        "file_name": "task2_q1_heatmap_dow_hour"
+    },
+    "month_hour": {
+        "df": df_heatmap_agg_month_hour,
+        "index_col": "month_start_name",
+        "columns_col": "hour_start",
+        "values_col": "count",
+        "title": "Month vs Hour",
+        "x_label": "Hour of Day",
+        "y_label": "Month",
+        "file_name": "task2_q1_heatmap_month_hour"
+    },
+    "month_dow": {
+        "df": df_heatmap_agg_month_dow,
+        "index_col": "month_start_name",
+        "columns_col": "day_of_week_start_name",
+        "values_col": "count",
+        "title": "Month vs Day of Week",
+        "x_label": "Day of Week",
+        "y_label": "Month",
+        "file_name": "task2_q1_heatmap_month_dow"
+    }
+}
+
+# 2. Iterate through the dictionary to generate all heatmaps automatically
+for config_name, cfg in heatmap_configs.items():
+    print(f"Generating heatmaps for: {cfg['title']}...")
+    
+    process_heatmap(
+        df_agg=cfg["df"],
+        index_col=cfg["index_col"],
+        columns_col=cfg["columns_col"],
+        values_col=cfg["values_col"],
+        title=cfg["title"],
+        x_label=cfg["x_label"],
+        y_label=cfg["y_label"],
+        file_name=cfg["file_name"]
+    )
+
+print("All heatmaps generated successfully!")
+
+```
+
+### Why this approach works well:
+
+* **DRY (Don't Repeat Yourself):** It eliminates repetitive calls to `process_heatmap` by centralizing parameters into a clean dictionary structure.
+* **Extensibility:** If you want to add a new heatmap later (e.g., season vs. hour), you just add a single configuration block to the dictionary without touching the execution loop.
+
+

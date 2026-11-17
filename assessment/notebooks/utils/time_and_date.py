@@ -8,7 +8,7 @@
 #
 
 # External imports
-from time import timezone
+from time import timezone, time
 from datetime import datetime, timezone
 
 # Internal imports
