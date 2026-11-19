@@ -734,3 +734,79 @@ def scatter_graph(x, y, palette, x_label, y_label, title, **kwargs):
 
   plt.tight_layout()
   plt.show()
+
+
+
+def box_plot(data, x_col, y_col, palette, x_label, y_label, title, **kwargs):
+    """
+    Creates a styled box plot matching the project's custom visual aesthetic,
+    supporting category comparison with dynamic foreground color mapping.
+    """
+    if data.empty:
+        print_output("[Warning]", "The provided data for the box plot is empty. No graph will be generated.", colour='yellow')
+        return
+
+    # Handle kwargs for additional values
+    colour_index = kwargs.get('colour_index', 0)
+    label_rotation = kwargs.get('label_rotation', 0)
+    show_fliers = kwargs.get('show_fliers', True)
+    fliersize = kwargs.get('fliersize', 2)
+    linewidth = kwargs.get('linewidth', 1.5)
+    box_width = kwargs.get('box_width', 0.5)
+    file_name = kwargs.get('file_name', None)
+
+    # Extract colour pool dynamically and map across unique categories
+    colour_pool = list(palette['foreground'].values())
+    num_categories = data[x_col].nunique()
+    box_colours = [colour_pool[(colour_index + i) % len(colour_pool)] for i in range(num_categories)]
+
+    # Create figure with the palette background
+    fig, ax = plt.subplots(figsize=(12, 6), facecolor=palette['figure']['bgcolour'])
+    ax.set_facecolor(palette['figure']['bgcolour'])
+
+    # Draw the box plot
+    sns.boxplot(
+        data=data,
+        x=x_col,
+        y=y_col,
+        hue=x_col,
+        palette=box_colours,
+        legend=False,
+        ax=ax,
+        width=box_width,
+        linewidth=linewidth,
+        showfliers=show_fliers,
+        fliersize=fliersize,
+        boxprops=dict(edgecolor=palette['figure']['text_colour']),
+        medianprops=dict(color=palette['figure']['text_colour'], linewidth=2),
+        whiskerprops=dict(color=palette['figure']['text_colour']),
+        capprops=dict(color=palette['figure']['text_colour']),
+        flierprops=dict(marker='o', markerfacecolor=palette['figure']['text_colour'], alpha=0.4, markeredgecolor='none')
+    )
+
+    # Title and Labels styling
+    ax.set_title(title, fontsize=14, fontweight='bold', pad=15, color=palette['figure']['text_colour'])
+    ax.set_xlabel(x_label, fontsize=11, labelpad=10, color=palette['figure']['text_colour'])
+    ax.set_ylabel(y_label, fontsize=11, labelpad=10, color=palette['figure']['text_colour'])
+
+    # Tick formatting
+    ax.tick_params(axis='x', colors=palette['figure']['text_colour'], labelsize=10, rotation=label_rotation)
+    ax.tick_params(axis='y', colors=palette['figure']['text_colour'], labelsize=10)
+
+    # Spine / Border styling (cleaner look)
+    for spine in ['top', 'right']:
+        ax.spines[spine].set_visible(False)
+    for spine in ['bottom', 'left']:
+        ax.spines[spine].set_color(palette['figure']['lines'])
+        ax.spines[spine].set_alpha(0.3)
+
+    # Subtle horizontal gridlines behind the boxes
+    ax.grid(axis='y', linestyle='--', alpha=0.15, color=palette['figure']['lines'])
+    ax.set_axisbelow(True)
+
+    if file_name:
+        plt.savefig(file_name, bbox_inches='tight', facecolor=palette['figure']['bgcolour'])
+
+    plt.tight_layout()
+    plt.show()
+

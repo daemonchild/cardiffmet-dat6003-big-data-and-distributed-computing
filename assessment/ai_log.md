@@ -379,3 +379,34 @@ print("All heatmaps generated successfully!")
 * **Extensibility:** If you want to add a new heatmap later (e.g., season vs. hour), you just add a single configuration block to the dictionary without touching the execution loop.
 
 
+
+18 Nov 2026:
+
+Prompt:
+
+Here is my jupyter notebook. There are many Harvard style references used through the markdown cells. I would like you to collect these together into a single Markdown cell. They should be presented alphabetically by author, and use a bullet point marker for each row (-).
+
+(attached - dat6003-big-data-citibike-pyspark.ipynb)
+
+
+Response:
+
+Here are the Harvard-style references collected from the markdown cells of your Jupyter notebook, presented alphabetically and formatted as a single Markdown cell using `-` bullet points:
+
+```markdown
+### References
+
+- **Accredian Publication (n.d.)** *EDA with PySpark.* Medium. Available at: https://accredianpublication.medium.com/eda-with-pyspark-1f29b7d1618 (Accessed: 12 October 2026).[cite: 21]
+- **Domo (2024)** *Data Never Sleeps 12.0.* Available at: https://www.domo.com/learn/infographic/data-never-sleeps-12 (Accessed: 30 October 2026).[cite: 21]
+- **GeeksforGeeks (n.d.)** *Python Size of String in Memory.* Available at: https://www.geeksforgeeks.org/python/python-size-of-string-in-memory/ (Accessed: 12 October 2026).[cite: 21]
+- **GPS.gov (n.d.)** *GPS Accuracy.* Available at: https://archive.gps.gov/systems/gps/performance/accuracy/ (Accessed: 30 October 2026).[cite: 21]
+- **NYC 311 (n.d.)** *Bike Share Program (Citi Bike) Information.* Available at: https://portal.311.nyc.gov/article/?kanumber=KA-02221 (Accessed: 27 October 2026).[cite: 21]
+- **Pandas Development Team (n.d.)** *Scaling to large datasets.* Available at: https://pandas.pydata.org/pandas-docs/stable/user_guide/scale.html (Accessed: 12 October 2026).[cite: 21]
+- **Relia, K. et al. (2018)** *Socio-spatial Self-organizing Maps: Using Social Media to Assess Relevant Geographies for Exposure to Social Processes*, Proceedings of the ACM on Human-Computer Interaction, 2(CSCW), 145. Available at: https://pmc.ncbi.nlm.nih.gov/articles/PMC6448781/ (Accessed: 16 October 2026).[cite: 21]
+- **Walks & Devour (2026)** *NYC by the numbers.* Available at: https://www.walksdevour.com/blog/nyc-by-the-numbers/ (Accessed: 3 November 2026).[cite: 21]
+- **Ward, J.S. and Barker, A. (2013)** *Undefined By Data: A Survey of Big Data Definitions.* Available at: https://www.adambarker.org/papers/bigdata_definition.pdf (Accessed: 29 October 2026).[cite: 21]
+- **Wikipedia (2026)** *Haversine formula.* Available at: https://en.wikipedia.org/wiki/Haversine_formula (Accessed: 3 November 2026).[cite: 21]
+
+
+
+```
