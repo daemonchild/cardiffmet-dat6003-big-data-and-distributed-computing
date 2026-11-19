@@ -423,3 +423,139 @@ Here is a Harvard reference for the 2nd edition co-authored by Holden Karau, Adi
 Karau, H., Polak, A. and Warren, R. (2026) *High Performance Spark: Best Practices for Scaling and Optimizing Apache Spark*. 2nd edn. O'Reilly Media.
 
 *(If you are referencing the original 2017 first edition by Holden Karau and Rachel Warren instead, let me know and I can adjust the authors, year, and edition details for you.)*
+
+
+
+Prompt:
+
+I have to provide a "git log" with my project in a markdown file.
+A log table with the following columns would be a good starting point:
+Date, Commit Message,Size
+
+Please can you write a python script to produce from a folder that contains  a .git structure?
+
+I need to use this for two projects, so make it generic and reusable please.
+
+Response:
+
+Here is a generic, reusable Python script that inspects a target Git repository and writes a Markdown table containing Date, Commit Message, and Size.
+
+Because "Size" in Git can mean a few different things, the script defaults to net line delta (+added / -deleted and net lines), while also making it easy to switch to diff byte/character size if you prefer.
+
+[script redacted for brevity]
+
+How to Run It Across Your Two Projects
+Project 1 (write to a file):
+
+Bash
+python git_log_to_md.py /path/to/project_one -o /path/to/project_one/GIT_LOG.md
+Project 2 (custom title + patch byte size instead of line counts):
+
+Bash
+python git_log_to_md.py /path/to/project_two -t "## Commit History" --size-mode diff_bytes -o /path/to/project_two/COMMIT_LOG.md
+Include timestamps instead of just YYYY-MM-DD:
+
+Bash
+python git_log_to_md.py /path/to/project_one --date-format "format:%Y-%m-%d %H:%M" -o GIT_LOG.md
+Notes on Edge Cases Handled
+No external dependencies: Uses only Python's standard library (argparse, pathlib, subprocess, sys) and calls git directly.
+
+Markdown table safety: Pipe characters (|) and line breaks inside commit messages are escaped/flattened so they don't break table columns.
+
+Binary files & initial commits: git show --numstat works cleanly even on the root commit (comparing against an empty tree) and flags binary files (- in Git's numstat) rather than crashing on int().
+
+
+Prompt:
+
+I'd like to create a PDF from my Jupyter notebook. How should I go about this on a POPOS Linux machine? I have sudo access and can install tooling as required.
+
+Response:
+
+On Pop!_OS (which is Ubuntu-based), the two cleanest ways to convert a `.ipynb` notebook into a PDF are **`nbconvert` with LaTeX (`--to pdf`)**—best for clean math/equations and traditional academic formatting—or **`nbconvert` with WebPDF (`--to webpdf`)**—best for preserving modern HTML/CSS styling and interactive-looking chart layouts without installing a massive TeX distribution.
+
+---
+
+### Option 1: Traditional LaTeX PDF (`jupyter nbconvert --to pdf`)
+
+Best if your notebook relies on LaTeX equations, clean pagination, and classic document styling.
+
+#### 1. Install the required system packages
+
+```bash
+sudo apt update
+sudo apt install -y texlive-xetex texlive-fonts-recommended texlive-plain-generic pandoc
+
+```
+
+#### 2. Ensure `nbconvert` is installed in your Python/Jupyter environment
+
+```bash
+pip install nbconvert
+
+```
+
+*(If you use a virtual environment or Conda/venv for your notebook kernel, run `pip install nbconvert` inside that same environment.)*
+
+#### 3. Convert the notebook to PDF
+
+```bash
+jupyter nbconvert --to pdf your_notebook.ipynb
+
+```
+
+* **Hide code cells (great for report-style exports):**
+```bash
+jupyter nbconvert --to pdf --no-input your_notebook.ipynb
+
+```
+
+
+* **Specify an output filename:**
+```bash
+jupyter nbconvert --to pdf your_notebook.ipynb --output report.pdf
+
+```
+
+
+
+---
+
+### Option 2: WebPDF via Headless Browser (`--to webpdf`)
+
+Best if you want to avoid multi-gigabyte TeX packages and render closer to how the notebook looks in Jupyter/VS Code.
+
+#### 1. Install `nbconvert` with the `webpdf` extra
+
+```bash
+pip install "nbconvert[webpdf]"
+
+```
+
+#### 2. Install Playwright / Chromium dependencies
+
+Depending on your setup, install Playwright's Chromium binary (and system deps if needed):
+
+```bash
+playwright install chromium
+sudo playwright install-deps chromium
+
+```
+
+#### 3. Convert to PDF
+
+```bash
+jupyter nbconvert --to webpdf your_notebook.ipynb
+
+```
+
+*(Add `--allow-chromium-download` on the first run if prompted, or `--no-input` to hide code cells.)*
+
+---
+
+### Quick Troubleshooting Tips on Pop!_OS
+
+* **Missing LaTeX packages during `--to pdf`:** If XeLaTeX complains about a missing `.sty` file (common with certain Unicode symbols or specific packages), installing `texlive-latex-extra` usually resolves it—though it is a larger download.
+* **Large or dense outputs:** Very large DataFrame printouts or high-DPI plots can cause awkward page breaks or slow compilation. Truncating wide outputs or setting `figsize` cleanly before exporting helps a lot.
+* **Notebook already executed vs. fresh run:** By default, `nbconvert` exports saved cell outputs. If you want it to re-run all cells before generating the PDF, add `--execute` (be mindful of heavy Spark/compute cells taking time).
+
+Which style fits your document better—a formal LaTeX-styled report or a browser-rendered export of your notebook outputs?

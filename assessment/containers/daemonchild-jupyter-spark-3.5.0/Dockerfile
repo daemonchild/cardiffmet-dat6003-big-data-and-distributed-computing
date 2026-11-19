@@ -1,11 +1,16 @@
+#
+# Title: Jupyter Spark 3.5.0 Dockerfile
+# Author: Tom Rowan, ST20285213
+#
+
 # Start from Jupyter's standard Python/Notebook base image with Python 3.8
 FROM jupyter/base-notebook:python-3.8
 
-# Switch to root to install system dependencies (Java)
+# Switch to root to install system dependencies
 USER root
 
 # Install OpenJDK 17
-RUN apt-get update && \
+RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
     apt-get install -y --no-install-recommends openjdk-17-jdk && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*

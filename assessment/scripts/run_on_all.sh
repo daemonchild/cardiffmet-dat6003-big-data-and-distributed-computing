@@ -1,5 +1,9 @@
 #!/bin/bash
 
+#
+# Title:  Run Command **inside containers** on All Targets
+# Author: Tom Rowan, ST20285213
+#
 
 # Configuration: (SERVER_IP CONTAINER_NAME)
 TARGETS=(
@@ -12,12 +16,13 @@ TARGETS=(
 # Make sure that authorized_keys are set up for passwordless SSH access to all servers in the TARGETS list.
 SSH_USER="localadmin"
 
-# ANSI Color Codes
+# ANSI Colour Codes
 CYAN='\033[1;36m'
 GREEN='\033[1;32m'
 YELLOW='\033[1;33m'
 RED='\033[1;31m'
-NC='\033[0m' # No Color
+MAGENTA='\033[1;35m'
+NC='\033[0m'
 
 # Check if a command was provided as an argument
 if [ -z "$1" ]; then

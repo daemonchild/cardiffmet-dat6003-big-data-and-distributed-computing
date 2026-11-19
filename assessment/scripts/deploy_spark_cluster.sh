@@ -1,24 +1,29 @@
 #!/bin/bash
 
+#
+# Title: Deploy Physical Spark Cluster and Jupyter Notebook
+# Author: Tom Rowan, ST20285213
+#
+
 # Exit immediately if a command exits with a non-zero status
 set -e
 
-# ANSI Color Codes
+# ANSI Colour Codes
 CYAN='\033[1;36m'
 GREEN='\033[1;32m'
 YELLOW='\033[1;33m'
 RED='\033[1;31m'
-NC='\033[0m' # No Color
+MAGENTA='\033[1;35m'
+NC='\033[0m'
 
 # Configuration Variables
+# Make sure that authorized_keys are set up for passwordless SSH access to all servers.
 SSH_USER="localadmin"
-JUPYTER_IP="10.12.0.150"
+JUPYTER_IP="10.44.0.10"
 MASTER_IP="${JUPYTER_IP}"  # Master runs on the Jupyter server node
 
-# Worker IPs array
-#WORKER_IPS=("10.12.0.140" "10.12.0.141" "10.12.0.142" "10.12.0.143")
-WORKER_IPS=("10.12.0.141" "10.12.0.142" "10.12.0.143")
-
+# Worker IPs
+WORKER_IPS=("10.44.0.1" "10.44.0.2" "10.44.0.3")
 
 SPARK_VERSION="3.5.0"
 JUPYTER_IMAGE="daemonchild/jupyter-spark:spark-${SPARK_VERSION}"
@@ -33,8 +38,7 @@ echo -e "${YELLOW}[INFO] Spark Version: ${SPARK_VERSION}${NC}"
 echo -e "${YELLOW}[INFO] Jupyter Image: ${JUPYTER_IMAGE}${NC}"
 echo -e "${YELLOW}[INFO] NFS Data Directory: ${NFS_DATA_DIR}${NC}"
 
-
-# Spark Master & Jupyter Server Node (Combined on 10.12.0.150)
+# Spark Master & Jupyter Server Node Combined
 echo -e "${YELLOW}[INFO] Deploying Spark Master and Jupyter on ${JUPYTER_IP}...${NC}"
 ssh ${SSH_USER}@${JUPYTER_IP} << EOF
     # Stop existing containers if present
@@ -44,8 +48,8 @@ docker run -d \
     --name spark-master \
     --network host \
     -v ${NFS_DATA_DIR}/data:/opt/spark/data \
-    -e SPARK_LOCAL_IP=10.12.0.150 \
-    -e SPARK_MASTER_HOST=10.12.0.150 \
+    -e SPARK_LOCAL_IP=${JUPYTER_IP} \
+    -e SPARK_MASTER_HOST=${JUPYTER_IP} \
     -e SPARK_MASTER_PORT=7077 \
     apache/spark:${SPARK_VERSION} \
     /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
