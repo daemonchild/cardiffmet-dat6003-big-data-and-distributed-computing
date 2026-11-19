@@ -410,3 +410,16 @@ Here are the Harvard-style references collected from the markdown cells of your 
 
 
 ```
+
+
+19 NOv 2026:
+
+- Prompt:
+
+Please can you create a Harvard reference for "High Performance Spark" by Karua, Polak etc al
+
+Here is a Harvard reference for the 2nd edition co-authored by Holden Karau, Adi Polak, and Rachel Warren (published in 2026 by O'Reilly Media):
+
+Karau, H., Polak, A. and Warren, R. (2026) *High Performance Spark: Best Practices for Scaling and Optimizing Apache Spark*. 2nd edn. O'Reilly Media.
+
+*(If you are referencing the original 2017 first edition by Holden Karau and Rachel Warren instead, let me know and I can adjust the authors, year, and edition details for you.)*
