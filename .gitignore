@@ -6,7 +6,8 @@
 
 # The Datasets are huge
 assessment/datasets/*
-# assessment/datasets/citibike_2026_clean.parquet/*
+!assessment/datasets/.gitkeep
+!assessment/datasets/kmeans/metrics.json
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

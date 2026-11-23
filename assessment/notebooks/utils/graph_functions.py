@@ -680,6 +680,12 @@ def scatter_graph(x, y, palette, x_label, y_label, title, **kwargs):
     legend = ax.legend(frameon=True, title="Clusters")
     legend.get_frame().set_facecolor(palette["figure"]["bgcolour"])
     legend.get_frame().set_edgecolor(palette["figure"]["lines"])
+
+    # Make legend markers full opacity even when scatter points use low alpha
+    handles = getattr(legend, "legend_handles", None) or getattr(legend, "legendHandles", [])
+    for handle in handles:
+      handle.set_alpha(1.0)
+
     for text in legend.get_texts():
       text.set_color(palette["figure"]["text_colour"])
     if legend.get_title():
