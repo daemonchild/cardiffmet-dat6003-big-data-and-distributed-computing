@@ -1,9 +1,15 @@
 # Git Log — cardiffmet-dat6003-big-data-and-distributed-computing
 
-
-
 | Date | Commit Message | Size |
 | :--- | :--- | ---: |
+| 2026-11-25 | Reworked Kmeans, did PCA then Kmeans again. Better results. Graphs renamed, maps replotted. | +357 lines (+234351/-233994), 18 bin |
+| 2026-11-23 | Reslected clustering features, encoded with logp, reran clustering for k 2-15, and rewrote PCA for pca_k 2-4. | +628 lines (+250251/-249623), 19 bin |
+| 2026-11-23 | Added notes on Kmeans from class. Some more work to do re PCA and Kmeans a second time. | +120 lines (+127/-7) |
+| 2026-11-23 | Changes in class from notes | +37 lines (+49/-12) |
+| 2026-11-22 | Added gitkleep file to datasets folder | 0 lines (+1/-1) |
+| 2026-11-22 | Added writ2 folder | -17841 lines (+0/-17841), 2 bin |
+| 2026-11-20 | Updates due to spelling errors! | -2 lines (+2/-4) |
+| 2026-11-19 | Added comments to Dockerfiles, created HTML and then PDF output. | +18370 lines (+18441/-71), 3 bin |
 | 2026-11-19 | References moved to final section. | -60 lines (+74/-134), 2 bin |
 | 2026-11-19 | Almost complete. Summary to write  in Task 3. | +394734 lines (+742702/-347968), 24 bin |
 | 2026-11-18 | Task2_q4 done, q5 work in progress. | -104240 lines (+11892/-116132), 25 bin |
