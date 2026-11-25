@@ -8,6 +8,7 @@
 assessment/datasets/*
 !assessment/datasets/.gitkeep
 !assessment/datasets/kmeans/metrics.json
+!assessment/datasets/kmeans_pca/metrics.json
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

@@ -559,3 +559,140 @@ jupyter nbconvert --to webpdf your_notebook.ipynb
 * **Notebook already executed vs. fresh run:** By default, `nbconvert` exports saved cell outputs. If you want it to re-run all cells before generating the PDF, add `--execute` (be mindful of heavy Spark/compute cells taking time).
 
 Which style fits your document better—a formal LaTeX-styled report or a browser-rendered export of your notebook outputs?
+
+
+# 25 Nov 2026
+
+Prompt:
+
+After the original kmeans clustering exercise, I plotted a few charts where I chose two columns and plotted a scatter of them, colouring them with the cluster number. I'm not sure that this was the most effective way to look at this. Is there a way to extract the features that contributed to the clusters? Then I can plot some of those!
+
+I reran a kmeans after the doing a PCA up to pca_k=4. The result was k=4 for the clusters.
+The results are in a dataframe called "best_preditions". It has the original column names, but not the _idx,_vec and _log columns that came from encoding.
+
+df_task3 is the last dataframe after using vectorassembler and before I dropped the columns for the first kmeans:
+
+['rideable_type',
+ 'member_casual',
+ 'start_lat',
+ 'start_lng',
+ 'end_lat',
+ 'end_lng',
+ 'duration_min',
+ 'length_metres',
+ 'hour_start',
+ 'day_of_week_start',
+ 'month_start',
+ 'rideable_type_idx',
+ 'member_casual_idx',
+ 'rideable_type_vec',
+ 'member_casual_vec',
+ 'hour_start_sin',
+ 'hour_start_cos',
+ 'day_of_week_start_sin',
+ 'day_of_week_start_cos',
+ 'month_start_sin',
+ 'month_start_cos',
+ 'length_metres_log',
+ 'duration_min_log',
+ 'unscaled_features',
+ 'features']
+
+This was the code I used to pack in these features into VectorAssembler:
+
+encoded_categorical_cols = [f"{column}_vec" for column in categorical_features]
+all_feature_cols = continuous_features + encoded_categorical_cols
+
+print_output("[INFO]",f"All feature columns: {all_feature_cols}", delim='', colour="blue")
+assembler = VectorAssembler(
+    inputCols=all_feature_cols, outputCol="unscaled_features"
+)
+df_task3 = assembler.transform(df_task3)
+
+I'd like to:
+- Map the PCs back to the original feature names
+- Show how much each one contributes to each cluster
+
+Response:
+
+### 1. Map Principal Components Back to Feature Names
+
+Expand `all_feature_cols` using `df_task3` vector sizes so each slot in `pca_model.pc` aligns with its feature/indicator index, then inspect the strongest loadings per PC (using `builtins.abs` to avoid shadowing `pyspark.sql.functions.abs`):
+
+```python
+import builtins
+
+expanded_features = []
+for col_name in all_feature_cols:
+  num_slots = (
+      df_task3.schema[col_name].metadata.get("ml_attr", {}).get("num_attrs", 1)
+  )
+  if num_slots == 1:
+    expanded_features.append(col_name)
+  else:
+    expanded_features.extend(
+        f"{col_name}[{i}]" for i in range(int(num_slots))
+    )
+
+loadings = pca_model.pc.toArray()
+for pc_idx in range(loadings.shape[1]):
+  col_vals = loadings[:, pc_idx]
+  top_idx = sorted(
+      range(len(col_vals)),
+      key=lambda i: builtins.abs(col_vals[i]),
+      reverse=True,
+  )[:4]
+  summary = ", ".join(
+      f"{expanded_features[i]} ({col_vals[i]:+.3f})" for i in top_idx
+  )
+  print(f"PC{pc_idx + 1}: {summary}")
+
+```
+
+### 2. Summarize Feature & Metric Contributions by Cluster
+
+Because `best_predictions` (note the spelling vs. `best_preditions`) retains raw/categorical columns after dropping `_idx`, `_vec`, and `_log`, aggregate trip shares and feature means/rates per cluster to see which attributes characterize each group for plotting:
+
+```python
+from pyspark.sql import functions as F
+
+total_rows = best_predictions.count()
+num_cols = [
+    c
+    for c in [
+        "duration_min",
+        "length_metres",
+        "hour_start",
+        "day_of_week_start",
+        "month_start",
+        "start_lat",
+        "start_lng",
+        "end_lat",
+        "end_lng",
+    ]
+    if c in best_predictions.columns
+]
+
+exprs = [
+    F.count("*").alias("trips"),
+    F.round(F.count("*") * 100.0 / F.lit(total_rows), 2).alias("pct_share"),
+] + [F.round(F.mean(F.col(c)), 2).alias(f"mean_{c}") for c in num_cols]
+
+for cat_col, val in [("member_casual", "member"), ("rideable_type", "electric_bike")]:
+  if cat_col in best_predictions.columns:
+    exprs.append(
+        F.round(
+            F.mean(F.when(F.col(cat_col) == val, 1.0).otherwise(0.0)) * 100.0,
+            1,
+        ).alias(f"pct_{val}")
+    )
+
+cluster_summary = (
+    best_predictions.groupBy("prediction").agg(*exprs).orderBy("prediction")
+)
+cluster_summary.show(truncate=False)
+
+```
+
+Pair the top-loading features on `PC1`–`PC4` with the highest-variance columns in `cluster_summary` when choosing scatter or comparison plots for your report.
+
