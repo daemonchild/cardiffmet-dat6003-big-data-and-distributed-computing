@@ -2,6 +2,7 @@
 
 | Date | Commit Message | Size |
 | :--- | :--- | ---: |
+| 2026-11-29 | Final run of Writ 1 notebook, recreated all graphs and maps. Will update git log one more time after this, proof readingin notwithstanding. | +21444 lines (+255185/-233741), 13 bin |
 | 2026-11-29 | Writ 1 completed. Writ 2 completed. AI Use log extracted, checked, tidied and completed. | +8324 lines (+9120/-796), 7 bin |
 | 2026-11-25 | Typo on map location on website. | 0 lines (+1/-1) |
 | 2026-11-25 | Updated gitlog and contents. | +7 lines (+11/-4) |
