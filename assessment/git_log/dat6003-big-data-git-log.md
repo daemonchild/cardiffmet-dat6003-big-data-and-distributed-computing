@@ -2,6 +2,9 @@
 
 | Date | Commit Message | Size |
 | :--- | :--- | ---: |
+| 2026-11-29 | Writ 1 completed. Writ 2 completed. AI Use log extracted, checked, tidied and completed. | +8324 lines (+9120/-796), 7 bin |
+| 2026-11-25 | Typo on map location on website. | 0 lines (+1/-1) |
+| 2026-11-25 | Updated gitlog and contents. | +7 lines (+11/-4) |
 | 2026-11-25 | Reworked Kmeans, did PCA then Kmeans again. Better results. Graphs renamed, maps replotted. | +357 lines (+234351/-233994), 18 bin |
 | 2026-11-23 | Reslected clustering features, encoded with logp, reran clustering for k 2-15, and rewrote PCA for pca_k 2-4. | +628 lines (+250251/-249623), 19 bin |
 | 2026-11-23 | Added notes on Kmeans from class. Some more work to do re PCA and Kmeans a second time. | +120 lines (+127/-7) |
