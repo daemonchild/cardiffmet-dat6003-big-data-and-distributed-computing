@@ -1,0 +1,128 @@
+
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+    background-color: #111827;
+  }
+
+  html, body {
+    background-color: #111827;
+    color: #F8F9FA;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .report-title-citi {
+    color: #003B70 !important;
+    font-size: 1.95rem;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 0.2rem;
+  }
+
+  .report-title-main {
+    color: #F8F9FA !important;
+    font-size: 1.95rem;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 0.25rem;
+  }
+
+  .report-subtitle-orange {
+    color: #ED6A24 !important;
+    font-size: 1.55rem;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-top: 0.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .report-h1 {
+    color: #003B70  !important;
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid #263042;
+    margin-top: 1.75rem;
+    margin-bottom: 0.85rem;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .report-h2 {
+    color: #ED6A24 !important;
+    font-size: 1.55rem;
+    font-weight: 500;
+    line-height: 1.35;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #263042;
+    margin-top: 1.5rem;
+    margin-bottom: 0.7rem;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .report-h3 {
+    color: #F8F9FA !important;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+    .report-h3-prompt {
+    color: #ED6A24 !important;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .report-h3-response {
+    color: #FFB703 !important;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .report-svg {
+    display: block;
+    width: 100%;
+    max-width: 980px;
+    height: auto;
+    margin: 1.25rem auto;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .page-break {
+     page-break-before: always;
+    break-before: page;
+  }
+
+  a {
+    color: #ED6A24 !important;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  a:hover {
+    color: #FFB085 !important;
+  }

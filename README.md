@@ -1,7 +1,5 @@
 # cardiffmet-dat6003-big-data-and-distributed-computing
 
----
-
 # Writ 1 - Task/Assessment brief:
 The aim of this assessment is to critically evaluate and implement distributed computing paradigms, applying advanced techniques to perform exploratory data analysis (EDA), clustering, and prediction modelling on the NYC Citi Bike Trip History dataset. 
 
@@ -78,3 +76,16 @@ Approximately 300 words equivalent, inclusive within the overall 3,200-word limi
 Word count (or equivalent):	3200 words equivalent. This a reflection of the effort required for the assessment. 
 
 *Word counts will normally include any text, tables, calculations, figures, subtitles and citations. Reference lists and contents of appendices are excluded from the word count. Contents of appendices are not usually considered when determining your final assessment grade.*
+
+
+---
+
+
+# Writ 2 - Task/Assessment brief:
+Following completion of the WRIT1 project, prepare a critical review evaluating two or three significant issues organisations should consider when analysing big data using distributed systems. Select issues relevant to your experience with PySpark and the NYC Citi Bike dataset. These may relate to big-data challenges, governance, or distributed-system design, such as data quality, privacy, scalability, provenance, fault tolerance, data partitioning, or coordination.
+
+For each selected issue, critically evaluate its significance, including relevant implications, trade-offs, limitations, and potential consequences for analytical performance, reliability, scalability, data trustworthiness, and responsible data use. Where appropriate, use your WRIT1 experience to demonstrate how these issues arise in practice and how they might be addressed.
+
+Support your analysis with recent academic literature and authoritative professional or technical sources. The review should demonstrate critical evaluation, synthesis of evidence, and practical application, rather than a descriptive account of different issues. 
+
+Word count (or equivalent): 800 words equivalent
