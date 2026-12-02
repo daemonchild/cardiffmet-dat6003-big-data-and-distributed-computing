@@ -16,16 +16,6 @@ from .display import print_output
 
 print_output("[INFO]","Importing: Time and Date Functions", delim='', colour='blue')
 
-def time_a_function(func, *args, **kwargs):
-    """
-    Times the execution of a function and returns the result along with the elapsed time.
-    """
-    start_time = time()
-    result = func(*args, **kwargs)
-    end_time = time()
-    elapsed_time = end_time - start_time
-    print_output("[TIMER]", f"Function {func.__name__} executed in {elapsed_time:.4f} seconds", delim='', colour="blue")
-    return result, elapsed_time
 
 def get_current_utc_time() -> str:
     """

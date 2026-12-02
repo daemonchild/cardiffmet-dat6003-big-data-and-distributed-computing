@@ -8227,7 +8227,7 @@ Reference: https://www.geeksforgeeks.org/machine-learning/elbow-method-for-optim
 
 ---
 
-<h2 class="report-h2">27Nov 2026</h2>
+<h2 class="report-h2">27 Nov 2026</h2>
 
 <h3 class="report-h3-prompt">Prompt</h3>
 I'm going to give you a file with examples of AI use for this project. It's got dates, and then pairs of "Prompt:", "Response:" headings.
@@ -8302,3 +8302,77 @@ Here is a section. Please write me a script to extract log entries using the for
 `[etc, code redacted for log brevity]`
 (Script saved in /scripts/build_usage_log.py)
 
+---
+
+<h2 class="report-h2">01 Dec 2026</h2>
+
+<h3 class="report-h3-prompt">Prompt</h3>
+
+I've changed my pre-processing pipeline to be more efficient by flagging things for removal and THEN doing the removal at the end.<br>
+I'm trying to count what has been removed at each stage by counting flags.
+
+```
+df_citibike.groupBy(
+ col('flag_in_project_date_bounds'),
+ 'flag_negative_duration',
+ 'flag_short_outlier_duration',
+ 'flag_long_outlier_duration',
+ 'flag_start_out_of_bounds',
+ 'flag_end_out_of_bounds',
+ 'flag_lost_bike_candidate',
+ 'flag_both_in_bounds',
+ 'flag_special_station'
+ ).count().show()
+```
+
+This gives:
+```
++---------------------------+----------------------+---------------------------+--------------------------+------------------------+----------------------+------------------------+-------------------+--------------------+--------+
+|flag_in_project_date_bounds|flag_negative_duration|flag_short_outlier_duration|flag_long_outlier_duration|flag_start_out_of_bounds|flag_end_out_of_bounds|flag_lost_bike_candidate|flag_both_in_bounds|flag_special_station|   count|
++---------------------------+----------------------+---------------------------+--------------------------+------------------------+----------------------+------------------------+-------------------+--------------------+--------+
+|                          1|                     1|                          0|                         0|                       0|                     0|                       0|                  1|                   0|     181|
+|                          1|                     0|                          0|                         1|                       0|                     0|                       0|                  1|                   0|     299|
+|                          1|                     0|                          0|                         1|                       0|                     0|                       1|                  0|                   0|    5626|
+|                          1|                     0|                          0|                         0|                       0|                     0|                       1|                  0|                   0|   67231|
+|                          0|                     0|                          0|                         0|                       0|                     0|                       1|                  0|                   0|      29|
+|                          1|                     0|                          0|                         0|                       0|                     0|                       0|                  1|                   1|    2349|
+|                          0|                     0|                          0|                         0|                       0|                     0|                       0|                  1|                   0|     381|
+|                          1|                     0|                          0|                         0|                       0|                     0|                       0|                  1|                   0|27033092|
+|                          1|                     0|                          0|                         0|                       0|                     0|                       1|                  0|                   1|      46|
+|                          0|                     0|                          0|                         1|                       0|                     0|                       0|                  1|                   0|       3|
+|                          0|                     0|                          0|                         1|                       0|                     0|                       1|                  0|                   0|      20|
+|                          1|                     1|                          0|                         0|                       0|                     0|                       1|                  0|                   0|       1|
++---------------------------+----------------------+---------------------------+--------------------------+------------------------+----------------------+------------------------+-------------------+--------------------+--------+
+```
+
+Am I better to loop through each flag one at a time do a groupby and count?
+
+<h3 class="report-h3-prompt">Prompt</h3>
+
+> No—looping through each flag and calling `.groupBy(flag).count()` separately would trigger **9 separate full-dataset shuffles/jobs**, whereas a **single `.agg(...)` pass** computes the count of `1`s (and percentage) for every flag in **one scan**.
+> 
+> Keep your 9-column `groupBy(...).count()` when you want to see **exact flag combinations / co-occurrence** (for example, seeing `67,231` rows where `flag_lost_bike_candidate = 1` and `flag_both_in_bounds = 0`). Use a single `.agg(...)` pass when you just want each flag's standalone volume cleanly.
+> 
+> ### Single-Pass Flag Summary (No Loop Over Jobs)
+
+> ```python
+> from pyspark.sql import functions as F
+> 
+> flag_cols = [
+>     "flag_in_project_date_bounds",
+>    "flag_negative_duration",
+>     "flag_short_outlier_duration",
+>     "flag_long_outlier_duration",
+>     "flag_start_out_of_bounds",
+>     "flag_end_out_of_bounds",
+>     "flag_lost_bike_candidate",
+>     "flag_both_in_bounds",
+>     "flag_special_station",
+> ]
+> 
+> ```
+> 
+> ### When Each Approach Wins
+> 
+> * **Single `.agg(...)` pass:** Fastest way to report standalone counts and percentages for all 9 flags with one pass over the data.
+> * **Multi-flag `.groupBy(...).count()`:** Best for spotting overlapping anomalies (such as `flag_lost_bike_candidate` paired with  `flag_long_outlier_duration` or `flag_special_station`), and you can also cache that grouped DataFrame if you inspect or filter combinations multiple times.
