@@ -7,14 +7,14 @@
 
 # Configuration: (SERVER_IP CONTAINER_NAME)
 TARGETS=(
-    "10.12.0.150 spark-master"
-    "10.12.0.150 jupyter-spark"
-    "10.12.0.140 spark-worker"
-    "10.12.0.141 spark-worker"
-    "10.12.0.142 spark-worker"
+    "192.168.100.150 spark-master"
+    "192.168.100.150 jupyter-spark"
+    "192.168.100.140 spark-worker"
+    "192.168.100.141 spark-worker"
+    "192.168.100.142 spark-worker"
 )
 # Make sure that authorized_keys are set up for passwordless SSH access to all servers in the TARGETS list.
-SSH_USER="localadmin"
+SSH_USER="admin_user"
 
 # ANSI Colour Codes
 CYAN='\033[1;36m'

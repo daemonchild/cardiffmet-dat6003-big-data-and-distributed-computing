@@ -18,12 +18,12 @@ NC='\033[0m'
 
 # Configuration Variables
 # Make sure that authorized_keys are set up for passwordless SSH access to all servers.
-SSH_USER="localadmin"
-JUPYTER_IP="10.44.0.10"
+SSH_USER="admin_user"
+JUPYTER_IP="192.168.100.10"
 MASTER_IP="${JUPYTER_IP}"  # Master runs on the Jupyter server node
 
 # Worker IPs
-WORKER_IPS=("10.44.0.1" "10.44.0.2" "10.44.0.3")
+WORKER_IPS=("192.168.100.1" "192.168.100.2" "192.168.100.3")
 
 SPARK_VERSION="3.5.0"
 JUPYTER_IMAGE="daemonchild/jupyter-spark:spark-${SPARK_VERSION}"
@@ -73,7 +73,7 @@ echo -e "${GREEN}[SUCCESS] Spark Master and Jupyter running on ${JUPYTER_IP}${NC
 # Spark Worker Nodes
 for W_IP in "${WORKER_IPS[@]}"; do
     echo -e "${YELLOW}[INFO] Re-deploying Spark Worker on ${W_IP} without custom hostname...${NC}"
-    ssh localadmin@${W_IP} << EOF
+    ssh admin_user@${W_IP} << EOF
         docker rm -f spark-worker 2>/dev/null || true
         docker run -d \
             --name spark-worker \

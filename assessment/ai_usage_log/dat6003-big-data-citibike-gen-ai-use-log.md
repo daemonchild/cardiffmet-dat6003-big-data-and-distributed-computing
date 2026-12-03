@@ -1,6 +1,10 @@
-
-
 <h1 class="report-title-citi">AI Usage Log — CitiBike Project</h1>
+
+
+
+
+
+
 
 <h2 class="report-h2">28 Sept 2026</h2>
 
@@ -1557,12 +1561,12 @@ I want the data to get pushed across the network as needed, rather than putting 
 
 Please can you create a basic deployment script for these containers onto each physical linux machine.
 
-I can ssh into each one directly using an ssh-key, and the user 'localadmin' can run docker commands.
+I can ssh into each one directly using an ssh-key, and the user 'admin_user' can run docker commands.
 
 <h3 class="report-h3-response">Response</h3>
 > Setting up a multi-node standalone Spark cluster across physical machines gives you real distributed execution power and completely bypasses local Docker volume locking issues!
 >
-> Since you can SSH in as `localadmin` with key-based authentication and run Docker commands, we can automate the entire deployment using a Bash orchestration script.
+> Since you can SSH in as `admin_user` with key-based authentication and run Docker commands, we can automate the entire deployment using a Bash orchestration script.
 >
 > Below is a complete deployment architecture and script to spin up your Spark Master, two Workers, and the Jupyter Server node.
 >
@@ -1735,21 +1739,21 @@ I don't want to run any spark components on the Jupyter server. Why would I want
 >
 > When you run PySpark in a notebook, your Jupyter server acts as the Spark Driver.
 >
-> - What it does: It holds the Python process running your notebook, compiles your PySpark code into a physical execution plan, and tells the Master (`10.12.0.140`) what tasks need to be run.
+> - What it does: It holds the Python process running your notebook, compiles your PySpark code into a physical execution plan, and tells the Master (`192.168.100.140`) what tasks need to be run.
 >
-> What it does: It holds the Python process running your notebook, compiles your PySpark code into a physical execution plan, and tells the Master (`10.12.0.140`) what tasks need to be run.
+> What it does: It holds the Python process running your notebook, compiles your PySpark code into a physical execution plan, and tells the Master (`192.168.100.140`) what tasks need to be run.
 >
-> - What it doesn't do: It does not store the 27.1 million rows locally, and it does not perform the heavy lifting (shuffles, filters, joins). That all happens across Worker 1 (`10.12.0.141`) and Worker 2 (`10.12.0.142`). The driver only receives lightweight final results or aggregated summaries to display in your notebook charts.
+> - What it doesn't do: It does not store the 27.1 million rows locally, and it does not perform the heavy lifting (shuffles, filters, joins). That all happens across Worker 1 (`192.168.100.141`) and Worker 2 (`192.168.100.142`). The driver only receives lightweight final results or aggregated summaries to display in your notebook charts.
 >
-> What it doesn't do: It does not store the 27.1 million rows locally, and it does not perform the heavy lifting (shuffles, filters, joins). That all happens across Worker 1 (`10.12.0.141`) and Worker 2 (`10.12.0.142`). The driver only receives lightweight final results or aggregated summaries to display in your notebook charts.
+> What it doesn't do: It does not store the 27.1 million rows locally, and it does not perform the heavy lifting (shuffles, filters, joins). That all happens across Worker 1 (`192.168.100.141`) and Worker 2 (`192.168.100.142`). The driver only receives lightweight final results or aggregated summaries to display in your notebook charts.
 >
 > **2. Why you need PySpark installed on the Jupyter server**
 >
-> To write PySpark code in a notebook and send it to your cluster, the Jupyter container needs the `pyspark` client library installed so it knows how to talk to `spark://10.12.0.140:7077`. Without it, Jupyter wouldn't understand commands like `spark.read` or `.groupBy()`.
+> To write PySpark code in a notebook and send it to your cluster, the Jupyter container needs the `pyspark` client library installed so it knows how to talk to `spark://192.168.100.140:7077`. Without it, Jupyter wouldn't understand commands like `spark.read` or `.groupBy()`.
 >
 > **How to keep the Jupyter server lightweight**
 >
-> Instead of running a heavy pre-packaged Spark container with standalone workers embedded inside it, your Jupyter server (`10.12.0.150`) only needs a clean Python environment with the `pyspark` client package.
+> Instead of running a heavy pre-packaged Spark container with standalone workers embedded inside it, your Jupyter server (`192.168.100.150`) only needs a clean Python environment with the `pyspark` client package.
 >
 > You can run a standard, lightweight Jupyter container and just pip-install PySpark into it:
 >
@@ -1762,7 +1766,7 @@ I don't want to run any spark components on the Jupyter server. Why would I want
 > [etc, code redacted for log brevity]
 > ```
 >
-> (Then inside your notebook, you just run `pip install pyspark` if it's not already bundled, and connect it to your Master IP `10.12.0.140`).
+> (Then inside your notebook, you just run `pip install pyspark` if it's not already bundled, and connect it to your Master IP `192.168.100.140`).
 >
 > This ensures your Jupyter server remains purely an interface, while your physical computers (`140`, `141`, and `142`) form the isolated, dedicated Spark cluster doing all the computational work.
 
@@ -1806,7 +1810,7 @@ File /usr/local/spark/python/pyspark/context.py:203, in SparkContext.__init__(se
 >
 > **Step 1: Check the exact Spark version on your Master node**
 >
-> Run this command on your Master node (`10.12.0.140`) to see the precise version:
+> Run this command on your Master node (`192.168.100.140`) to see the precise version:
 >
 > ```bash
 > docker exec spark-master /opt/spark/bin/spark-submit --version
@@ -1856,7 +1860,7 @@ atscala.Option.getOrElse(Option.scala:201)at org.apache.spark.util.Utils$.localC
 >
 > **The Fix**
 >
-> To resolve this, you need to map `sirius.daemonchild.net` (and `sirius`) locally on the master machine (`10.12.0.140`).
+> To resolve this, you need to map `sirius.daemonchild.net` (and `sirius`) locally on the master machine (`192.168.100.140`).
 >
 > **Step 1: Update `/etc/hosts` on the Master Node (`sirius`)**
 >
@@ -1866,12 +1870,12 @@ atscala.Option.getOrElse(Option.scala:201)at org.apache.spark.util.Utils$.localC
 > sudo nano /etc/hosts
 > ```
 >
-> Ensure there is an entry mapping your hostname to either `127.0.0.1` or its static IP (`10.12.0.140`):
+> Ensure there is an entry mapping your hostname to either `127.0.0.1` or its static IP (`192.168.100.140`):
 >
 > ```plaintext
 > 127.0.0.1   localhost sirius sirius.daemonchild.net
 > # Or using your static cluster IP:
-> 10.12.0.140 sirius sirius.daemonchild.net
+> 192.168.100.140 sirius sirius.daemonchild.net
 > ```
 >
 > **Step 2: Restart the Master Container with an Explicit Host Add (Optional safeguard)**
@@ -1883,7 +1887,7 @@ atscala.Option.getOrElse(Option.scala:201)at org.apache.spark.util.Utils$.localC
 > docker run -d \
 >     --name spark-master \
 >     --network host \
->     --add-host sirius.daemonchild.net:10.12.0.140 \
+>     --add-host sirius.daemonchild.net:192.168.100.140 \
 > [etc, code redacted for log brevity]
 > ```
 >
@@ -1894,7 +1898,7 @@ atscala.Option.getOrElse(Option.scala:201)at org.apache.spark.util.Utils$.localC
 <h3 class="report-h3-prompt">Prompt</h3>
 This is the error from the docker logs for the master
 ```
-26/10/14 13:28:43 ERROR TransportRequestHandler: Error while invoking RpcHandler#receive() on RPC id 4612536543636531796 from /10.12.0.150:54730
+26/10/14 13:28:43 ERROR TransportRequestHandler: Error while invoking RpcHandler#receive() on RPC id 4612536543636531796 from /192.168.100.150:54730
 
 java.io.InvalidClassException: org.apache.spark.rpc.netty.RpcEndpointVerifier$CheckExistence; local class incompatible: stream classdesc serialVersionUID = 7789290765573734431, local class serialVersionUID = 5378738997755484868
 atjava.base/java.io.ObjectStreamClass.initNonProxy(ObjectStreamClass.java:598)
@@ -1909,7 +1913,7 @@ atscala.util.DynamicVariable.withValue(DynamicVariable.scala:59)at org.apache.sp
 [etc, code redacted for log brevity]
 ```
 <h3 class="report-h3-response">Response</h3>
-> This error (`InvalidClassException: local class incompatible: stream classdesc serialVersionUID ...`) confirms a Scala/Java serialization version mismatch between the PySpark client running on your Jupyter server (`10.12.0.150`) and the Spark master container (`10.12.0.140`).
+> This error (`InvalidClassException: local class incompatible: stream classdesc serialVersionUID ...`) confirms a Scala/Java serialization version mismatch between the PySpark client running on your Jupyter server (`192.168.100.150`) and the Spark master container (`192.168.100.140`).
 >
 > When your Jupyter notebook attempts to register or communicate with the Master, Spark tries to deserialize an RPC message object (`RpcEndpointVerifier$CheckExistence`), but the compiled `serialVersionUID` hashes do not match. This happens when the `pyspark` library version installed in your Jupyter container does not precisely match the Apache Spark engine version running inside the Master and Worker containers.
 >
@@ -1919,7 +1923,7 @@ atscala.util.DynamicVariable.withValue(DynamicVariable.scala:59)at org.apache.sp
 >
 > **Step 1: Check the Master's exact Apache Spark version**
 >
-> Run this command on your Master node (`10.12.0.140`) to print its precise version:
+> Run this command on your Master node (`192.168.100.140`) to print its precise version:
 >
 > ```bash
 > docker exec spark-master /opt/spark/bin/spark-submit --version
@@ -1929,7 +1933,7 @@ atscala.util.DynamicVariable.withValue(DynamicVariable.scala:59)at org.apache.sp
 >
 > **Step 2: Match the version inside your Jupyter notebook environment**
 >
-> On your Jupyter server (`10.12.0.150`), force-install the matching version of PySpark via `pip` so its RPC serialization protocol aligns with the cluster:
+> On your Jupyter server (`192.168.100.150`), force-install the matching version of PySpark via `pip` so its RPC serialization protocol aligns with the cluster:
 >
 > ```bash
 > # Run this inside a cell in your Jupyter notebook or terminal on the Jupyter node
@@ -1946,7 +1950,7 @@ atscala.util.DynamicVariable.withValue(DynamicVariable.scala:59)at org.apache.sp
 I've got 4.2.0 on both the pyspark pip install and on the servers.
 
 ```
-26/10/14 13:37:07 ERROR TransportRequestHandler: Error while invoking RpcHandler#receive() on RPC id 8183344037435646928 from /10.12.0.150:40198
+26/10/14 13:37:07 ERROR TransportRequestHandler: Error while invoking RpcHandler#receive() on RPC id 8183344037435646928 from /192.168.100.150:40198
 
 java.io.InvalidClassException: org.apache.spark.rpc.netty.RpcEndpointVerifier$CheckExistence; local class incompatible: stream classdesc serialVersionUID = 7789290765573734431, local class serialVersionUID = 5378738997755484868
 atjava.base/java.io.ObjectStreamClass.initNonProxy(ObjectStreamClass.java:598)
@@ -2012,7 +2016,7 @@ The base-notebook image doesn't have Java installed does it; that would explain 
 > docker run -d \
 >     --name jupyter-server \
 >     --network host \
->     -v /home/localadmin/work-folder:/home/jovyan/work \
+>     -v /home/admin_user/work-folder:/home/jovyan/work \
 >     jupyter/pyspark-notebook:latest \
 > [etc, code redacted for log brevity]
 > ```
@@ -2021,7 +2025,7 @@ The base-notebook image doesn't have Java installed does it; that would explain 
 
 ---
 
-<h2 class="report-h2">20 Oct 2026</h2>
+<h2 class="report-h2">18 Oct 2026</h2>
 
 <h3 class="report-h3-prompt">Prompt</h3>
 Once the data has been moved for the first time, does it stay cached in place?
@@ -2100,10 +2104,10 @@ The count operation has taken over ten minutes so far... and it's not finished.
 > **What You Should Check Right Now:**
 >
 > - Check the Spark UI:
-> Open your browser and go to your application's active Spark UI (usually `[http://10.12.0.150:4040](http://10.12.0.150:4040)` or via the Master UI at `[http://10.12.0.140:8080](http://10.12.0.140:8080)`).Look at the Jobs / Stages tab. Are tasks actually completing (e.g., `150 / 200 tasks finished`), or are they stuck at 0% or constantly retrying due to failures?If tasks are failing and retrying, it usually means a worker is running out of memory and crashing.
+> Open your browser and go to your application's active Spark UI (usually `[http://192.168.100.150:4040](http://192.168.100.150:4040)` or via the Master UI at `[http://192.168.100.140:8080](http://192.168.100.140:8080)`).Look at the Jobs / Stages tab. Are tasks actually completing (e.g., `150 / 200 tasks finished`), or are they stuck at 0% or constantly retrying due to failures?If tasks are failing and retrying, it usually means a worker is running out of memory and crashing.
 >
 > Check the Spark UI:
-> Open your browser and go to your application's active Spark UI (usually `[http://10.12.0.150:4040](http://10.12.0.150:4040)` or via the Master UI at `[http://10.12.0.140:8080](http://10.12.0.140:8080)`).
+> Open your browser and go to your application's active Spark UI (usually `[http://192.168.100.150:4040](http://192.168.100.150:4040)` or via the Master UI at `[http://192.168.100.140:8080](http://192.168.100.140:8080)`).
 >
 > - Look at the Jobs / Stages tab. Are tasks actually completing (e.g., `150 / 200 tasks finished`), or are they stuck at 0% or constantly retrying due to failures?
 >
@@ -2127,11 +2131,11 @@ The count operation has taken over ten minutes so far... and it's not finished.
 0/42 completed...
 
 <h3 class="report-h3-response">Response</h3>
-> That explains why it's hanging completely. If the tasks are stuck at 0/42 completed, your physical cluster workers (`10.12.0.141` and `10.12.0.142`) are trying to read the CSV files, but they cannot see the files.
+> That explains why it's hanging completely. If the tasks are stuck at 0/42 completed, your physical cluster workers (`192.168.100.141` and `192.168.100.142`) are trying to read the CSV files, but they cannot see the files.
 >
 > **Why It's Hanging at 0/42**
 >
-> When you downloaded the CSV files to your Jupyter server (`10.12.0.150`), those files only exist on that specific machine's local disk. Because you deployed a multi-node physical cluster across separate computers without a shared Network File System (NFS) or distributed storage (like HDFS), Worker 1 and Worker 2 are looking for those CSV paths on their own local hard drives, finding nothing, and hanging indefinitely waiting for data blocks that never arrive.
+> When you downloaded the CSV files to your Jupyter server (`192.168.100.150`), those files only exist on that specific machine's local disk. Because you deployed a multi-node physical cluster across separate computers without a shared Network File System (NFS) or distributed storage (like HDFS), Worker 1 and Worker 2 are looking for those CSV paths on their own local hard drives, finding nothing, and hanging indefinitely waiting for data blocks that never arrive.
 >
 > **How to Fix This**
 >
@@ -2163,7 +2167,7 @@ I'd assumed that the Hadoop FS would be used under the bonnet. Do we have to con
 >
 > When you pass a standard path like `dataset_path / "*.csv"` to Spark using a local file URI (`file://...`), Spark tells each worker: "Go read these files from your local disk."
 >
-> Because your workers are separate physical computers (`10.12.0.141` and `10.12.0.142`) that do not have those CSV files on their local disks, they sit there waiting indefinitely for data that isn't there, resulting in the `0/42 tasks completed` hang.
+> Because your workers are separate physical computers (`192.168.100.141` and `192.168.100.142`) that do not have those CSV files on their local disks, they sit there waiting indefinitely for data that isn't there, resulting in the `0/42 tasks completed` hang.
 >
 > **Do you have to configure HDFS or a shared network folder?**
 >
@@ -2265,7 +2269,7 @@ What do I need to do to configure these?
 > [etc, code redacted for log brevity]
 > ```
 >
-> When you trigger your `.count()` or cache action now, Spark's master will distribute tasks to Worker 1 (`10.12.0.141`) and Worker 2 (`10.12.0.142`). Each worker will pull its assigned data blocks directly from the NFS server over the network simultaneously, unlocking true parallel distributed processing!
+> When you trigger your `.count()` or cache action now, Spark's master will distribute tasks to Worker 1 (`192.168.100.141`) and Worker 2 (`192.168.100.142`). Each worker will pull its assigned data blocks directly from the NFS server over the network simultaneously, unlocking true parallel distributed processing!
 
 ---
 
@@ -2479,7 +2483,7 @@ No, I meant the file write works.
 > ```python
 > spark = SparkSession.builder \
 >     .appName("dat6003-citibike-distributed-analysis") \
->     .master("spark://10.12.0.140:7077") \
+>     .master("spark://192.168.100.140:7077") \
 >     .config("spark.local.dir", "/tmp/spark-local") \
 >     .getOrCreate()
 > ```
@@ -2505,33 +2509,33 @@ No, I meant the file write works.
 More error logs for you:
 
 ```
-Spark Executor Command: "/opt/java/openjdk/bin/java" "-cp" "/opt/spark/conf:/opt/spark/jars/*" "-Xmx14336M" "-Dspark.driver.port=41291" "-Djava.net.preferIPv6Addresses=false" "-XX:+IgnoreUnrecognizedVMOptions" "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED" "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED" "--add-opens=java.base/java.io=ALL-UNNAMED" "--add-opens=java.base/java.net=ALL-UNNAMED" "--add-opens=java.base/java.nio=ALL-UNNAMED" "--add-opens=java.base/java.util=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED" "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED" "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED" "--add-opens=java.base/sun.security.action=ALL-UNNAMED" "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED" "--add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED" "-Djdk.reflect.useDirectMethodHandle=false" "org.apache.spark.executor.CoarseGrainedExecutorBackend" "--driver-url" "spark://CoarseGrainedScheduler@cf9dc2b17a69:41291" "--executor-id" "285" "--hostname" "10.12.0.141" "--cores" "4" "--app-id" "app-20261014153153-0001" "--worker-url" "spark://Worker@10.12.0.141:44243" "--resourceProfileId" "0"
+Spark Executor Command: "/opt/java/openjdk/bin/java" "-cp" "/opt/spark/conf:/opt/spark/jars/*" "-Xmx14336M" "-Dspark.driver.port=41291" "-Djava.net.preferIPv6Addresses=false" "-XX:+IgnoreUnrecognizedVMOptions" "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED" "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED" "--add-opens=java.base/java.io=ALL-UNNAMED" "--add-opens=java.base/java.net=ALL-UNNAMED" "--add-opens=java.base/java.nio=ALL-UNNAMED" "--add-opens=java.base/java.util=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED" "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED" "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED" "--add-opens=java.base/sun.security.action=ALL-UNNAMED" "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED" "--add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED" "-Djdk.reflect.useDirectMethodHandle=false" "org.apache.spark.executor.CoarseGrainedExecutorBackend" "--driver-url" "spark://CoarseGrainedScheduler@cf9dc2b17a69:41291" "--executor-id" "285" "--hostname" "192.168.100.141" "--cores" "4" "--app-id" "app-20261014153153-0001" "--worker-url" "spark://Worker@192.168.100.141:44243" "--resourceProfileId" "0"
 
 [etc, code redacted for log brevity]
 ```
 
 <h3 class="report-h3-response">Response</h3>
-> The stack trace points directly to a hostname resolution failure: the workers are crashing because the driver is advertising its internal Docker container ID (`cf9dc2b17a69`) instead of its routable network IP address (`10.12.0.150`), causing an `UnknownHostException` when workers attempt to connect back.
+> The stack trace points directly to a hostname resolution failure: the workers are crashing because the driver is advertising its internal Docker container ID (`cf9dc2b17a69`) instead of its routable network IP address (`192.168.100.150`), causing an `UnknownHostException` when workers attempt to connect back.
 >
 > Update your `SparkSession` builder on the Jupyter server to explicitly define `spark.driver.host` using your node's physical network IP address rather than letting Spark auto-detect the container hostname.
 >
 > ```python
 > spark = SparkSession.builder \
 >     .appName("dat6003-citibike-distributed-analysis") \
->     .master("spark://10.12.0.140:7077") \
->     .config("spark.driver.host", "10.12.0.150") \
+>     .master("spark://192.168.100.140:7077") \
+>     .config("spark.driver.host", "192.168.100.150") \
 >     .config("spark.driver.port", "41291") \
 > [etc, code redacted for log brevity]
 > ```
 >
-> - Verification: Restart your Jupyter notebook kernel, re-run the initialization cell, and check that the Spark UI (`[http://10.12.0.140:8080](http://10.12.0.140:8080)`) lists the correct driver URL and active workers.
+> - Verification: Restart your Jupyter notebook kernel, re-run the initialization cell, and check that the Spark UI (`[http://192.168.100.140:8080](http://192.168.100.140:8080)`) lists the correct driver URL and active workers.
 >
-> Verification: Restart your Jupyter notebook kernel, re-run the initialization cell, and check that the Spark UI (`[http://10.12.0.140:8080](http://10.12.0.140:8080)`) lists the correct driver URL and active workers.
+> Verification: Restart your Jupyter notebook kernel, re-run the initialization cell, and check that the Spark UI (`[http://192.168.100.140:8080](http://192.168.100.140:8080)`) lists the correct driver URL and active workers.
 >
 > Verify that the worker container can reach the driver IP directly over the network interface:
 >
 > ```bash
-> docker exec -it spark-worker nc -zv 10.12.0.150 41291
+> docker exec -it spark-worker nc -zv 192.168.100.150 41291
 > ```
 >
 > - Verification: Confirm the output returns a successful connection message (e.g., `open` or `succeeded`).
@@ -2557,15 +2561,15 @@ Caused by: java.io.IOException: Failed to connect to /172.17.0.2:43175
 > ```python
 > spark = SparkSession.builder \
 >     .appName("dat6003-citibike-distributed-analysis") \
->     .master("spark://10.12.0.140:7077") \
->     .config("spark.driver.host", "10.12.0.150") \
+>     .master("spark://192.168.100.140:7077") \
+>     .config("spark.driver.host", "192.168.100.150") \
 >     .config("spark.driver.bindAddress", "0.0.0.0") \
 > [etc, code redacted for log brevity]
 > ```
 >
-> - Verification: Re-run the initialization cell and check that workers successfully register in the Spark Master UI at `[http://10.12.0.140:8080](http://10.12.0.140:8080)`.
+> - Verification: Re-run the initialization cell and check that workers successfully register in the Spark Master UI at `[http://192.168.100.140:8080](http://192.168.100.140:8080)`.
 >
-> Verification: Re-run the initialization cell and check that workers successfully register in the Spark Master UI at `[http://10.12.0.140:8080](http://10.12.0.140:8080)`.
+> Verification: Re-run the initialization cell and check that workers successfully register in the Spark Master UI at `[http://192.168.100.140:8080](http://192.168.100.140:8080)`.
 
 ---
 
@@ -2598,9 +2602,9 @@ They are all using "network host" except the jupyter container.
 >   jupyter/pyspark-notebook:latest
 > ```
 >
-> - Verification: Run `docker exec -it jupyter-spark hostname -I` to verify it now displays your physical network IP (`10.12.0.150`).
+> - Verification: Run `docker exec -it jupyter-spark hostname -I` to verify it now displays your physical network IP (`192.168.100.150`).
 >
-> Verification: Run `docker exec -it jupyter-spark hostname -I` to verify it now displays your physical network IP (`10.12.0.150`).
+> Verification: Run `docker exec -it jupyter-spark hostname -I` to verify it now displays your physical network IP (`192.168.100.150`).
 
 ---
 
@@ -2614,27 +2618,27 @@ Back to Master
 
 Showing 6320 Bytes: 0 - 6320 of 6320
 
-Spark Executor Command: "/opt/java/openjdk/bin/java" "-cp" "/opt/spark/conf:/opt/spark/jars/*" "-Xmx14336M" "-Dspark.driver.port=37623" "-Djava.net.preferIPv6Addresses=false" "-XX:+IgnoreUnrecognizedVMOptions" "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED" "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED" "--add-opens=java.base/java.io=ALL-UNNAMED" "--add-opens=java.base/java.net=ALL-UNNAMED" "--add-opens=java.base/java.nio=ALL-UNNAMED" "--add-opens=java.base/java.util=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED" "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED" "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED" "--add-opens=java.base/sun.security.action=ALL-UNNAMED" "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED" "--add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED" "-Djdk.reflect.useDirectMethodHandle=false" "org.apache.spark.executor.CoarseGrainedExecutorBackend" "--driver-url" "spark://CoarseGrainedScheduler@127.0.0.1:37623" "--executor-id" "23" "--hostname" "10.12.0.141" "--cores" "4" "--app-id" "app-20261014154625-0004" "--worker-url" "spark://Worker@10.12.0.141:44243" "--resourceProfileId" "0"
+Spark Executor Command: "/opt/java/openjdk/bin/java" "-cp" "/opt/spark/conf:/opt/spark/jars/*" "-Xmx14336M" "-Dspark.driver.port=37623" "-Djava.net.preferIPv6Addresses=false" "-XX:+IgnoreUnrecognizedVMOptions" "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED" "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED" "--add-opens=java.base/java.io=ALL-UNNAMED" "--add-opens=java.base/java.net=ALL-UNNAMED" "--add-opens=java.base/java.nio=ALL-UNNAMED" "--add-opens=java.base/java.util=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED" "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED" "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED" "--add-opens=java.base/sun.security.action=ALL-UNNAMED" "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED" "--add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED" "-Djdk.reflect.useDirectMethodHandle=false" "org.apache.spark.executor.CoarseGrainedExecutorBackend" "--driver-url" "spark://CoarseGrainedScheduler@127.0.0.1:37623" "--executor-id" "23" "--hostname" "192.168.100.141" "--cores" "4" "--app-id" "app-20261014154625-0004" "--worker-url" "spark://Worker@192.168.100.141:44243" "--resourceProfileId" "0"
 [etc, code redacted for log brevity]
 ```
 
 <h3 class="report-h3-response">Response</h3>
-> The error shows that the executor is trying to connect back to the Jupyter driver at `127.0.0.1:37623`. Because the worker container is running on a separate physical machine (`10.12.0.141`), `127.0.0.1` points to the worker's own loopback interface instead of your Jupyter server, resulting in an immediate connection refused error.
+> The error shows that the executor is trying to connect back to the Jupyter driver at `127.0.0.1:37623`. Because the worker container is running on a separate physical machine (`192.168.100.141`), `127.0.0.1` points to the worker's own loopback interface instead of your Jupyter server, resulting in an immediate connection refused error.
 >
-> When initializing your Spark session in Jupyter, explicitly force the driver to bind to your physical network interface IP (`10.12.0.150`) instead of letting it default to localhost:
+> When initializing your Spark session in Jupyter, explicitly force the driver to bind to your physical network interface IP (`192.168.100.150`) instead of letting it default to localhost:
 >
 > ```python
 > spark = SparkSession.builder \
 >     .appName("dat6003-citibike-distributed-analysis") \
->     .master("spark://10.12.0.140:7077") \
->     .config("spark.driver.host", "10.12.0.150") \
->     .config("spark.driver.bindAddress", "10.12.0.150") \
+>     .master("spark://192.168.100.140:7077") \
+>     .config("spark.driver.host", "192.168.100.150") \
+>     .config("spark.driver.bindAddress", "192.168.100.150") \
 > [etc, code redacted for log brevity]
 > ```
 >
-> - Verification: Check the Spark Master UI (`[http://10.12.0.140:8080](http://10.12.0.140:8080)`) to ensure the Driver URL shows `10.12.0.150` rather than `127.0.0.1`.
+> - Verification: Check the Spark Master UI (`[http://192.168.100.140:8080](http://192.168.100.140:8080)`) to ensure the Driver URL shows `192.168.100.150` rather than `127.0.0.1`.
 >
-> Verification: Check the Spark Master UI (`[http://10.12.0.140:8080](http://10.12.0.140:8080)`) to ensure the Driver URL shows `10.12.0.150` rather than `127.0.0.1`.
+> Verification: Check the Spark Master UI (`[http://192.168.100.140:8080](http://192.168.100.140:8080)`) to ensure the Driver URL shows `192.168.100.150` rather than `127.0.0.1`.
 >
 > Restart your Jupyter notebook kernel to clear the old session bindings, then re-execute the initialization and your `.count()` read action.
 >
@@ -2652,7 +2656,7 @@ Back to Master
 
 Showing 6316 Bytes: 0 - 6316 of 6316
 
-Spark Executor Command: "/opt/java/openjdk/bin/java" "-cp" "/opt/spark/conf:/opt/spark/jars/*" "-Xmx14336M" "-Dspark.driver.port=42223" "-Djava.net.preferIPv6Addresses=false" "-XX:+IgnoreUnrecognizedVMOptions" "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED" "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED" "--add-opens=java.base/java.io=ALL-UNNAMED" "--add-opens=java.base/java.net=ALL-UNNAMED" "--add-opens=java.base/java.nio=ALL-UNNAMED" "--add-opens=java.base/java.util=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED" "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED" "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED" "--add-opens=java.base/sun.security.action=ALL-UNNAMED" "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED" "--add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED" "-Djdk.reflect.useDirectMethodHandle=false" "org.apache.spark.executor.CoarseGrainedExecutorBackend" "--driver-url" "spark://CoarseGrainedScheduler@127.0.0.1:42223" "--executor-id" "16" "--hostname" "10.12.0.142" "--cores" "4" "--app-id" "app-20261014154940-0005" "--worker-url" "spark://Worker@10.12.0.142:42435" "--resourceProfileId" "0"
+Spark Executor Command: "/opt/java/openjdk/bin/java" "-cp" "/opt/spark/conf:/opt/spark/jars/*" "-Xmx14336M" "-Dspark.driver.port=42223" "-Djava.net.preferIPv6Addresses=false" "-XX:+IgnoreUnrecognizedVMOptions" "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED" "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED" "--add-opens=java.base/java.io=ALL-UNNAMED" "--add-opens=java.base/java.net=ALL-UNNAMED" "--add-opens=java.base/java.nio=ALL-UNNAMED" "--add-opens=java.base/java.util=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED" "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED" "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED" "--add-opens=java.base/sun.security.action=ALL-UNNAMED" "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED" "--add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED" "-Djdk.reflect.useDirectMethodHandle=false" "org.apache.spark.executor.CoarseGrainedExecutorBackend" "--driver-url" "spark://CoarseGrainedScheduler@127.0.0.1:42223" "--executor-id" "16" "--hostname" "192.168.100.142" "--cores" "4" "--app-id" "app-20261014154940-0005" "--worker-url" "spark://Worker@192.168.100.142:42435" "--resourceProfileId" "0"
 [etc, code redacted for log brevity]
 ```
 
@@ -2662,12 +2666,12 @@ Spark Executor Command: "/opt/java/openjdk/bin/java" "-cp" "/opt/spark/conf:/opt
 > Export the local IP environment variable inside your Jupyter container before launching Python so Spark binds correctly:
 >
 > ```bash
-> export SPARK_LOCAL_IP=10.12.0.150
+> export SPARK_LOCAL_IP=192.168.100.150
 > ```
 >
-> - Verification: Run `echo $SPARK_LOCAL_IP` in the container terminal to confirm it outputs `10.12.0.150`.
+> - Verification: Run `echo $SPARK_LOCAL_IP` in the container terminal to confirm it outputs `192.168.100.150`.
 >
-> Verification: Run `echo $SPARK_LOCAL_IP` in the container terminal to confirm it outputs `10.12.0.150`.
+> Verification: Run `echo $SPARK_LOCAL_IP` in the container terminal to confirm it outputs `192.168.100.150`.
 >
 > Stop the active Spark session in your notebook to clear the old loopback binding:
 >
@@ -2686,13 +2690,13 @@ Spark Executor Command: "/opt/java/openjdk/bin/java" "-cp" "/opt/spark/conf:/opt
 >
 > spark = SparkSession.builder \
 >     .appName("dat6003-citibike-distributed-analysis") \
->     .master("spark://10.12.0.140:7077") \
+>     .master("spark://192.168.100.140:7077") \
 > [etc, code redacted for log brevity]
 > ```
 >
-> - Verification: Open the Spark Master UI at `[http://10.12.0.140:8080](http://10.12.0.140:8080)` and verify the Driver URL lists `10.12.0.150` instead of `127.0.0.1`.
+> - Verification: Open the Spark Master UI at `[http://192.168.100.140:8080](http://192.168.100.140:8080)` and verify the Driver URL lists `192.168.100.150` instead of `127.0.0.1`.
 >
-> Verification: Open the Spark Master UI at `[http://10.12.0.140:8080](http://10.12.0.140:8080)` and verify the Driver URL lists `10.12.0.150` instead of `127.0.0.1`.
+> Verification: Open the Spark Master UI at `[http://192.168.100.140:8080](http://192.168.100.140:8080)` and verify the Driver URL lists `192.168.100.150` instead of `127.0.0.1`.
 
 ---
 
@@ -2721,14 +2725,14 @@ Same error!
 > docker run -d \
 >   --name spark-master \
 >   --network host \
->   -e SPARK_MASTER_HOST=10.12.0.140 \
+>   -e SPARK_MASTER_HOST=192.168.100.140 \
 >   -e SPARK_MASTER_PORT=7077 \
 > [etc, code redacted for log brevity]
 > ```
 >
-> - Verification: Open `[http://10.12.0.140:8080](http://10.12.0.140:8080)` in your browser and confirm the URL at the top displays `spark://10.12.0.140:7077` instead of loopback.
+> - Verification: Open `[http://192.168.100.140:8080](http://192.168.100.140:8080)` in your browser and confirm the URL at the top displays `spark://192.168.100.140:7077` instead of loopback.
 >
-> Verification: Open `[http://10.12.0.140:8080](http://10.12.0.140:8080)` in your browser and confirm the URL at the top displays `spark://10.12.0.140:7077` instead of loopback.
+> Verification: Open `[http://192.168.100.140:8080](http://192.168.100.140:8080)` in your browser and confirm the URL at the top displays `spark://192.168.100.140:7077` instead of loopback.
 >
 > Restart your worker containers pointing to the correct master IP:
 >
@@ -2736,9 +2740,9 @@ Same error!
 > docker restart spark-worker-1 spark-worker-2
 > ```
 >
-> - Verification: Check the Spark Master UI (`[http://10.12.0.140:8080](http://10.12.0.140:8080)`) to ensure both workers show up as `ALIVE` with the correct IP addresses.
+> - Verification: Check the Spark Master UI (`[http://192.168.100.140:8080](http://192.168.100.140:8080)`) to ensure both workers show up as `ALIVE` with the correct IP addresses.
 >
-> Verification: Check the Spark Master UI (`[http://10.12.0.140:8080](http://10.12.0.140:8080)`) to ensure both workers show up as `ALIVE` with the correct IP addresses.
+> Verification: Check the Spark Master UI (`[http://192.168.100.140:8080](http://192.168.100.140:8080)`) to ensure both workers show up as `ALIVE` with the correct IP addresses.
 
 ---
 
@@ -2746,7 +2750,7 @@ Same error!
 Not working. Do the workers need the same environment variable?
 
 <h3 class="report-h3-response">Response</h3>
-> Yes, setting `SPARK_LOCAL_IP` on the worker nodes ensures they bind to their physical network interfaces (`10.12.0.141` and `10.12.0.142`) rather than defaulting to loopback or internal container interfaces.
+> Yes, setting `SPARK_LOCAL_IP` on the worker nodes ensures they bind to their physical network interfaces (`192.168.100.141` and `192.168.100.142`) rather than defaulting to loopback or internal container interfaces.
 >
 > Restart your worker containers with the `SPARK_LOCAL_IP` environment variable explicitly defined for each node's physical IP address:
 >
@@ -2754,20 +2758,20 @@ Not working. Do the workers need the same environment variable?
 > docker run -d \
 >   --name spark-worker-1 \
 >   --network host \
->   -e SPARK_LOCAL_IP=10.12.0.141 \
+>   -e SPARK_LOCAL_IP=192.168.100.141 \
 >   -v /mnt/nfs/sparkdata:/opt/spark/data \
 > [etc, code redacted for log brevity]
 > ```
 >
-> - Verification: Run `docker logs spark-worker-1` and check that the startup logs indicate binding to `10.12.0.141`.
+> - Verification: Run `docker logs spark-worker-1` and check that the startup logs indicate binding to `192.168.100.141`.
 >
-> Verification: Run `docker logs spark-worker-1` and check that the startup logs indicate binding to `10.12.0.141`.
+> Verification: Run `docker logs spark-worker-1` and check that the startup logs indicate binding to `192.168.100.141`.
 >
-> Open the Spark Master web UI at `[http://10.12.0.140:8080](http://10.12.0.140:8080)` to inspect the active worker nodes.
+> Open the Spark Master web UI at `[http://192.168.100.140:8080](http://192.168.100.140:8080)` to inspect the active worker nodes.
 >
-> - Verification: Confirm that both workers show up as `ALIVE` and display their correct `10.12.0.x` network IP addresses in the UI table.
+> - Verification: Confirm that both workers show up as `ALIVE` and display their correct `192.168.100.x` network IP addresses in the UI table.
 >
-> Verification: Confirm that both workers show up as `ALIVE` and display their correct `10.12.0.x` network IP addresses in the UI table.
+> Verification: Confirm that both workers show up as `ALIVE` and display their correct `192.168.100.x` network IP addresses in the UI table.
 
 ---
 
@@ -2821,9 +2825,9 @@ Some people on Reddit have said that this might be down to a mismatch in python 
 > ```python
 > spark = SparkSession.builder \
 >     .appName("dat6003-citibike-distributed-analysis") \
->     .master("spark://10.12.0.140:7077") \
->     .config("spark.driver.host", "10.12.0.150") \
->     .config("spark.driver.bindAddress", "10.12.0.150") \
+>     .master("spark://192.168.100.140:7077") \
+>     .config("spark.driver.host", "192.168.100.150") \
+>     .config("spark.driver.bindAddress", "192.168.100.150") \
 > [etc, code redacted for log brevity]
 > ```
 
@@ -2911,15 +2915,15 @@ Now... before I redeploy the cluster, please confirm that the Jupyter server is 
 >
 > **How to Deploy This Cleanly**
 >
-> If you want to simplify your architecture and put Master and Jupyter on the same machine (`10.12.0.150`), your layout looks like this:
+> If you want to simplify your architecture and put Master and Jupyter on the same machine (`192.168.100.150`), your layout looks like this:
 >
-> - Node 1 (`10.12.0.150` - Jupyter/Storage Server): Runs the Spark Master daemon and your Jupyter Notebook server (both bound to host network).
+> - Node 1 (`192.168.100.150` - Jupyter/Storage Server): Runs the Spark Master daemon and your Jupyter Notebook server (both bound to host network).
 >
-> Node 1 (`10.12.0.150` - Jupyter/Storage Server): Runs the Spark Master daemon and your Jupyter Notebook server (both bound to host network).
+> Node 1 (`192.168.100.150` - Jupyter/Storage Server): Runs the Spark Master daemon and your Jupyter Notebook server (both bound to host network).
 >
-> - Node 2 & 3 (`10.12.0.141`, `10.12.0.142` - Worker Nodes): Run the Spark Worker daemons connecting back to `spark://10.12.0.150:7077`.
+> - Node 2 & 3 (`192.168.100.141`, `192.168.100.142` - Worker Nodes): Run the Spark Worker daemons connecting back to `spark://192.168.100.150:7077`.
 >
-> Node 2 & 3 (`10.12.0.141`, `10.12.0.142` - Worker Nodes): Run the Spark Worker daemons connecting back to `spark://10.12.0.150:7077`.
+> Node 2 & 3 (`192.168.100.141`, `192.168.100.142` - Worker Nodes): Run the Spark Worker daemons connecting back to `spark://192.168.100.150:7077`.
 
 ---
 
@@ -3116,7 +3120,7 @@ I feel like we are winning.
 
 I ran an action and got this back from a worker node:
 ```
-26/10/19 19:15:44 WARN TaskSetManager: Lost task 1.0 in stage 0.0 (TID 1) (10.12.0.141 executor 2): java.io.IOException: Cannot run program "/opt/conda/bin/python": error=2, No such file or directory
+26/10/19 19:15:44 WARN TaskSetManager: Lost task 1.0 in stage 0.0 (TID 1) (192.168.100.141 executor 2): java.io.IOException: Cannot run program "/opt/conda/bin/python": error=2, No such file or directory
 atjava.base/java.lang.ProcessBuilder.start(Unknown Source)
 atjava.base/java.lang.ProcessBuilder.start(Unknown Source)at org.apache.spark.api.python.PythonWorkerFactory.startDaemon(PythonWorkerFactory.scala:239)at org.apache.spark.api.python.PythonWorkerFactory.createThroughDaemon(PythonWorkerFactory.scala:139)at org.apache.spark.api.python.PythonWorkerFactory.create(PythonWorkerFactory.scala:107)at org.apache.spark.SparkEnv.createPythonWorker(SparkEnv.scala:124)at org.apache.spark.api.python.BasePythonRunner.compute(PythonRunner.scala:174)at org.apache.spark.api.python.PythonRDD.compute(PythonRDD.scala:67)at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)at org.apache.spark.scheduler.Task.run(Task.scala:141)at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
 atjava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
@@ -3144,7 +3148,7 @@ atjava.base/java.lang.ProcessImpl.start(Unknown Source)
 >
 > spark = SparkSession.builder \
 >     .appName("dat6003-distributed-analysis") \
->     .master("spark://10.12.0.150:7077") \
+>     .master("spark://192.168.100.150:7077") \
 > [etc, code redacted for log brevity]
 > ```
 >
@@ -3169,7 +3173,7 @@ I still get the same error.
 >
 > spark = SparkSession.builder \
 >     .appName("dat6003-distributed-analysis") \
->     .master("spark://10.12.0.150:7077") \
+>     .master("spark://192.168.100.150:7077") \
 > [etc, code redacted for log brevity]
 > ```
 >
@@ -3190,11 +3194,11 @@ That's the correct path, but not working!
 > Run this quick loop to log into your worker nodes and ensure `python3` is globally linked and accessible on every single worker:
 >
 > ```bash
-> WORKER_IPS=("10.12.0.140" "10.12.0.141" "10.12.0.142")
+> WORKER_IPS=("192.168.100.140" "192.168.100.141" "192.168.100.142")
 >
 > for W_IP in "${WORKER_IPS[@]}"; do
 >     echo "[INFO] Ensuring python link on worker ${W_IP}..."
->     ssh localadmin@${W_IP} << 'EOF'
+>     ssh admin_user@${W_IP} << 'EOF'
 > [etc, code redacted for log brevity]
 > ```
 >
@@ -3280,9 +3284,9 @@ Two of my nodes have 14GB RAM free, one has 6.6GB. I set the worker memory to 8G
 > ```python
 > spark = SparkSession.builder \
 >     .appName("dat6003-distributed-analysis") \
->     .master("spark://10.12.0.150:7077") \
->     .config("spark.driver.host", "10.12.0.150") \
->     .config("spark.driver.bindAddress", "10.12.0.150") \
+>     .master("spark://192.168.100.150:7077") \
+>     .config("spark.driver.host", "192.168.100.150") \
+>     .config("spark.driver.bindAddress", "192.168.100.150") \
 > [etc, code redacted for log brevity]
 > ```
 
@@ -3304,7 +3308,7 @@ In this instance, I'd bet better to take that node out of the cluster unless I c
 > docker rm spark-worker
 > ```
 >
-> Refresh your Spark Master UI at `[http://10.12.0.150:8080](http://10.12.0.150:8080)` to confirm it drops down to 2 active workers and your available resources adjust cleanly.
+> Refresh your Spark Master UI at `[http://192.168.100.150:8080](http://192.168.100.150:8080)` to confirm it drops down to 2 active workers and your available resources adjust cleanly.
 
 ---
 
@@ -3327,7 +3331,7 @@ Just this to go:
 Sorry, I hit enter!
 
 ```
-26/10/19 20:11:14 WARN TaskSetManager: Lost task 0.0 in stage 65.0 (TID 837) (10.12.0.142 executor 0): java.io.IOException: Mkdirs failed to create file:/opt/spark/data/citibike_2026_clean.parquet/_temporary/0/_temporary/attempt_202610192011148787230673817193074_0065_m_000000_837 (exists=false, cwd=file:/opt/spark/work/app-20261019194726-0005/0)at org.apache.hadoop.fs.ChecksumFileSystem.create(ChecksumFileSystem.java:515)at org.apache.hadoop.fs.ChecksumFileSystem.create(ChecksumFileSystem.java:500)at org.apache.hadoop.fs.FileSystem.create(FileSystem.java:1195)at org.apache.hadoop.fs.FileSystem.create(FileSystem.java:1175)at org.apache.parquet.hadoop.util.HadoopOutputFile.create(HadoopOutputFile.java:74)at org.apache.parquet.hadoop.ParquetFileWriter.<init>(ParquetFileWriter.java:347)at org.apache.parquet.hadoop.ParquetFileWriter.<init>(ParquetFileWriter.java:314)at org.apache.parquet.hadoop.ParquetOutputFormat.getRecordWriter(ParquetOutputFormat.java:484)at org.apache.parquet.hadoop.ParquetOutputFormat.getRecordWriter(ParquetOutputFormat.java:422)at org.apache.parquet.hadoop.ParquetOutputFormat.getRecordWriter(ParquetOutputFormat.java:411)at org.apache.spark.sql.execution.datasources.parquet.ParquetOutputWriter.<init>(ParquetOutputWriter.scala:36)at org.apache.spark.sql.execution.datasources.parquet.ParquetUtils$$anon$1.newInstance(ParquetUtils.scala:490)at org.apache.spark.sql.execution.datasources.SingleDirectoryDataWriter.newOutputWriter(FileFormatDataWriter.scala:161)at org.apache.spark.sql.execution.datasources.SingleDirectoryDataWriter.<init>(FileFormatDataWriter.scala:146)at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeTask(FileFormatWriter.scala:389)at org.apache.spark.sql.execution.datasources.WriteFilesExec.$anonfun$doExecuteWrite$1(WriteFiles.scala:100)at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:890)at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:890)at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)at org.apache.spark.scheduler.Task.run(Task.scala:141)at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+26/10/19 20:11:14 WARN TaskSetManager: Lost task 0.0 in stage 65.0 (TID 837) (192.168.100.142 executor 0): java.io.IOException: Mkdirs failed to create file:/opt/spark/data/citibike_2026_clean.parquet/_temporary/0/_temporary/attempt_202610192011148787230673817193074_0065_m_000000_837 (exists=false, cwd=file:/opt/spark/work/app-20261019194726-0005/0)at org.apache.hadoop.fs.ChecksumFileSystem.create(ChecksumFileSystem.java:515)at org.apache.hadoop.fs.ChecksumFileSystem.create(ChecksumFileSystem.java:500)at org.apache.hadoop.fs.FileSystem.create(FileSystem.java:1195)at org.apache.hadoop.fs.FileSystem.create(FileSystem.java:1175)at org.apache.parquet.hadoop.util.HadoopOutputFile.create(HadoopOutputFile.java:74)at org.apache.parquet.hadoop.ParquetFileWriter.<init>(ParquetFileWriter.java:347)at org.apache.parquet.hadoop.ParquetFileWriter.<init>(ParquetFileWriter.java:314)at org.apache.parquet.hadoop.ParquetOutputFormat.getRecordWriter(ParquetOutputFormat.java:484)at org.apache.parquet.hadoop.ParquetOutputFormat.getRecordWriter(ParquetOutputFormat.java:422)at org.apache.parquet.hadoop.ParquetOutputFormat.getRecordWriter(ParquetOutputFormat.java:411)at org.apache.spark.sql.execution.datasources.parquet.ParquetOutputWriter.<init>(ParquetOutputWriter.scala:36)at org.apache.spark.sql.execution.datasources.parquet.ParquetUtils$$anon$1.newInstance(ParquetUtils.scala:490)at org.apache.spark.sql.execution.datasources.SingleDirectoryDataWriter.newOutputWriter(FileFormatDataWriter.scala:161)at org.apache.spark.sql.execution.datasources.SingleDirectoryDataWriter.<init>(FileFormatDataWriter.scala:146)at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeTask(FileFormatWriter.scala:389)at org.apache.spark.sql.execution.datasources.WriteFilesExec.$anonfun$doExecuteWrite$1(WriteFiles.scala:100)at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:890)at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:890)at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)at org.apache.spark.scheduler.Task.run(Task.scala:141)at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
 [etc, code redacted for log brevity]
 ```
 
@@ -3338,7 +3342,7 @@ Sorry, I hit enter!
 >
 > When you write a DataFrame out to Parquet (`df.write.parquet(...)`), Spark splits the job across your worker nodes. Each worker tries to create a temporary directory on its local filesystem (`file:/opt/spark/data/...`) to stage the output files before committing them.
 >
-> Because `/opt/spark/data/` is mapped via Docker to an NFS share or local mount point on your host, the path `/opt/spark/data` exists inside the driver container, but worker container `10.12.0.142` (executor 0) does not have that exact same directory path mounted or writable at `/opt/spark/data`, or the worker container lacks write permissions to create those temporary directories.
+> Because `/opt/spark/data/` is mapped via Docker to an NFS share or local mount point on your host, the path `/opt/spark/data` exists inside the driver container, but worker container `192.168.100.142` (executor 0) does not have that exact same directory path mounted or writable at `/opt/spark/data`, or the worker container lacks write permissions to create those temporary directories.
 >
 > **The Fix**
 >
@@ -3346,7 +3350,7 @@ Sorry, I hit enter!
 >
 > **Option 1: Write to an absolute host path that every worker mounts identically**
 >
-> Ensure that whatever directory you are writing to is mounted to the exact same absolute path inside every worker container via your Docker run command (`-v /mnt/nfs/sparkdata:/opt/spark/data`). If worker `10.12.0.142` doesn't have `/opt/spark/data` mounted, it will fail instantly when trying to write output parts.
+> Ensure that whatever directory you are writing to is mounted to the exact same absolute path inside every worker container via your Docker run command (`-v /mnt/nfs/sparkdata:/opt/spark/data`). If worker `192.168.100.142` doesn't have `/opt/spark/data` mounted, it will fail instantly when trying to write output parts.
 >
 > **Option 2: Write output through the Driver (or use a shared network path)**
 >
@@ -3517,9 +3521,9 @@ Who's /tmp will this be on?
 > ```python
 > spark = SparkSession.builder \
 >     .appName("dat6003-distributed-analysis") \
->     .master("spark://10.12.0.150:7077") \
->     .config("spark.driver.host", "10.12.0.150") \
->     .config("spark.driver.bindAddress", "10.12.0.150") \
+>     .master("spark://192.168.100.150:7077") \
+>     .config("spark.driver.host", "192.168.100.150") \
+>     .config("spark.driver.bindAddress", "192.168.100.150") \
 > [etc, code redacted for log brevity]
 > ```
 >
@@ -3592,7 +3596,7 @@ I'd like to ssh in, then docker exec in, run the command.
 > ./run_remote_docker.sh "env | grep PYSPARK"
 > ```
 >
-> (Tip: If you haven't already, setting up SSH key authentication using `ssh-copy-id localadmin@<IP>` for each server will allow this script to run instantly without prompting you for passwords every time).
+> (Tip: If you haven't already, setting up SSH key authentication using `ssh-copy-id admin_user@<IP>` for each server will allow this script to run instantly without prompting you for passwords every time).
 
 ---
 
@@ -3601,10 +3605,10 @@ I think we need to have a tuple:
 
 (server, container_name)
 
-because we're going to put 10.12.0.150 twice, once with the jupyter server and once with the master...
+because we're going to put 192.168.100.150 twice, once with the jupyter server and once with the master...
 
 <h3 class="report-h3-response">Response</h3>
-> That is a very smart catch. Since server roles overlap (like your Master and Jupyter notebook running on `10.12.0.150`), pairing each server IP directly with its specific container name gives you total precision.
+> That is a very smart catch. Since server roles overlap (like your Master and Jupyter notebook running on `192.168.100.150`), pairing each server IP directly with its specific container name gives you total precision.
 >
 > **The Updated Script (`run_remote_docker.sh`)**
 >
@@ -3695,9 +3699,9 @@ Same Mkdirs error. It's instrant.
 > ```python
 > spark = SparkSession.builder \
 >     .appName("dat6003-distributed-analysis") \
->     .master("spark://10.12.0.150:7077") \
->     .config("spark.driver.host", "10.12.0.150") \
->     .config("spark.driver.bindAddress", "10.12.0.150") \
+>     .master("spark://192.168.100.150:7077") \
+>     .config("spark.driver.host", "192.168.100.150") \
+>     .config("spark.driver.bindAddress", "192.168.100.150") \
 > [etc, code redacted for log brevity]
 > ```
 >
@@ -5729,7 +5733,7 @@ I guess start with interpreting this PCA.
 
 ---
 
-<h2 class="report-h2">26 Nov 2026</h2>
+<h2 class="report-h2">23 Nov 2026</h2>
 
 <h3 class="report-h3-prompt">Prompt</h3>
 I learned something in my workshop yesterday about using a UDF function to convert a python function to a spark native. This is better than how I was doing this before!
@@ -6697,7 +6701,7 @@ Please can you write a box_plot function following this pattern?
 
 ---
 
-<h2 class="report-h2">23 Nov 2026</h2>
+<h2 class="report-h2">24 Nov 2026</h2>
 
 <h3 class="report-h3-prompt">Prompt</h3>
 Here is my jupyter notebook. There are many Harvard style references used through the markdown cells. I would like you to collect these together into a single Markdown cell. They should be presented alphabetically by author, and use a bullet point marker for each row (-).
@@ -7032,7 +7036,7 @@ I'd like to create a PDF from my Jupyter notebook. How should I go about this on
 
 ---
 
-<h2 class="report-h2">25 Nov 2026</h2>
+<h2 class="report-h2">26 Nov 2026</h2>
 
 <h3 class="report-h3-prompt">Prompt</h3>
 I'd like to add WCSS scoring into this so that I can use the elbow method to detect the best k score.
@@ -7838,7 +7842,6 @@ The dataframe still has the prediction column!
 
 ---
 
-<h2 class="report-h2">26 Nov 2026</h2>
 
 <h3 class="report-h3-prompt">Prompt</h3>
 After the original kmeans clustering exercise, I plotted a few charts where I chose two columns and plotted a scatter of them, colouring them with the cluster number.<br>

@@ -7,8 +7,7 @@
 # The Datasets are huge
 assessment/datasets/*
 !assessment/datasets/.gitkeep
-!assessment/datasets/kmeans/metrics.json
-!assessment/datasets/kmeans_pca/metrics.json
+!assessment/datasets/*.json
 
 *.cache.sqlite
 
