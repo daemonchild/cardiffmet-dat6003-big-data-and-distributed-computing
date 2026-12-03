@@ -166,7 +166,7 @@ Several optimisation techniques implemented in the project attempted to address 
 - DataFrames used repeatedly were cached in memory to avoid rebuilding Directed Acyclic Graph (DAG) execution plans from scratch with each wide operation. 
 - Spark parameters such as `spark.sql.shuffle.partitions` were also tuned to influence partition size and task distribution. The number of partitions was calculated as a direct proportion of memory size on each worker node.
 
-These techniques improved performance, but each introduced a trade-off. Caching improved execution speed but increased memory consumption. Larger partition counts increased parallel execution but also increased scheduling overhead for the Master / Driver node.
+These techniques improve performance, but each introduced a trade-off. Caching improves execution speed but increases memory consumption. Larger partition counts increase parallel execution but also increase scheduling overhead for the Master / Driver node.
 
 The dataset contained approximately 27 million records and could fit into the memory of a high-specification workstation, however the distributed Spark architecture was valuable because of iterative workloads, repeated aggregation tasks, and calculation-heavy machine learning operations. Using Spark gives more benefits than simply being able to handle large datasets in memory.
 

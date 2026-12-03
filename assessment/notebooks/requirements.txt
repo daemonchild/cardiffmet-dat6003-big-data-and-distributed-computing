@@ -8,3 +8,6 @@ pandas
 numpy
 folium
 scipy
+openmeteo_requests
+requests-cache
+retry-requests
