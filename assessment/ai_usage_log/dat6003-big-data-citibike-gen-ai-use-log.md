@@ -1,10 +1,201 @@
 <h1 class="report-title-citi">AI Usage Log — CitiBike Project</h1>
 
+<h2 class="report-h2">Prompt Log</h2>
 
+| Date | Prompt |
+| :--- | :--- |
+| 28 Sept 2026 | I'm running Spark cluster in docker containers on my MacBook.<br>How do I close down all apps running on a Spark cluster? I changed the name and things broke. |
+| 28 Sept 2026 | I have implemented a Spark cluster in Docker containers (docker-compose file attached). I'm getting errors when the CSV files are being accessed by PySpark.<br><br>I am using this python to reference the CSV files in myh Jupyter notebook:<br><br>> dataset_folder = "/opt/spark/data"<br>> csv_path_pattern = f"{dataset_folder}/20260[3-8]*-citibike-tripdata*.csv"<br><br>Does it matter that the containers have different mount points for the same data provided the data is appearing where the software inside the container expects it to be? Where does the spark container expect the data to be? |
+| 28 Sept 2026 | Ah, I see. I don't like that there is a user called joyyan in the notebook container. Why didn't they use a generic username? I've put the notebook mount in /opt/notebooks.<br><br>Except that's not working because it can't browse back up the tree. |
+| 28 Sept 2026 | Great. It's loaded 27 million rows. :-) |
+| 28 Sept 2026 | This old macbook is struggling a bit. I might have to move the spark nodes to my server. It's got 28CPUs and 256GB RAM. And 4TB of SSDs... |
+| 28 Sept 2026 | Just checking that I can use VScode to utilse a remote Jupter server in this context, can't I?<br>I've done this before of course. |
+| 28 Sept 2026 | How can I get my notebook to connect to an existing dataframe in the cluster? I had to restart my notebook kernel, but I don't want to upload all the csvs again. |
+| 28 Sept 2026 | I'd like to check if a folder exists in python, remind me how please! |
+| 28 Sept 2026 | How can I count the number of days in March to August inclusive in python? Can we use datetime and range in a loop? |
+| 28 Sept 2026 | That's great! I'd like to use Python to count CSV files in a folder and calculate their total disk space usage. |
+| 28 Sept 2026 | Please show me how to use PySpark's SizeEstimator to check the exact in-memory memory footprint of df_citibike in Python. <br>I've read that this will give me an estimate of memory used inside the JVM. |
+| 28 Sept 2026 | The Calayst memory usage says it's 3.8GB. This is probably because my 2 workers only have 3 GB each? |
+| 29 Sept 2026 | How do I do a count like Pandas value_counts() using PySpark?<br><br>I'd like to do this for the column "rideable_type". |
+| 29 Sept 2026 | How long should this take to run? |
+| 02 Oct 2026 | I'd quite like to draw a chart showing the distribution of the start time of the trips across the day. Then it would be amazing to find a good way to visualise the average length of each journey by time of the day. That's two charts I think!<br><br>If I'm right the main data processing is done in Spark, and we pass the result to Pandas for plotting. |
+| 02 Oct 2026 | I'd like a heatmap of the length of number of journeys as colouring, vs month and day of the week. |
+| 02 Oct 2026 | This seems to give the exact opposite to what I expected! It's returned all the rows with numeric station ids.<br><br>df_station_patterns = df_citibike \<br><br>.filter(col("start_station_id").isNotNull()) \<br><br>.withColumn("is_alphanumeric", col("start_station_id").rlike("[^0-9.]")) |
+| 02 Oct 2026 | I'm using this code:<br>`nyc_bounds = { "lat_min": 40.496044, "lat_max": 40.915256, "lon_min": -74.255735, "lon_max": -73.700272 } ...`<br>Is there a neat way to siphon off the rows that don't conform to this filter into a separate dataframe which could be used to work with this data specifically later on? |
+| 04 Oct 2026 | Is it possible to get the spark object to provide details of the master and workers, such as version, RAM etc? |
+| 04 Oct 2026 | I'm using the following to filter out-of-bounds GPS values. But it would be cooler to keep the data in one dataframe while labelling it with an out-of-bounds label. Perhaps adding a column which gives the out of bound value column name(s)?<br>`nyc_bounds = ...` |
+| 04 Oct 2026 | I'm getting this error now, but I wasn't before!<br>`# Extract an estimate of the memory usage from the Java DataFrame object ... optimised_plan = df_citibike._jdqueryExecution().optimizedPlan() ...` |
+| 04 Oct 2026 | Another weird error!<br><br>I can't save a parquet file.<br><br>I have exec'd into the docker container and it can write the parquet folder and files inside it!<br>`Py4JJavaError ... df_citibike.write.mode("overwrite").parquet(str(raw_parquet_folder))` |
+| 04 Oct 2026 | The parquet file structure only contains a _SUCCESS file! |
+| 04 Oct 2026 | citibike_count = df_citibike.count()<br><br>[SUCCESS] Successfully loaded 27,124,843 records.<br><br>So it's not empty! |
+| 04 Oct 2026 | `Save the raw data to a Parquet file ... df_citibike.repartition(8).write.mode("overwrite").parquet(parquet_uri) ... Py4JJavaError ...`<br>Inside the worker node, in /opt/spark/data:<br><br>- whoami = spark<br>- can create a folder<br>- can touch a file<br>- can't create a file inside the citibike_2026_raw.parquet folder though! |
+| 04 Oct 2026 | Nope. |
+| 04 Oct 2026 | It takes a whole minute then errors! |
+| 04 Oct 2026 | I want to save a parquet file so that I can upload it to github. The csv files are too big. |
+| 04 Oct 2026 | The annoying thing is that this WAS working before, and now it's stopped. So it would be good to fix this. |
+| 04 Oct 2026 | This isn't the issue. This is a clean new docker container. |
+| 14 Oct 2026 | I'm going to create a complete spark cluster.<br><br>I've got four physical computers.<br><br>Two will be workers, one a master.<br><br>The other will be a jupyter server.<br><br>I've installed Docker and pulled the apache/spark:latest images.<br><br>I want the data to get pushed across the network as needed, rather than putting any kind of shared dataset together.<br><br>Please can you create a basic deployment script for these containers onto each physical linux machine.<br><br>I can ssh into each one directly using an ssh-key, and the user 'admin_user' can run docker commands. |
+| 14 Oct 2026 | My notebook has downloaded the csv files to my jupyter server.<br><br>This is failing though:<br>`# Kill any existing Spark session to avoid conflicts ...` |
+| 14 Oct 2026 | Do I need to run the containers using the host network? |
+| 14 Oct 2026 | I don't want to run any spark components on the Jupyter server. Why would I want to do that, or am I missing something about how PySpark works? |
+| 14 Oct 2026 | I got this error when tryring to connect to the physical spark cluster:<br><br>`IllegalArgumentException ... .appName("dat6003-citibike-distributed-analysis") ...` |
+| 14 Oct 2026 | The spark-master has crashed. It keep crashing:<br><br>`sirius:~# docker logs spark-master ... UnknownHostException: sirius.daemonchild.net ...` |
+| 14 Oct 2026 | This is the error from the docker logs for the master<br>`26/10/14 13:28:43 ERROR TransportRequestHandler ... InvalidClassException: org.apache.spark.rpc.netty.RpcEndpointVerifier$CheckExistence ...` |
+| 14 Oct 2026 | I've got 4.2.0 on both the pyspark pip install and on the servers.<br><br>`26/10/14 13:37:07 ERROR TransportRequestHandler ... InvalidClassException ...` |
+| 14 Oct 2026 | Ok, I'm building a custom Docker container based on the base Jupyter Notebook container.<br>The base-notebook image doesn't have Java installed does it; that would explain a few things! |
+| 18 Oct 2026 | Once the data has been moved for the first time, does it stay cached in place? |
+| 18 Oct 2026 | The count operation has taken over ten minutes so far... and it's not finished. |
+| 18 Oct 2026 | 23 minutes and coiunting! |
+| 18 Oct 2026 | 0/42 completed... |
+| 18 Oct 2026 | I'd assumed that the Hadoop FS would be used under the bonnet. Do we have to configure that? |
+| 18 Oct 2026 | No. I'd like to use a proper cluster.<br><br>I have an NFS server on the same network which I have just configured for access from the IP addresses of all four of the nodes, including jupyter. The nodes are all running alpine linux.<br><br>What do I need to do to configure these? |
+| 18 Oct 2026 | Do both the spark nodes and the jupyter server have to have the same path? |
+| 18 Oct 2026 | I mounted it as /opt/spark/data on them all. |
+| 18 Oct 2026 | It's still on 0/42 after 1min |
+| 18 Oct 2026 | Here are the error logs:<br><br>`[etc, code redacted for log brevity]` |
+| 18 Oct 2026 | `# docker inspect spark-worker \| grep Memory`<br>`"Memory": 0, "MemoryReservation": 0, "MemorySwap": 0, "MemorySwappiness": null,` |
+| 18 Oct 2026 | That works |
+| 18 Oct 2026 | No, I meant the file write works. |
+| 18 Oct 2026 | More error logs for you:<br><br>`Spark Executor Command: "/opt/java/openjdk/bin/java" ...` |
+| 18 Oct 2026 | Caused by: java.io.IOException: Failed to connect to /172.17.0.2:43175 |
+| 18 Oct 2026 | They are all using "network host" except the jupyter container. |
+| 18 Oct 2026 | It's a slightly differnet error!<br><br>`3.5.0 stderr log page for app-20261014154625-0004/23 ...` |
+| 18 Oct 2026 | `3.5.0 stderr log page for app-20261014154940-0005/16 ...` |
+| 18 Oct 2026 | Same error! |
+| 18 Oct 2026 | Not working. Do the workers need the same environment variable? |
+| 18 Oct 2026 | Docker locks:<br>`betelgeuse:/mnt/nfs/sparkdata/DAT6003-Citibike/data# docker logs spark-worker ...` |
+| 18 Oct 2026 | Some people on Reddit have said that this might be down to a mismatch in python versions. |
+| 18 Oct 2026 | Oh no!<br><br>Jupyter has 3.11.6<br><br>The worker and master nodes have 3.8.10 |
+| 18 Oct 2026 | Ok. I've done that.<br><br>Now... before I redeploy the cluster, please confirm that the Jupyter server is the Driver node, which means I can have it as the Master node also? Or do I need to deploy a separate master node? |
+| 18 Oct 2026 | Hmm...<br><br>26/10/19 18:41:38 ERROR TransportRequestHandler ... InvalidClassException: org.apache.spark.deploy.ApplicationDescription ... |
+| 18 Oct 2026 | Argh! I managed to match the python versions, but not the pyspark version on the jupyter server:<br><br>Welcome to ... version 3.3.0 |
+| 18 Oct 2026 | If I type pyspark in the jupyter-spark terminal, I get version 3.3.0 still. |
+| 18 Oct 2026 | I'm still waiting for my kernel to restart. This is vscode for you...! |
+| 18 Oct 2026 | Weird. It's either not installing the right version of pyspark or there's a path problem somewhere.<br><br>`(base) jovyan@rigel:~$ pip install --force-reinstall pyspark==3.5.0 ...` |
+| 19 Oct 2026 | I feel like we are winning.<br><br>I ran an action and got this back from a worker node:<br>`26/10/19 19:15:44 WARN TaskSetManager: Lost task 1.0 in stage 0.0 (TID 1) (192.168.100.141 executor 2): java.io.IOException: Cannot run program "/opt/conda/bin/python": error=2, No such file or directory ...` |
+| 19 Oct 2026 | I still get the same error. |
+| 19 Oct 2026 | That's the correct path, but not working! |
+| 19 Oct 2026 | Nope...! |
+| 19 Oct 2026 | They DO have python installed though.<br><br>`$ docker exec spark-worker which python3`<br><br>`/usr/bin/python3` |
+| 19 Oct 2026 | Two of my nodes have 14GB RAM free, one has 6.6GB. I set the worker memory to 8GB to see what would happen, and the smaller node used 0.0GB... I assume that it will be ignored by my app. |
+| 19 Oct 2026 | In this instance, I'd bet better to take that node out of the cluster unless I can find another RAM stick somewhere. |
+| 19 Oct 2026 | We've done great work this evening. It's nearly all working!<br><br>Just this to go: |
+| 19 Oct 2026 | Sorry, I hit enter!<br><br>`26/10/19 20:11:14 WARN TaskSetManager: Lost task 0.0 in stage 65.0 ... Mkdirs failed to create file:/opt/spark/data/citibike_2026_clean.parquet/_temporary/...` |
+| 19 Oct 2026 | All four containers can write to the /opt/spark/data folder. (I shut down the smaller worker node). |
+| 19 Oct 2026 | This was my previous command, so I don't think it will help:<br><br>df_validated.write.mode("overwrite").parquet("/opt/spark/data/citibike_2026_clean.parquet") |
+| 19 Oct 2026 | The coalesce didn't help. |
+| 19 Oct 2026 | Is is because this is on a NFS server? They all share the same folder...? |
+| 19 Oct 2026 | Who's /tmp will this be on? |
+| 19 Oct 2026 | Can you create a script that let's me run the same command on a list of containers on a list of servers?<br><br>It will be the same containers each time, and the same IPs.<br><br>I'd like to ssh in, then docker exec in, run the command. |
+| 19 Oct 2026 | I think we need to have a tuple:<br><br>(server, container_name)<br><br>because we're going to put 192.168.100.150 twice, once with the jupyter server and once with the master... |
+| 19 Oct 2026 | Can we use colour? |
+| 19 Oct 2026 | I tried "uptime" and got data back, but ls /opt/spark/data gave nothing back?! |
+| 19 Oct 2026 | Yes it works fine. I wasn't quoting the commands.<br><br>raw_parquet_folder = Path("/opt/spark/data/citibike_2026_raw.parquet")<br><br>parquet_uri = f"file://{raw_parquet_folder.absolute()}"<br><br>df_citibike.coalesce(1).write.mode("overwrite").parquet(parquet_uri)<br><br>Same Mkdirs error. It's instrant. |
+| 19 Oct 2026 | It's still not working. We can fix this tomorrow.<br><br>I'm trying to push to github but there is an issue with the datasets I've been testing with. I've deleted the files, but I've got three commits queued but not pushed. I need to remove these, recommit and go from there. |
+| 20 Oct 2026 | I want to push my current git workspace over the online origin. |
+| 26 Oct 2026 | Hey. Why am I getting this?<br><br>`26/10/20 20:13:06 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14_21 ! ...` |
+| 26 Oct 2026 | I'm trying to create a Folium map and I'm using OpenStreetMap, but I get "App is not folloing the tile usage policy".<br>I've aleays had success with this in the past! |
+| 26 Oct 2026 | Nope. That didn't help!<br>`AttributeError ... m = folium.Map(location=[40.7128, -74.0060], zoom_start=13, tiles="CartoDB positron") ... AttributeError: 'str' object has no attribute 'removesuffix'` |
+| 26 Oct 2026 | Hmm. API key required! |
+| 26 Oct 2026 | It works great in the html file, but not if just type 'm' for the display map into the notebook. There are no tiles! |
+| 26 Oct 2026 | The markers appear, but not the tiles. |
+| 26 Oct 2026 | I am using vscode. No, it doesn't work. |
+| 26 Oct 2026 | It did show up... eventually. Weird. VScode is sometimes a bit flaky on this Linux box.<br>I'm looking at the out of bounds trips again, and that is failing too. But in a different way:<br><br>This is the NYC boundaries:<br>{'lat_min': 40.496044, 'lat_max': 40.915256, 'lon_min': -74.255735, 'lon_max': -73.700272}<br><br>This is the code:<br>`print(f"Plotting {len(pdf_oob):,} out-of-bounds records...") ...`<br><br>Look at the result in the map. Why are they INSIDE the boundary?<br>[attached map screenshot] |
+| 26 Oct 2026 | Can you rewrite that with nyc_bounds['lat_min'] etc please? |
+| 26 Oct 2026 | The dataframe is prefiltered and only contains out of bounds data. |
+| 26 Oct 2026 | I'm getting NO dots at all. |
+| 26 Oct 2026 | I am only getting the red dots... |
+| 26 Oct 2026 | I tihnk they are named ok, here are the columns:<br><br>`Index(['ride_id', 'rideable_type', 'started_at', 'ended_at', ...], dtype='object')` |
+| 26 Oct 2026 | The end lats are all null!<br><br>Total rows in pdf_oob: 2,000<br>Non-null start lats: 2,000<br>Non-null end lats:   0 |
+| 26 Oct 2026 | Thats silly. It's the end points that are going to be out of bounds.<br><br>Here's the code that creates the dataframe:<br>`nyc_bounds = { ... }` |
+| 26 Oct 2026 | I swapped that in, but the result is zero!<br><br>[OUTLIERS][Now contains 27,035,621 rows<br><br>[INFO][Out-of-bounds rows removed: 0 |
+| 26 Oct 2026 | Nope. |
+| 26 Oct 2026 | No. It's not working |
+| 26 Oct 2026 | `\|-- ride_id: string (nullable = true) ... Trips with end_lat strictly less than NYC min lat: 0` |
+| 26 Oct 2026 | `+-------------+-------------+-------------+-------------+-----------+-----------+-----------+-----------+`<br>`\|min_start_lat\|max_start_lat\|min_start_lng\|max_start_lng\|min_end_lat\|max_end_lat\|min_end_lng\|max_end_lng\| ...` |
+| 26 Oct 2026 | Does citibike publish a boundary? |
+| 26 Oct 2026 | Please draw me a mermaid markdown diagram that will show how PySpark works with the Driver, a Master and two workers |
+| 26 Oct 2026 | I've been trying to make my notebook code more generalised so that it can run on a variety of Spark setups.<br><br>I've set CLUSTER_MODE to 'local'.<br><br>What's going wrong here?<br>`try: spark.stop() ...` |
+| 26 Oct 2026 | I tried that. Nope. |
+| 26 Oct 2026 | Again, nope:<br><br>`Py4JJavaError ... .config("spark.driver.extraJavaOptions", "-Djava.security.manager=allow") ...` |
+| 26 Oct 2026 | Show me how to check the active Java version from within a Python notebook cell using jpype or Spark. |
+| 26 Oct 2026 | I've installed openjdk 17 because that works inside my containerised version. |
+| 26 Oct 2026 | How do I switch to use it? I'm on popOS. |
+| 26 Oct 2026 | Ok, that worked. I want to make sure my project assessor can run this and they don't have access to Docker. |
+| 26 Oct 2026 | Ok, that's that one fixed. Now:<br><br>`26/10/27 13:23:55 WARN MemoryStore: Not enough space to cache rdd_14_4 in memory! ...` |
+| 27 Oct 2026 | Ok, it's working now. This workstation has 128GB RAM, so I gave the JVM 96...! :)<br><br>I'd like to do this task today. It looks like a good test for the cluster setup.<br><br>`# Task 3: Distributed Clustering ...`<br><br>I'm going to get started on this, but this is for reference to anchor our conversation. |
+| 27 Oct 2026 | Please explain why Spark ML models need vectors when other Python ML models don't. I guess they all convert internally? |
+| 27 Oct 2026 | Please can you give me a Harvard Reference for this:<br><br>https://medium.com/@statistics.sudip/preparing-data-for-apache-spark-ml-model-4fedcc31a0f4 |
+| 27 Oct 2026 | Does Spark 3.5.0 have the concept of pipelines? |
+| 27 Oct 2026 | These transformations can be carried out without shuffle can't they?<br><br>And do I get a dataframe or a rdd at the end? |
+| 27 Oct 2026 | Shame I can't make Spark use my GPU! |
+| 27 Oct 2026 | Yes, but also balance this with running it on my physical cluster.<br><br>This workstation has a 10th Gen i7 with 14Cores, and 128GB RAM (96 allocated).<br><br>The cluster is 3 x 5th Gen i3 with 16GB RAM each and a gigabit network. The data for them is on NFS from a ReadyNAS. |
+| 27 Oct 2026 | Please can you make new graph functions based on this existing one to give my project a consistent look? Line graph and scatter please.<br>`def vertical_bar_graph_multi(data, palette, x_label, y_label, title, **kwargs): ...` |
+| 27 Oct 2026 | What do you think? This is 2.7 million rows.<br>[Attached graph plot from PCA analysis.] |
+| 27 Oct 2026 | Actually, using then colour map is a bit poor. They are too similar.<br><br>Let's use this as a colour_pool:<br><br>`"foreground": { "citiBlue": "#003B70", ... }` |
+| 27 Oct 2026 | [attached Plot] |
+| 27 Oct 2026 | Can we save the predicitions to a json file or something for later use? |
+| 27 Oct 2026 | How can we improve this diagram a bit? I feel like cluster 0 might be hiding. |
+| 27 Oct 2026 | Can we save the model out to a parquet file? |
+| 27 Oct 2026 | I've got an issue.<br><br>I created the parquet files along with all my work today, and added a git commit.<br><br>The upload failed because the git repo is too big.<br><br>I just updated gitignore and commited again.<br><br>How can I go back to where I didn't commit the parquet files? |
+| 28 Oct 2026 | I have a dataframe that I've exported from spark using a groupby then count. It has an index, then a rideable_type column, and a count column.<br><br>I have a pie_chart function that takes a series (like a df['feature'].value_counts() output.<br><br>How can I convert it using numpy? |
+| 28 Oct 2026 | This is part of the work I'm doing on this research question:<br><br>### 4. Duration Anomalies and Asset Vulnerability Risk ...<br><br>This is what we'll be discussing today. |
+| 28 Oct 2026 | Let's start naively, and draw a chart showing binned durations to set the scene.<br><br>Also, there is a problem!<br>Earlier on, I filtered the outliers over 24 hours.<br>I'll go back and carve off a dataset with them in. |
+| 28 Oct 2026 | The graph function x axis labels are coming from the index of the data rather the specified column. I can see that I need to add another kwargs parameter to specify which column. Can you help me modify this function?<br>`def vertical_bar_graph(data, palette, x_label, y_label, title, **kwargs): ...` |
+| 28 Oct 2026 | I'd like to work on adding up the revenue for members and casual users when the exceed their allocated time limits for a ride. This seems like exactly what spark was built for?!<br><br>\|Feature\| Single Ride \| Day Pass \| Citi Bike \| Lyft Pink All Access \| ...<br><br>Let's make spark do some work! |
+| 28 Oct 2026 | Ouch!<br><br>`+-------------+---------------------+----------------+---------------------+`<br>`\|member_casual\|trips_exceeding_limit\|total_extra_mins\|total_extra_revenue_$\| ...` |
+| 28 Oct 2026 | Show me how to pass the top station revenue summary into vertical_bar_graph. |
+| 28 Oct 2026 | Ok, why has this stopped working?<br><br>`# Aggregate revenue summary by user category ... TypeError ...` |
+| 28 Oct 2026 | That's fine, but I'd like to find the offending code in my notebook. |
+| 03 Nov 2026 | Can we create a summary of the null values in the dataset? |
+| 03 Nov 2026 | What about this that I found in a Medium article?<br><br>`null_df = df_citibike.select([ count(when(col(c).isNull(), c)).alias(c) for c in df_citibike.columns ])`<br><br>This works great, but I'd like to calculate the resultant percentage for each column. |
+| 03 Nov 2026 | I've feature engineered a "length_meters" feature using the haversine distance. I've like a graph of the distribution binned into sensible bins:<br><br>0-250m, 251m-500m .... > 20km. |
+| 03 Nov 2026 | Please turn these into Harvard references:<br><br>- https://en.wikipedia.org/wiki/Haversine_formula, accessed on 03/11/2026<br><br>- https://www.walksdevour.com/blog/nyc-by-the-numbers/, accessed on 03/11/2026 |
+| 03 Nov 2026 | And this please: https://pmc.ncbi.nlm.nih.gov/articles/PMC6448781/ |
+| 03 Nov 2026 | This is great. All points noted!<br><br>I'd like to look at this one today:<br><br>### Q5. Commuter Routines vs. Recreational Exploration ... |
+| 03 Nov 2026 | I've been working on plotting the results for this question on to a Folium map.<br>I'd like layers for casual vs member, using this code as the basis:<br><br>`# Initialize map ...` |
+| 05 Nov 2026 | Kmeans Clustering... "Interpret cluster characteristics and critically assess the strengths, limitations and computational trade-offs of distributed clustering."<br><br>I guess start with interpreting this PCA.<br>[Attached PCA plot] |
+| 23 Nov 2026 | I learned something in my workshop yesterday about using a UDF function to convert a python function to a spark native. This is better than how I was doing this before!<br><br>I'm trying to create a UDF function to calculate the haversine distance as follows: ... |
+| 23 Nov 2026 | Can I optimise things further by selecting just the columns I need? |
+| 23 Nov 2026 | I've got this function:<br><br>`def process_heatmap(df_agg, index_col, columns_col, values_col, title, x_label, y_label, file_name): ...`<br><br>I'd like a dictionary and a loop to efficiently draw these heapmaps. |
+| 23 Nov 2026 | Can we use my bubble chart to show anything interesting? |
+| 23 Nov 2026 | We need to adjust something in the graph function.<br>[Bubble plot attached] |
+| 23 Nov 2026 | Explain this... it looks wrong. Why are the bubbles the same size?<br>[Attached bubble plot.] |
+| 23 Nov 2026 | It works fine for the hourly plots, but I guess those are much smaller in magnitude. |
+| 23 Nov 2026 | Ok I've used this to work on question 3. Thoughts?<br><br>`Question: Which stations experience the highest traffic density ...` |
+| 23 Nov 2026 | I don't get the layers showing up as expected in my map, but I do get circles. |
+| 23 Nov 2026 | I feel like there should be a threshold that says "it's a hotspot"...? |
+| 23 Nov 2026 | Can we colour them based on the slice? |
+| 23 Nov 2026 | Is there a way to generate a static image using folium directly? |
+| 23 Nov 2026 | I'm now working on question 4.<br><br>I've got this as a starter: ... |
+| 23 Nov 2026 | Great.<br><br>Now I've been thinking about this code. When there is a lost bike, does City Bike charge just the $1200 lost bike fee, or do they also charge per minute for the extra minutes? Currently, my model charges both fees. ... |
+| 23 Nov 2026 | Can you explain how when/otherwise transforms are efficient please? <br>I've been reading some Reddit posts that suggest that they are, but typically there is not a lot of context. |
+| 23 Nov 2026 | Have you got a reference for this? |
+| 23 Nov 2026 | I'm now working on question 5!<br>Question: How do round-trip frequencies distinguish between routine commuter workflows (members) and tourist or recreational exploration (casual users)? ... |
+| 23 Nov 2026 | The length_metres column is my own calculation; there is no column in the dataset as provided.<br><br>I did your option B already. It's not as great a separation as you'd expect. Casual: 4.5%, member 1.5% (approx). |
+| 23 Nov 2026 | `+-------------+------------------------+--------------------------+`<br>`\|member_casual\|mean_direct_displacement\|median_direct_displacement\| ...` |
+| 23 Nov 2026 | Please can you write a box_plot function following this pattern?<br>[attached graph functions python code] |
+| 24 Nov 2026 | Here is my jupyter notebook. There are many Harvard style references used through the markdown cells. I would like you to collect these together into a single Markdown cell. They should be presented alphabetically by author, and use a bullet point marker for each row (-). |
+| 25 Nov 2026 | I am doing KMeans Clustering.<br><br>I've selected a bunch of features and encoded them. I've used vector assembler to combine them, and then scaled them.<br><br>My dataframe is now huge though: ...<br>Can I remove all the _idx,  _vec, _sin and _cos columns? |
+| 25 Nov 2026 | Would a sample of the 27 million rows be a good idea? |
+| 25 Nov 2026 | What do you make of these plots of the clustering outputs?<br><br>[ATtached kmeans output plots, various features] |
+| 25 Nov 2026 | Please can you create a harvard reference for this: https://www.geeksforgeeks.org/machine-learning/what-is-silhouette-score/ |
+| 25 Nov 2026 | Please can you create a Harvard reference for "High Performance Spark" by Karua, Polak etc al |
+| 25 Nov 2026 | I have to provide a "git log" with my project in a markdown file.<br><br>A log table with the following columns would be a good starting point:<br><br>Date, Commit Message,Size<br><br>Please can you write a python script to produce from a folder that contains  a .git structure?<br><br>I need to use this for two projects, so make it generic and reusable please. |
+| 25 Nov 2026 | I'd like to create a PDF from my Jupyter notebook. How should I go about this on a POPOS Linux machine? I have sudo access and can install tooling as required. |
+| 26 Nov 2026 | I'd like to add WCSS scoring into this so that I can use the elbow method to detect the best k score.<br>Where should I insert it in this wokflow: ... |
+| 26 Nov 2026 | I've been thinking about this. When I draw the elbow graph, I might find that the "best" clusters are at say k=3, but the sillhouette score says that the "best" clusters are at k=6. That would mean I'd have the rerun the clustering with k=3 to access the model.<br><br>I could save out each set of cluster dataframes to parquet files, and optimisiticly keep the best_predictions dataframe in memory too?<br>Disk space isn't an issue.<br><br>Thoughts? |
+| 26 Nov 2026 | Update the K-Means loop to save predictions and models for each k value and let me easily select or override the active k afterward. |
+| 26 Nov 2026 | In class, we discussed how PySpark runs kmeans, kmeans++ or kmeans\|\|... how can I influence which?<br>I'd like to ensure that I'm using kmeans\|\|. |
+| 26 Nov 2026 | I have to run the PCA analysis for various values of k (as in PCA k, not kmeans k). I think I'll use whatever value the original kmeans comes up with for k, then do the PCA for k = (2-4) maybe? |
+| 26 Nov 2026 | How can I make gitignore ignore everything except one file? |
+| 26 Nov 2026 | `[PCA 4][Explained Variance Ratio: [0.12659109 0.11492144 0.11023414 0.10014372]`<br>`[PCA 4][pca_k=4: cumulative explained variance = 0.4519 \| per-component = [0.1266, 0.1149, 0.1102, 0.1001]` |
+| 26 Nov 2026 | Can I improve the data going into this at the feature selection phase? |
+| 26 Nov 2026 | I've already done some of the encoding you mention, but not logp.<br>I went with these features originally: ... |
 
+---
 
-
-
+<h2 class="report-h2">Full AI Log</h2>
 
 <h2 class="report-h2">28 Sept 2026</h2>
 

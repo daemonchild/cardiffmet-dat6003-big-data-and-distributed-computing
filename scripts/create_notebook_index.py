@@ -1,7 +1,7 @@
 import json
 
 # Load notebook file
-notebook_path = "assessment/notebooks/dat6003-big-data-citibike-pyspark.ipynb" 
+notebook_path = "assessment/notebooks/dat6003-big-data-citibike-pyspark-writ1.ipynb" 
 
 with open(notebook_path, "r", encoding="utf-8") as f:
     nb = json.load(f)
