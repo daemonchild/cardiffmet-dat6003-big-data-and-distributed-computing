@@ -1,0 +1,72 @@
+{"label":"1 CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","cache":false,"seconds":2.024}
+{"label":"1 CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","cache":false,"seconds":1.7947}
+{"label":"1 CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","cache":false,"seconds":1.711}
+{"label":"2 CSV Uncached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"local","cache":false,"seconds":8.6997}
+{"label":"2 CSV Uncached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"local","cache":false,"seconds":7.4277}
+{"label":"2 CSV Uncached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"local","cache":false,"seconds":7.413}
+{"label":"3 Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","cache":false,"seconds":0.2885}
+{"label":"3 Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","cache":false,"seconds":0.0819}
+{"label":"3 Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","cache":false,"seconds":0.0952}
+{"label":"4 Parquet Uncached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"local","cache":false,"seconds":1.7489}
+{"label":"4 Parquet Uncached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"local","cache":false,"seconds":1.1068}
+{"label":"4 Parquet Uncached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"local","cache":false,"seconds":1.0983}
+{"label":"5 CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","cache":true,"seconds":26.8073}
+{"label":"5 CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","cache":true,"seconds":0.3724}
+{"label":"5 CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","cache":true,"seconds":0.3568}
+{"label":"6 CSV Cached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"local","cache":false,"seconds":2.3311}
+{"label":"6 CSV Cached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"local","cache":false,"seconds":1.9602}
+{"label":"6 CSV Cached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"local","cache":false,"seconds":2.0374}
+{"label":"7 Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","cache":true,"seconds":19.8071}
+{"label":"7 Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","cache":true,"seconds":0.3097}
+{"label":"7 Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","cache":true,"seconds":0.3498}
+{"label":"8 Parquet Cached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"local","cache":false,"seconds":1.8608}
+{"label":"8 Parquet Cached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"local","cache":false,"seconds":1.8126}
+{"label":"8 Parquet Cached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"local","cache":false,"seconds":1.8828}
+{"label":"1 CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","cache":false,"seconds":2.4511}
+{"label":"1 CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","cache":false,"seconds":1.8731}
+{"label":"1 CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","cache":false,"seconds":1.6545}
+{"label":"2 CSV Uncached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"simulation","cache":false,"seconds":9.0467}
+{"label":"2 CSV Uncached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"simulation","cache":false,"seconds":7.4132}
+{"label":"2 CSV Uncached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"simulation","cache":false,"seconds":7.6819}
+{"label":"3 Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","cache":false,"seconds":0.5072}
+{"label":"3 Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","cache":false,"seconds":0.1154}
+{"label":"3 Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","cache":false,"seconds":0.1011}
+{"label":"4 Parquet Uncached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"simulation","cache":false,"seconds":2.0942}
+{"label":"4 Parquet Uncached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"simulation","cache":false,"seconds":1.3867}
+{"label":"4 Parquet Uncached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"simulation","cache":false,"seconds":1.4835}
+{"label":"5 CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","cache":true,"seconds":28.9563}
+{"label":"5 CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","cache":true,"seconds":0.3968}
+{"label":"5 CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","cache":true,"seconds":0.4141}
+{"label":"6 CSV Cached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"simulation","cache":false,"seconds":2.6347}
+{"label":"6 CSV Cached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"simulation","cache":false,"seconds":2.2286}
+{"label":"6 CSV Cached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"simulation","cache":false,"seconds":2.398}
+{"label":"7 Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","cache":true,"seconds":21.4879}
+{"label":"7 Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","cache":true,"seconds":0.3447}
+{"label":"7 Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","cache":true,"seconds":0.3668}
+{"label":"8 Parquet Cached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"simulation","cache":false,"seconds":2.0824}
+{"label":"8 Parquet Cached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"simulation","cache":false,"seconds":2.418}
+{"label":"8 Parquet Cached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"simulation","cache":false,"seconds":2.2291}
+{"label":"1 CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","cache":false,"seconds":45.6146}
+{"label":"1 CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","cache":false,"seconds":13.5804}
+{"label":"1 CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","cache":false,"seconds":12.3204}
+{"label":"2 CSV Uncached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"physical","cache":false,"seconds":19.6154}
+{"label":"2 CSV Uncached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"physical","cache":false,"seconds":14.6653}
+{"label":"2 CSV Uncached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"physical","cache":false,"seconds":13.3584}
+{"label":"3 Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","cache":false,"seconds":0.8462}
+{"label":"3 Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","cache":false,"seconds":0.2281}
+{"label":"3 Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","cache":false,"seconds":0.1703}
+{"label":"4 Parquet Uncached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"physical","cache":false,"seconds":3.5636}
+{"label":"4 Parquet Uncached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"physical","cache":false,"seconds":2.3218}
+{"label":"4 Parquet Uncached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"physical","cache":false,"seconds":2.3411}
+{"label":"5 CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","cache":true,"seconds":48.6499}
+{"label":"5 CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","cache":true,"seconds":0.7528}
+{"label":"5 CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","cache":true,"seconds":0.8771}
+{"label":"6 CSV Cached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"physical","cache":false,"seconds":4.6172}
+{"label":"6 CSV Cached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"physical","cache":false,"seconds":3.8494}
+{"label":"6 CSV Cached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"physical","cache":false,"seconds":3.5902}
+{"label":"7 Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","cache":true,"seconds":34.2807}
+{"label":"7 Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","cache":true,"seconds":0.5622}
+{"label":"7 Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","cache":true,"seconds":0.591}
+{"label":"8 Parquet Cached GroupBy","failed":false,"error":null,"run":0,"cluster_mode":"physical","cache":false,"seconds":3.5104}
+{"label":"8 Parquet Cached GroupBy","failed":false,"error":null,"run":1,"cluster_mode":"physical","cache":false,"seconds":3.3631}
+{"label":"8 Parquet Cached GroupBy","failed":false,"error":null,"run":2,"cluster_mode":"physical","cache":false,"seconds":3.3401}

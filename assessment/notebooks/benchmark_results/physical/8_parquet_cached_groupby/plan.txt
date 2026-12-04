@@ -1,0 +1,10 @@
+== Physical Plan ==
+*(2) HashAggregate(keys=[member_casual#10925, rideable_type#10914, start_station_id#10918], functions=[count(1)])
++- Exchange hashpartitioning(member_casual#10925, rideable_type#10914, start_station_id#10918, 56), ENSURE_REQUIREMENTS, [plan_id=3145]
+   +- *(1) HashAggregate(keys=[member_casual#10925, rideable_type#10914, start_station_id#10918], functions=[partial_count(1)])
+      +- InMemoryTableScan [rideable_type#10914, start_station_id#10918, member_casual#10925]
+            +- InMemoryRelation [ride_id#10913, rideable_type#10914, started_at#10915, ended_at#10916, start_station_name#10917, start_station_id#10918, end_station_name#10919, end_station_id#10920, start_lat#10921, start_lng#10922, end_lat#10923, end_lng#10924, member_casual#10925], StorageLevel(memory, 1 replicas)
+                  +- *(1) ColumnarToRow
+                     +- FileScan parquet [ride_id#10913,rideable_type#10914,started_at#10915,ended_at#10916,start_station_name#10917,start_station_id#10918,end_station_name#10919,end_station_id#10920,start_lat#10921,start_lng#10922,end_lat#10923,end_lng#10924,member_casual#10925] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/df_citibike_base.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_...
+
+

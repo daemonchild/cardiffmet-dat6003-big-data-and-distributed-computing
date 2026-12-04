@@ -1,0 +1,4 @@
+== Physical Plan ==
+FileScan csv [ride_id#10857,rideable_type#10858,started_at#10859,ended_at#10860,start_station_name#10861,start_station_id#10862,end_station_name#10863,end_station_id#10864,start_lat#10865,start_lng#10866,end_lat#10867,end_lng#10868,member_casual#10869] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(34 paths)[file:/opt/spark/data/202603-citibike-tripdata_1.csv, file:/opt/spark/..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<ride_id:string,rideable_type:string,started_at:string,ended_at:string,start_station_name:s...
+
+
