@@ -1,0 +1,41 @@
+== Physical Plan ==
+* HashAggregate (6)
++- Exchange (5)
+   +- * HashAggregate (4)
+      +- InMemoryTableScan (1)
+            +- InMemoryRelation (2)
+                  +- Scan csv  (3)
+
+
+(1) InMemoryTableScan
+Output [3]: [rideable_type#160007, start_station_id#160011, member_casual#160018]
+Arguments: [rideable_type#160007, start_station_id#160011, member_casual#160018]
+
+(2) InMemoryRelation
+Arguments: [ride_id#160006, rideable_type#160007, started_at#160008, ended_at#160009, start_station_name#160010, start_station_id#160011, end_station_name#160012, end_station_id#160013, start_lat#160014, start_lng#160015, end_lat#160016, end_lng#160017, member_casual#160018], StorageLevel(memory, 1 replicas)
+
+(3) Scan csv 
+Output [13]: [ride_id#160006, rideable_type#160007, started_at#160008, ended_at#160009, start_station_name#160010, start_station_id#160011, end_station_name#160012, end_station_id#160013, start_lat#160014, start_lng#160015, end_lat#160016, end_lng#160017, member_casual#160018]
+Batched: false
+Location: InMemoryFileIndex [file:/opt/spark/data/202603-citibike-tripdata_1.csv, ... 28 entries]
+ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_name:string,start_station_id:string,end_station_name:string,end_station_id:string,start_lat:double,start_lng:double,end_lat:double,end_lng:double,member_casual:string>
+
+(4) HashAggregate [codegen id : 1]
+Input [3]: [rideable_type#160007, start_station_id#160011, member_casual#160018]
+Keys [3]: [member_casual#160018, rideable_type#160007, start_station_id#160011]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#161810L]
+Results [4]: [member_casual#160018, rideable_type#160007, start_station_id#160011, count#161811L]
+
+(5) Exchange
+Input [4]: [member_casual#160018, rideable_type#160007, start_station_id#160011, count#161811L]
+Arguments: hashpartitioning(member_casual#160018, rideable_type#160007, start_station_id#160011, 256), ENSURE_REQUIREMENTS, [plan_id=36786]
+
+(6) HashAggregate [codegen id : 2]
+Input [4]: [member_casual#160018, rideable_type#160007, start_station_id#160011, count#161811L]
+Keys [3]: [member_casual#160018, rideable_type#160007, start_station_id#160011]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#161613L]
+Results [4]: [member_casual#160018, rideable_type#160007, start_station_id#160011, count(1)#161613L AS count#161599L]
+
+

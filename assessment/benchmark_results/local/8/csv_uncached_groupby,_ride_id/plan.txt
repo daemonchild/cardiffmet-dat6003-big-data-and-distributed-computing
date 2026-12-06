@@ -1,0 +1,32 @@
+== Physical Plan ==
+* HashAggregate (4)
++- Exchange (3)
+   +- * HashAggregate (2)
+      +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [1]: [ride_id#0]
+Batched: false
+Location: InMemoryFileIndex [file:/opt/spark/data/202603-citibike-tripdata_1.csv, ... 28 entries]
+ReadSchema: struct<ride_id:string>
+
+(2) HashAggregate [codegen id : 1]
+Input [1]: [ride_id#0]
+Keys [1]: [ride_id#0]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#169L]
+Results [2]: [ride_id#0, count#170L]
+
+(3) Exchange
+Input [2]: [ride_id#0, count#170L]
+Arguments: hashpartitioning(ride_id#0, 8), ENSURE_REQUIREMENTS, [plan_id=263]
+
+(4) HashAggregate [codegen id : 2]
+Input [2]: [ride_id#0, count#170L]
+Keys [1]: [ride_id#0]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#168L]
+Results [2]: [ride_id#0, count(1)#168L AS count#154L]
+
+

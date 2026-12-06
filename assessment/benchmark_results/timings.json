@@ -1,0 +1,756 @@
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":2.0956}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":1.3783}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":1.3831}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":6.9141}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":6.526}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":6.3665}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":9.6157}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":9.2344}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":9.1454}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":0.3291}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":0.0628}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":0.0686}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":2.0318}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":1.0031}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":0.9678}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":8.2977}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":6.5219}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":7.1286}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":true,"fileformat":"csv","seconds":24.3356}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":true,"fileformat":"csv","seconds":0.2881}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":true,"fileformat":"csv","seconds":0.2975}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":1.9877}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":1.5509}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":1.5837}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":5.1869}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":4.987}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"csv","seconds":5.2688}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":true,"fileformat":"parquet","seconds":20.5426}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":true,"fileformat":"parquet","seconds":0.2718}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":true,"fileformat":"parquet","seconds":0.4139}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":1.7369}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":1.6994}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":1.6224}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":5.6612}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":5.8295}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":8,"cache":false,"fileformat":"parquet","seconds":8.0013}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":1.2344}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":1.353}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":1.4247}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":7.0182}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":6.5934}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":6.4025}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":9.4603}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":8.9379}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":8.7891}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":0.2324}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":0.0498}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":0.0611}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":1.214}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":0.9553}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":0.9483}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":5.4499}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":7.3376}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":5.3292}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":true,"fileformat":"csv","seconds":23.9139}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":true,"fileformat":"csv","seconds":0.2523}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":true,"fileformat":"csv","seconds":0.3142}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":1.6983}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":1.6033}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":1.5058}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":4.6036}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":4.8273}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"csv","seconds":4.4056}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":true,"fileformat":"parquet","seconds":17.0562}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":true,"fileformat":"parquet","seconds":0.2549}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":true,"fileformat":"parquet","seconds":0.2772}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":1.7573}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":1.7213}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":1.764}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":5.146}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":7.0715}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":16,"cache":false,"fileformat":"parquet","seconds":8.001}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":1.2206}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":1.3112}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":1.3246}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":6.6856}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":6.3605}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":6.394}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":9.291}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":8.7713}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":8.6573}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":0.1321}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":0.0404}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":0.0407}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":1.1825}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":0.9488}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":0.9186}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":5.4963}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":5.5115}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":8.0666}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":true,"fileformat":"csv","seconds":23.6939}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":true,"fileformat":"csv","seconds":0.2499}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":true,"fileformat":"csv","seconds":0.3048}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":2.2214}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":1.6548}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":1.636}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":4.5293}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":4.346}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"csv","seconds":6.4639}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":true,"fileformat":"parquet","seconds":16.8979}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":true,"fileformat":"parquet","seconds":0.2596}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":true,"fileformat":"parquet","seconds":0.2541}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":1.7024}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":1.7257}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":1.7141}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":5.3825}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":6.8362}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":32,"cache":false,"fileformat":"parquet","seconds":7.0731}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":1.1918}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":1.311}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":1.3832}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":6.9002}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":6.7832}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":6.7336}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":9.4117}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":8.9032}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":8.7584}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":0.0956}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":0.0392}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":0.0406}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":1.2275}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":1.0264}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":0.9451}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":5.6762}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":8.3032}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":5.2855}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":true,"fileformat":"csv","seconds":23.5}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":true,"fileformat":"csv","seconds":0.2638}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":true,"fileformat":"csv","seconds":0.2811}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":1.936}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":1.6065}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":1.5298}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":4.6149}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":4.4195}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"csv","seconds":4.4417}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":true,"fileformat":"parquet","seconds":17.0933}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":true,"fileformat":"parquet","seconds":0.2793}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":true,"fileformat":"parquet","seconds":0.2722}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":1.8259}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":1.8036}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":1.7594}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":5.7627}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":7.3006}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":40,"cache":false,"fileformat":"parquet","seconds":8.3771}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":1.1297}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":1.309}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":1.3953}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":6.9032}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":6.6237}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":6.5213}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":9.3808}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":8.7687}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":8.5788}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":0.1214}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":0.0394}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":0.0423}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":1.222}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":0.9443}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":0.9607}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":5.636}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":5.5701}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":9.0556}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":true,"fileformat":"csv","seconds":23.5857}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":true,"fileformat":"csv","seconds":0.439}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":true,"fileformat":"csv","seconds":0.4023}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":1.7949}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":1.6395}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":1.6782}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":4.5421}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":5.1769}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"csv","seconds":4.5933}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":true,"fileformat":"parquet","seconds":16.756}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":true,"fileformat":"parquet","seconds":0.2667}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":true,"fileformat":"parquet","seconds":0.2686}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":1.8971}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":1.7958}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":1.7902}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":5.575}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":5.583}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":64,"cache":false,"fileformat":"parquet","seconds":8.391}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":1.1531}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":1.3321}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":1.2911}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":7.1361}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":6.8447}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":6.6618}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":9.457}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":8.9826}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":8.7242}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":0.1218}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":0.038}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":0.0384}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":1.3675}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":0.9841}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":1.0082}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":6.2387}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":5.776}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":7.1785}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":true,"fileformat":"csv","seconds":23.8466}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":true,"fileformat":"csv","seconds":0.3016}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":true,"fileformat":"csv","seconds":0.2532}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":1.8707}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":1.7042}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":1.6539}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":4.5185}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":4.5127}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"csv","seconds":4.5249}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":true,"fileformat":"parquet","seconds":16.6607}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":true,"fileformat":"parquet","seconds":0.2662}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":true,"fileformat":"parquet","seconds":0.2657}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":1.7364}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":1.7348}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":1.7589}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":5.7665}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":6.2155}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":128,"cache":false,"fileformat":"parquet","seconds":7.205}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":1.1741}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":1.2916}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":1.3518}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":6.8335}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":6.4864}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":6.5075}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":9.3119}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":8.7999}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":8.8081}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":0.1114}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":0.0491}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":0.0418}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":1.2785}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":1.0556}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":1.0518}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":5.2796}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":4.8732}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":5.7808}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":true,"fileformat":"csv","seconds":23.6665}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":true,"fileformat":"csv","seconds":0.3994}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":true,"fileformat":"csv","seconds":0.3873}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":2.0132}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":1.7789}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":1.8619}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":4.5611}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":4.8421}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"csv","seconds":4.4352}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":true,"fileformat":"parquet","seconds":16.7147}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":true,"fileformat":"parquet","seconds":0.2492}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":true,"fileformat":"parquet","seconds":0.263}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":2.014}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":1.9185}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":1.8662}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":4.9365}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":5.1862}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"local","partition_count":256,"cache":false,"fileformat":"parquet","seconds":5.0543}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":3.5582}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":1.5141}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":1.5084}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":7.7654}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":6.2381}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":5.4214}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":10.4611}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":9.7005}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":9.5986}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":0.7286}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":0.1908}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":0.2101}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":2.8848}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":1.6714}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":1.8502}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":11.5159}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":7.7679}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":8.7436}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":true,"fileformat":"csv","seconds":25.5293}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":true,"fileformat":"csv","seconds":0.4278}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":true,"fileformat":"csv","seconds":0.4346}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":2.5556}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":1.9391}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":1.9328}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":6.3976}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":6.4039}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"csv","seconds":6.1359}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":true,"fileformat":"parquet","seconds":26.7498}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":true,"fileformat":"parquet","seconds":0.4798}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":true,"fileformat":"parquet","seconds":0.4612}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":2.6816}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":2.8501}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":2.4281}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":8.2902}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":8.3879}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":8,"cache":false,"fileformat":"parquet","seconds":7.545}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":3.6773}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":1.7002}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":1.613}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":8.2315}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":6.3227}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":5.7332}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":11.0754}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":9.7096}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":9.1386}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":0.6544}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":0.1657}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":0.1872}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":2.7099}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":1.9971}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":1.789}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":8.566}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":7.5861}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":7.6041}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":true,"fileformat":"csv","seconds":25.1545}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":true,"fileformat":"csv","seconds":0.457}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":true,"fileformat":"csv","seconds":0.3873}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":2.8864}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":1.8667}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":1.8703}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":5.9447}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":5.9544}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"csv","seconds":6.0093}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":true,"fileformat":"parquet","seconds":23.199}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":true,"fileformat":"parquet","seconds":0.4654}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":true,"fileformat":"parquet","seconds":0.4169}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":3.4395}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":2.6145}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":2.7654}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":7.6821}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":7.0174}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":16,"cache":false,"fileformat":"parquet","seconds":7.0256}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":3.7099}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":1.4253}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":1.4799}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":8.4646}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":6.3295}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":5.8987}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":10.9217}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":9.4677}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":9.4172}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":0.6369}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":0.1577}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":0.2024}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":2.5576}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":2.1654}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":1.8405}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":8.6316}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":7.9328}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":7.2413}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":true,"fileformat":"csv","seconds":25.5058}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":true,"fileformat":"csv","seconds":0.3778}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":true,"fileformat":"csv","seconds":0.3821}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":2.4376}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":1.8352}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":1.7868}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":5.8412}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":5.3281}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"csv","seconds":5.6697}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":true,"fileformat":"parquet","seconds":23.7799}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":true,"fileformat":"parquet","seconds":0.4532}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":true,"fileformat":"parquet","seconds":0.4339}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":2.3807}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":2.2699}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":2.3443}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":6.9287}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":6.7844}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":32,"cache":false,"fileformat":"parquet","seconds":6.8486}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":3.5123}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":1.6424}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":1.4834}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":8.148}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":6.4969}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":6.1126}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":11.0817}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":9.1759}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":8.8121}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":0.6259}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":0.1705}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":0.2234}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":2.8251}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":1.9677}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":2.3585}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":8.4841}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":7.8153}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":7.3122}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":true,"fileformat":"csv","seconds":26.6733}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":true,"fileformat":"csv","seconds":0.4602}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":true,"fileformat":"csv","seconds":0.4437}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":2.7699}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":2.1645}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":1.8145}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":5.6764}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":5.3465}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"csv","seconds":5.6813}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":true,"fileformat":"parquet","seconds":23.7692}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":true,"fileformat":"parquet","seconds":0.4122}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":true,"fileformat":"parquet","seconds":0.4279}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":2.5802}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":2.4191}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":3.007}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":6.9561}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":6.8471}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":40,"cache":false,"fileformat":"parquet","seconds":7.0564}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":3.3385}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":1.9691}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":1.477}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":8.4975}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":6.7638}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":6.0879}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":10.9877}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":9.1953}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":9.0668}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":0.7246}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":0.1815}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":0.1312}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":2.7768}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":1.8661}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":1.8395}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":8.6989}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":7.6677}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":7.4958}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":true,"fileformat":"csv","seconds":25.1854}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":true,"fileformat":"csv","seconds":0.3559}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":true,"fileformat":"csv","seconds":0.3611}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":2.7289}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":2.1652}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":1.9591}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":5.7808}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":5.1848}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"csv","seconds":5.2479}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":true,"fileformat":"parquet","seconds":22.9172}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":true,"fileformat":"parquet","seconds":0.3919}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":true,"fileformat":"parquet","seconds":0.4381}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":2.4287}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":2.4802}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":2.4523}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":6.7963}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":7.1527}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":64,"cache":false,"fileformat":"parquet","seconds":6.8685}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":3.5474}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":1.5854}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":1.5783}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":9.0607}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":7.2075}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":6.8101}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":11.7114}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":10.1902}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":9.2128}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":0.6042}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":0.168}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":0.1382}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":3.2281}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":2.2497}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":1.9106}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":8.1429}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":7.43}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":7.6071}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":true,"fileformat":"csv","seconds":25.7104}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":true,"fileformat":"csv","seconds":0.4123}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":true,"fileformat":"csv","seconds":0.416}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":2.9006}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":2.2243}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":2.1866}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":6.0344}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":5.4125}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"csv","seconds":5.4591}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":true,"fileformat":"parquet","seconds":23.0462}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":true,"fileformat":"parquet","seconds":0.4471}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":true,"fileformat":"parquet","seconds":0.4514}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":2.6134}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":2.384}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":3.0648}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":7.5372}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":6.9144}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":128,"cache":false,"fileformat":"parquet","seconds":6.941}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":3.3985}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":1.5862}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":1.5113}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":10.0147}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":7.4607}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":7.0253}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":12.0772}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":9.7159}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":9.1306}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":0.6577}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":0.1364}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":0.1248}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":3.1318}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":2.3288}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":2.3633}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":9.4297}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":8.3009}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":8.1163}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":true,"fileformat":"csv","seconds":25.1334}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":true,"fileformat":"csv","seconds":0.5381}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":true,"fileformat":"csv","seconds":0.3871}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":3.1475}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":2.2668}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":2.4369}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":6.1397}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":5.7055}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"csv","seconds":5.7466}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":true,"fileformat":"parquet","seconds":23.391}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":true,"fileformat":"parquet","seconds":0.4166}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":true,"fileformat":"parquet","seconds":0.4031}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":3.1041}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":2.8137}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":2.8032}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":8.421}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":8.2015}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"simulation","partition_count":256,"cache":false,"fileformat":"parquet","seconds":7.8343}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":27.86}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":20.1667}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":12.8589}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":13.4134}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":13.5071}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":12.0067}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":18.6569}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":16.7956}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":15.862}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":1.0024}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":0.228}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":0.178}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":3.2588}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":2.3049}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":2.2392}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":12.0001}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":12.1172}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":10.4087}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":true,"fileformat":"csv","seconds":43.3246}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":true,"fileformat":"csv","seconds":0.5033}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":true,"fileformat":"csv","seconds":0.6053}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":3.8556}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":3.1479}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":3.0789}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":9.519}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":8.8544}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"csv","seconds":9.0601}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":true,"fileformat":"parquet","seconds":33.2801}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":true,"fileformat":"parquet","seconds":0.5619}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":true,"fileformat":"parquet","seconds":0.4994}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":3.3808}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":3.3982}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":3.3801}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":9.5135}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":9.9538}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":8,"cache":false,"fileformat":"parquet","seconds":9.8159}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":4.8591}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":2.5616}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":2.6454}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":13.4314}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":11.6552}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":10.7347}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":16.5522}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":14.7935}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":14.461}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":1.4399}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":0.1776}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":0.1768}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":3.0688}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":2.4092}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":2.0731}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":10.1032}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":8.5568}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":8.7478}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":true,"fileformat":"csv","seconds":43.6233}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":true,"fileformat":"csv","seconds":0.5153}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":true,"fileformat":"csv","seconds":0.5877}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":3.6668}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":3.0084}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":2.8866}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":8.1224}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":7.7958}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"csv","seconds":7.6913}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":true,"fileformat":"parquet","seconds":32.101}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":true,"fileformat":"parquet","seconds":0.6651}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":true,"fileformat":"parquet","seconds":0.5634}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":3.3261}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":3.3134}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":3.3384}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":8.9299}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":8.5826}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":16,"cache":false,"fileformat":"parquet","seconds":8.3106}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":4.4266}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":2.6602}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":2.375}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":13.6991}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":12.4026}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":11.3904}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":16.9498}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":15.6547}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":15.8081}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":0.9862}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":0.2559}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":0.1961}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":3.5013}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":2.2471}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":2.1613}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":9.6649}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":8.6323}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":8.5575}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":true,"fileformat":"csv","seconds":43.9699}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":true,"fileformat":"csv","seconds":0.5375}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":true,"fileformat":"csv","seconds":0.6329}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":3.8703}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":3.2167}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":3.1422}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":7.9634}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":7.6843}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"csv","seconds":7.6043}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":true,"fileformat":"parquet","seconds":31.6709}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":true,"fileformat":"parquet","seconds":0.5789}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":true,"fileformat":"parquet","seconds":0.6405}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":3.4198}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":3.3786}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":3.2922}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":8.5071}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":8.6083}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":32,"cache":false,"fileformat":"parquet","seconds":8.5756}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":4.5346}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":2.9894}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":2.6373}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":13.2353}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":11.1699}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":10.7988}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":17.1204}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":14.4299}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":14.4034}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":0.989}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":0.2256}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":0.164}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":3.4271}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":2.3573}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":2.2021}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":9.6815}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":8.8263}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":8.7509}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":true,"fileformat":"csv","seconds":44.1664}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":true,"fileformat":"csv","seconds":0.5599}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":true,"fileformat":"csv","seconds":0.5663}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":3.9376}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":3.2532}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":3.2919}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":8.1149}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":7.4144}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"csv","seconds":7.6456}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":true,"fileformat":"parquet","seconds":31.9889}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":true,"fileformat":"parquet","seconds":0.5412}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":true,"fileformat":"parquet","seconds":0.5186}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":3.6602}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":3.6607}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":3.6021}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":8.3906}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":8.2887}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":40,"cache":false,"fileformat":"parquet","seconds":8.4687}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":5.0534}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":2.3753}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":2.5207}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":13.7487}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":11.9812}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":11.4186}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":17.1693}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":15.002}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":14.7541}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":0.953}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":0.2669}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":0.1702}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":3.3799}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":2.4103}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":2.2252}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":9.8355}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":8.9326}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":8.6676}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":true,"fileformat":"csv","seconds":44.9602}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":true,"fileformat":"csv","seconds":0.5547}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":true,"fileformat":"csv","seconds":0.5529}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":4.127}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":3.1469}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":3.0663}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":8.4963}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":7.6083}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"csv","seconds":7.5855}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":true,"fileformat":"parquet","seconds":32.9449}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":true,"fileformat":"parquet","seconds":0.5585}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":true,"fileformat":"parquet","seconds":0.6206}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":3.4092}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":3.2791}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":3.3584}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":8.4188}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":8.622}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":64,"cache":false,"fileformat":"parquet","seconds":8.3543}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":4.5032}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":2.846}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":2.6519}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":14.44}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":11.9326}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":12.1444}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":17.4017}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":15.2017}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":14.6767}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":1.001}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":0.1814}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":0.1699}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":3.5666}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":2.6627}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":2.4698}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":9.2601}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":8.7519}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":8.4765}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":true,"fileformat":"csv","seconds":44.9164}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":true,"fileformat":"csv","seconds":0.5412}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":true,"fileformat":"csv","seconds":0.5108}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":4.2772}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":3.3513}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":3.3455}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":7.8723}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":7.9317}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"csv","seconds":7.5114}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":true,"fileformat":"parquet","seconds":31.437}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":true,"fileformat":"parquet","seconds":0.5269}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":true,"fileformat":"parquet","seconds":0.6113}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":3.7384}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":3.7557}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":3.6958}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":8.3361}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":8.2355}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":128,"cache":false,"fileformat":"parquet","seconds":8.142}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":5.7257}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":2.8589}
+{"label":"CSV Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":2.361}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":15.4686}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":12.2512}
+{"label":"CSV Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":11.6483}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":17.7414}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":15.3797}
+{"label":"CSV Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":15.0544}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":0.9303}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":0.3166}
+{"label":"Parquet Uncached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":0.2157}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":4.2171}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":2.8777}
+{"label":"Parquet Uncached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":2.5191}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":10.4514}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":9.37}
+{"label":"Parquet Uncached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":9.236}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":true,"fileformat":"csv","seconds":42.1014}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":true,"fileformat":"csv","seconds":0.5233}
+{"label":"CSV Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":true,"fileformat":"csv","seconds":0.5374}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":4.3916}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":3.6451}
+{"label":"CSV Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":3.7081}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":8.5164}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":8.115}
+{"label":"CSV Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"csv","seconds":8.0912}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":true,"fileformat":"parquet","seconds":31.3852}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":true,"fileformat":"parquet","seconds":0.5886}
+{"label":"Parquet Cached Load and Count","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":true,"fileformat":"parquet","seconds":0.6362}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":3.8169}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":3.7839}
+{"label":"Parquet Cached GroupBy, columns","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":3.6711}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":0,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":9.0821}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":1,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":9.08}
+{"label":"Parquet Cached GroupBy, ride_id","failed":false,"error":null,"run":2,"cluster_mode":"physical","partition_count":256,"cache":false,"fileformat":"parquet","seconds":8.8674}

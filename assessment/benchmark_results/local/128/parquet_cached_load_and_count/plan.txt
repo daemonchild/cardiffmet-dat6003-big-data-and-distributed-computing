@@ -1,0 +1,24 @@
+== Physical Plan ==
+InMemoryTableScan (1)
+   +- InMemoryRelation (2)
+         +- * ColumnarToRow (4)
+            +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [13]: [ride_id#40034, rideable_type#40035, started_at#40036, ended_at#40037, start_station_name#40038, start_station_id#40039, end_station_name#40040, end_station_id#40041, start_lat#40042, start_lng#40043, end_lat#40044, end_lng#40045, member_casual#40046]
+Arguments: [ride_id#40034, rideable_type#40035, started_at#40036, ended_at#40037, start_station_name#40038, start_station_id#40039, end_station_name#40040, end_station_id#40041, start_lat#40042, start_lng#40043, end_lat#40044, end_lng#40045, member_casual#40046]
+
+(2) InMemoryRelation
+Arguments: [ride_id#40034, rideable_type#40035, started_at#40036, ended_at#40037, start_station_name#40038, start_station_id#40039, end_station_name#40040, end_station_id#40041, start_lat#40042, start_lng#40043, end_lat#40044, end_lng#40045, member_casual#40046], StorageLevel(memory, 1 replicas)
+
+(3) Scan parquet 
+Output [13]: [ride_id#40034, rideable_type#40035, started_at#40036, ended_at#40037, start_station_name#40038, start_station_id#40039, end_station_name#40040, end_station_id#40041, start_lat#40042, start_lng#40043, end_lat#40044, end_lng#40045, member_casual#40046]
+Batched: true
+Location: InMemoryFileIndex [file:/opt/spark/data/df_citibike_base.parquet]
+ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_name:string,start_station_id:string,end_station_name:string,end_station_id:string,start_lat:double,start_lng:double,end_lat:double,end_lng:double,member_casual:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [13]: [ride_id#40034, rideable_type#40035, started_at#40036, ended_at#40037, start_station_name#40038, start_station_id#40039, end_station_name#40040, end_station_id#40041, start_lat#40042, start_lng#40043, end_lat#40044, end_lng#40045, member_casual#40046]
+
+

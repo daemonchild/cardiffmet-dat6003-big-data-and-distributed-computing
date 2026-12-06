@@ -1,0 +1,45 @@
+== Physical Plan ==
+* HashAggregate (7)
++- Exchange (6)
+   +- * HashAggregate (5)
+      +- InMemoryTableScan (1)
+            +- InMemoryRelation (2)
+                  +- * ColumnarToRow (4)
+                     +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [3]: [rideable_type#72031, start_station_id#72035, member_casual#72042]
+Arguments: [rideable_type#72031, start_station_id#72035, member_casual#72042]
+
+(2) InMemoryRelation
+Arguments: [ride_id#72030, rideable_type#72031, started_at#72032, ended_at#72033, start_station_name#72034, start_station_id#72035, end_station_name#72036, end_station_id#72037, start_lat#72038, start_lng#72039, end_lat#72040, end_lng#72041, member_casual#72042], StorageLevel(memory, 1 replicas)
+
+(3) Scan parquet 
+Output [13]: [ride_id#72030, rideable_type#72031, started_at#72032, ended_at#72033, start_station_name#72034, start_station_id#72035, end_station_name#72036, end_station_id#72037, start_lat#72038, start_lng#72039, end_lat#72040, end_lng#72041, member_casual#72042]
+Batched: true
+Location: InMemoryFileIndex [file:/opt/spark/data/df_citibike_base.parquet]
+ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_name:string,start_station_id:string,end_station_name:string,end_station_id:string,start_lat:double,start_lng:double,end_lat:double,end_lng:double,member_casual:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [13]: [ride_id#72030, rideable_type#72031, started_at#72032, ended_at#72033, start_station_name#72034, start_station_id#72035, end_station_name#72036, end_station_id#72037, start_lat#72038, start_lng#72039, end_lat#72040, end_lng#72041, member_casual#72042]
+
+(5) HashAggregate [codegen id : 1]
+Input [3]: [rideable_type#72031, start_station_id#72035, member_casual#72042]
+Keys [3]: [member_casual#72042, rideable_type#72031, start_station_id#72035]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#77654L]
+Results [4]: [member_casual#72042, rideable_type#72031, start_station_id#72035, count#77655L]
+
+(6) Exchange
+Input [4]: [member_casual#72042, rideable_type#72031, start_station_id#72035, count#77655L]
+Arguments: hashpartitioning(member_casual#72042, rideable_type#72031, start_station_id#72035, 32), ENSURE_REQUIREMENTS, [plan_id=17549]
+
+(7) HashAggregate [codegen id : 2]
+Input [4]: [member_casual#72042, rideable_type#72031, start_station_id#72035, count#77655L]
+Keys [3]: [member_casual#72042, rideable_type#72031, start_station_id#72035]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#77457L]
+Results [4]: [member_casual#72042, rideable_type#72031, start_station_id#72035, count(1)#77457L AS count#77443L]
+
+

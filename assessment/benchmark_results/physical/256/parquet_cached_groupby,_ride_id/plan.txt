@@ -1,0 +1,45 @@
+== Physical Plan ==
+* HashAggregate (7)
++- Exchange (6)
+   +- * HashAggregate (5)
+      +- InMemoryTableScan (1)
+            +- InMemoryRelation (2)
+                  +- * ColumnarToRow (4)
+                     +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [1]: [ride_id#160019]
+Arguments: [ride_id#160019]
+
+(2) InMemoryRelation
+Arguments: [ride_id#160019, rideable_type#160020, started_at#160021, ended_at#160022, start_station_name#160023, start_station_id#160024, end_station_name#160025, end_station_id#160026, start_lat#160027, start_lng#160028, end_lat#160029, end_lng#160030, member_casual#160031], StorageLevel(memory, 1 replicas)
+
+(3) Scan parquet 
+Output [13]: [ride_id#160019, rideable_type#160020, started_at#160021, ended_at#160022, start_station_name#160023, start_station_id#160024, end_station_name#160025, end_station_id#160026, start_lat#160027, start_lng#160028, end_lat#160029, end_lng#160030, member_casual#160031]
+Batched: true
+Location: InMemoryFileIndex [file:/opt/spark/data/df_citibike_base.parquet]
+ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_name:string,start_station_id:string,end_station_name:string,end_station_id:string,start_lat:double,start_lng:double,end_lat:double,end_lng:double,member_casual:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [13]: [ride_id#160019, rideable_type#160020, started_at#160021, ended_at#160022, start_station_name#160023, start_station_id#160024, end_station_name#160025, end_station_id#160026, start_lat#160027, start_lng#160028, end_lat#160029, end_lng#160030, member_casual#160031]
+
+(5) HashAggregate [codegen id : 1]
+Input [1]: [ride_id#160019]
+Keys [1]: [ride_id#160019]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#166919L]
+Results [2]: [ride_id#160019, count#166920L]
+
+(6) Exchange
+Input [2]: [ride_id#160019, count#166920L]
+Arguments: hashpartitioning(ride_id#160019, 256), ENSURE_REQUIREMENTS, [plan_id=37390]
+
+(7) HashAggregate [codegen id : 2]
+Input [2]: [ride_id#160019, count#166920L]
+Keys [1]: [ride_id#160019]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#166723L]
+Results [2]: [ride_id#160019, count(1)#166723L AS count#166709L]
+
+

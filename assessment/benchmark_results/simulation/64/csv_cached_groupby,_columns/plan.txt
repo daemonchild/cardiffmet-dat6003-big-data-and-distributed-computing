@@ -1,0 +1,41 @@
+== Physical Plan ==
+* HashAggregate (6)
++- Exchange (5)
+   +- * HashAggregate (4)
+      +- InMemoryTableScan (1)
+            +- InMemoryRelation (2)
+                  +- Scan csv  (3)
+
+
+(1) InMemoryTableScan
+Output [3]: [rideable_type#88016, start_station_id#88020, member_casual#88027]
+Arguments: [rideable_type#88016, start_station_id#88020, member_casual#88027]
+
+(2) InMemoryRelation
+Arguments: [ride_id#88015, rideable_type#88016, started_at#88017, ended_at#88018, start_station_name#88019, start_station_id#88020, end_station_name#88021, end_station_id#88022, start_lat#88023, start_lng#88024, end_lat#88025, end_lng#88026, member_casual#88027], StorageLevel(memory, 1 replicas)
+
+(3) Scan csv 
+Output [13]: [ride_id#88015, rideable_type#88016, started_at#88017, ended_at#88018, start_station_name#88019, start_station_id#88020, end_station_name#88021, end_station_id#88022, start_lat#88023, start_lng#88024, end_lat#88025, end_lng#88026, member_casual#88027]
+Batched: false
+Location: InMemoryFileIndex [file:/opt/spark/data/202603-citibike-tripdata_1.csv, ... 28 entries]
+ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_name:string,start_station_id:string,end_station_name:string,end_station_id:string,start_lat:double,start_lng:double,end_lat:double,end_lng:double,member_casual:string>
+
+(4) HashAggregate [codegen id : 1]
+Input [3]: [rideable_type#88016, start_station_id#88020, member_casual#88027]
+Keys [3]: [member_casual#88027, rideable_type#88016, start_station_id#88020]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#89819L]
+Results [4]: [member_casual#88027, rideable_type#88016, start_station_id#88020, count#89820L]
+
+(5) Exchange
+Input [4]: [member_casual#88027, rideable_type#88016, start_station_id#88020, count#89820L]
+Arguments: hashpartitioning(member_casual#88027, rideable_type#88016, start_station_id#88020, 64), ENSURE_REQUIREMENTS, [plan_id=20694]
+
+(6) HashAggregate [codegen id : 2]
+Input [4]: [member_casual#88027, rideable_type#88016, start_station_id#88020, count#89820L]
+Keys [3]: [member_casual#88027, rideable_type#88016, start_station_id#88020]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#89622L]
+Results [4]: [member_casual#88027, rideable_type#88016, start_station_id#88020, count(1)#89622L AS count#89608L]
+
+

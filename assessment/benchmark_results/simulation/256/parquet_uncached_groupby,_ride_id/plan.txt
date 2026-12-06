@@ -1,0 +1,36 @@
+== Physical Plan ==
+* HashAggregate (5)
++- Exchange (4)
+   +- * HashAggregate (3)
+      +- * ColumnarToRow (2)
+         +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [1]: [ride_id#104000]
+Batched: true
+Location: InMemoryFileIndex [file:/opt/spark/data/df_citibike_base.parquet]
+ReadSchema: struct<ride_id:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [1]: [ride_id#104000]
+
+(3) HashAggregate [codegen id : 1]
+Input [1]: [ride_id#104000]
+Keys [1]: [ride_id#104000]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#104287L]
+Results [2]: [ride_id#104000, count#104288L]
+
+(4) Exchange
+Input [2]: [ride_id#104000, count#104288L]
+Arguments: hashpartitioning(ride_id#104000, 256), ENSURE_REQUIREMENTS, [plan_id=23988]
+
+(5) HashAggregate [codegen id : 2]
+Input [2]: [ride_id#104000, count#104288L]
+Keys [1]: [ride_id#104000]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#104286L]
+Results [2]: [ride_id#104000, count(1)#104286L AS count#104272L]
+
+

@@ -1,0 +1,45 @@
+== Physical Plan ==
+* HashAggregate (7)
++- Exchange (6)
+   +- * HashAggregate (5)
+      +- InMemoryTableScan (1)
+            +- InMemoryRelation (2)
+                  +- * ColumnarToRow (4)
+                     +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [1]: [ride_id#80029]
+Arguments: [ride_id#80029]
+
+(2) InMemoryRelation
+Arguments: [ride_id#80029, rideable_type#80030, started_at#80031, ended_at#80032, start_station_name#80033, start_station_id#80034, end_station_name#80035, end_station_id#80036, start_lat#80037, start_lng#80038, end_lat#80039, end_lng#80040, member_casual#80041], StorageLevel(memory, 1 replicas)
+
+(3) Scan parquet 
+Output [13]: [ride_id#80029, rideable_type#80030, started_at#80031, ended_at#80032, start_station_name#80033, start_station_id#80034, end_station_name#80035, end_station_id#80036, start_lat#80037, start_lng#80038, end_lat#80039, end_lng#80040, member_casual#80041]
+Batched: true
+Location: InMemoryFileIndex [file:/opt/spark/data/df_citibike_base.parquet]
+ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_name:string,start_station_id:string,end_station_name:string,end_station_id:string,start_lat:double,start_lng:double,end_lat:double,end_lng:double,member_casual:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [13]: [ride_id#80029, rideable_type#80030, started_at#80031, ended_at#80032, start_station_name#80033, start_station_id#80034, end_station_name#80035, end_station_id#80036, start_lat#80037, start_lng#80038, end_lat#80039, end_lng#80040, member_casual#80041]
+
+(5) HashAggregate [codegen id : 1]
+Input [1]: [ride_id#80029]
+Keys [1]: [ride_id#80029]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#86929L]
+Results [2]: [ride_id#80029, count#86930L]
+
+(6) Exchange
+Input [2]: [ride_id#80029, count#86930L]
+Arguments: hashpartitioning(ride_id#80029, 40), ENSURE_REQUIREMENTS, [plan_id=19510]
+
+(7) HashAggregate [codegen id : 2]
+Input [2]: [ride_id#80029, count#86930L]
+Keys [1]: [ride_id#80029]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#86733L]
+Results [2]: [ride_id#80029, count(1)#86733L AS count#86719L]
+
+

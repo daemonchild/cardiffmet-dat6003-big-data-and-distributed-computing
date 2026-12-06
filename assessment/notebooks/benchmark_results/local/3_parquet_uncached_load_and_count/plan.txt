@@ -1,5 +1,0 @@
-== Physical Plan ==
-*(1) ColumnarToRow
-+- FileScan parquet [ride_id#30,rideable_type#31,started_at#32,ended_at#33,start_station_name#34,start_station_id#35,end_station_name#36,end_station_id#37,start_lat#38,start_lng#39,end_lat#40,end_lng#41,member_casual#42] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/df_citibike_base.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_...
-
-

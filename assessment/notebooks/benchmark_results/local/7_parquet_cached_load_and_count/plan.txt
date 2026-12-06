@@ -1,7 +1,0 @@
-== Physical Plan ==
-InMemoryTableScan [ride_id#73, rideable_type#74, started_at#75, ended_at#76, start_station_name#77, start_station_id#78, end_station_name#79, end_station_id#80, start_lat#81, start_lng#82, end_lat#83, end_lng#84, member_casual#85]
-   +- InMemoryRelation [ride_id#73, rideable_type#74, started_at#75, ended_at#76, start_station_name#77, start_station_id#78, end_station_name#79, end_station_id#80, start_lat#81, start_lng#82, end_lat#83, end_lng#84, member_casual#85], StorageLevel(memory, 1 replicas)
-         +- *(1) ColumnarToRow
-            +- FileScan parquet [ride_id#73,rideable_type#74,started_at#75,ended_at#76,start_station_name#77,start_station_id#78,end_station_name#79,end_station_id#80,start_lat#81,start_lng#82,end_lat#83,end_lng#84,member_casual#85] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/df_citibike_base.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_...
-
-

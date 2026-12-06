@@ -1,8 +1,0 @@
-== Physical Plan ==
-*(2) HashAggregate(keys=[member_casual#5462, rideable_type#5451, start_station_id#5455], functions=[count(1)])
-+- Exchange hashpartitioning(member_casual#5462, rideable_type#5451, start_station_id#5455, 56), ENSURE_REQUIREMENTS, [plan_id=1504]
-   +- *(1) HashAggregate(keys=[member_casual#5462, rideable_type#5451, start_station_id#5455], functions=[partial_count(1)])
-      +- *(1) ColumnarToRow
-         +- FileScan parquet [rideable_type#5451,start_station_id#5455,member_casual#5462] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/opt/spark/data/df_citibike_base.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<rideable_type:string,start_station_id:string,member_casual:string>
-
-

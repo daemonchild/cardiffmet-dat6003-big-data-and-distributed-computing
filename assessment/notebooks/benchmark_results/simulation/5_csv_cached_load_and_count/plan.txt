@@ -1,6 +1,0 @@
-== Physical Plan ==
-InMemoryTableScan [ride_id#5480, rideable_type#5481, started_at#5482, ended_at#5483, start_station_name#5484, start_station_id#5485, end_station_name#5486, end_station_id#5487, start_lat#5488, start_lng#5489, end_lat#5490, end_lng#5491, member_casual#5492]
-   +- InMemoryRelation [ride_id#5480, rideable_type#5481, started_at#5482, ended_at#5483, start_station_name#5484, start_station_id#5485, end_station_name#5486, end_station_id#5487, start_lat#5488, start_lng#5489, end_lat#5490, end_lng#5491, member_casual#5492], StorageLevel(memory, 1 replicas)
-         +- FileScan csv [ride_id#5480,rideable_type#5481,started_at#5482,ended_at#5483,start_station_name#5484,start_station_id#5485,end_station_name#5486,end_station_id#5487,start_lat#5488,start_lng#5489,end_lat#5490,end_lng#5491,member_casual#5492] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(34 paths)[file:/opt/spark/data/202603-citibike-tripdata_1.csv, file:/opt/spark/..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<ride_id:string,rideable_type:string,started_at:string,ended_at:string,start_station_name:s...
-
-

@@ -1,0 +1,41 @@
+== Physical Plan ==
+* HashAggregate (6)
++- Exchange (5)
+   +- * HashAggregate (4)
+      +- InMemoryTableScan (1)
+            +- InMemoryRelation (2)
+                  +- Scan csv  (3)
+
+
+(1) InMemoryTableScan
+Output [1]: [ride_id#152007]
+Arguments: [ride_id#152007]
+
+(2) InMemoryRelation
+Arguments: [ride_id#152007, rideable_type#152008, started_at#152009, ended_at#152010, start_station_name#152011, start_station_id#152012, end_station_name#152013, end_station_id#152014, start_lat#152015, start_lng#152016, end_lat#152017, end_lng#152018, member_casual#152019], StorageLevel(memory, 1 replicas)
+
+(3) Scan csv 
+Output [13]: [ride_id#152007, rideable_type#152008, started_at#152009, ended_at#152010, start_station_name#152011, start_station_id#152012, end_station_name#152013, end_station_id#152014, start_lat#152015, start_lng#152016, end_lat#152017, end_lng#152018, member_casual#152019]
+Batched: false
+Location: InMemoryFileIndex [file:/opt/spark/data/202603-citibike-tripdata_1.csv, ... 28 entries]
+ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_name:string,start_station_id:string,end_station_name:string,end_station_id:string,start_lat:double,start_lng:double,end_lat:double,end_lng:double,member_casual:string>
+
+(4) HashAggregate [codegen id : 1]
+Input [1]: [ride_id#152007]
+Keys [1]: [ride_id#152007]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#155087L]
+Results [2]: [ride_id#152007, count#155088L]
+
+(5) Exchange
+Input [2]: [ride_id#152007, count#155088L]
+Arguments: hashpartitioning(ride_id#152007, 128), ENSURE_REQUIREMENTS, [plan_id=35171]
+
+(6) HashAggregate [codegen id : 2]
+Input [2]: [ride_id#152007, count#155088L]
+Keys [1]: [ride_id#152007]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#154891L]
+Results [2]: [ride_id#152007, count(1)#154891L AS count#154877L]
+
+

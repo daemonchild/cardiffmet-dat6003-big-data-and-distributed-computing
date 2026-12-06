@@ -1,0 +1,24 @@
+== Physical Plan ==
+InMemoryTableScan (1)
+   +- InMemoryRelation (2)
+         +- * ColumnarToRow (4)
+            +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [13]: [ride_id#128023, rideable_type#128024, started_at#128025, ended_at#128026, start_station_name#128027, start_station_id#128028, end_station_name#128029, end_station_id#128030, start_lat#128031, start_lng#128032, end_lat#128033, end_lng#128034, member_casual#128035]
+Arguments: [ride_id#128023, rideable_type#128024, started_at#128025, ended_at#128026, start_station_name#128027, start_station_id#128028, end_station_name#128029, end_station_id#128030, start_lat#128031, start_lng#128032, end_lat#128033, end_lng#128034, member_casual#128035]
+
+(2) InMemoryRelation
+Arguments: [ride_id#128023, rideable_type#128024, started_at#128025, ended_at#128026, start_station_name#128027, start_station_id#128028, end_station_name#128029, end_station_id#128030, start_lat#128031, start_lng#128032, end_lat#128033, end_lng#128034, member_casual#128035], StorageLevel(memory, 1 replicas)
+
+(3) Scan parquet 
+Output [13]: [ride_id#128023, rideable_type#128024, started_at#128025, ended_at#128026, start_station_name#128027, start_station_id#128028, end_station_name#128029, end_station_id#128030, start_lat#128031, start_lng#128032, end_lat#128033, end_lng#128034, member_casual#128035]
+Batched: true
+Location: InMemoryFileIndex [file:/opt/spark/data/df_citibike_base.parquet]
+ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_name:string,start_station_id:string,end_station_name:string,end_station_id:string,start_lat:double,start_lng:double,end_lat:double,end_lng:double,member_casual:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [13]: [ride_id#128023, rideable_type#128024, started_at#128025, ended_at#128026, start_station_name#128027, start_station_id#128028, end_station_name#128029, end_station_id#128030, start_lat#128031, start_lng#128032, end_lat#128033, end_lng#128034, member_casual#128035]
+
+

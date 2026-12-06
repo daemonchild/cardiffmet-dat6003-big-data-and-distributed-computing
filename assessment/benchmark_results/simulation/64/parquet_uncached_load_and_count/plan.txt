@@ -1,0 +1,15 @@
+== Physical Plan ==
+* ColumnarToRow (2)
++- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [13]: [ride_id#88002, rideable_type#88003, started_at#88004, ended_at#88005, start_station_name#88006, start_station_id#88007, end_station_name#88008, end_station_id#88009, start_lat#88010, start_lng#88011, end_lat#88012, end_lng#88013, member_casual#88014]
+Batched: true
+Location: InMemoryFileIndex [file:/opt/spark/data/df_citibike_base.parquet]
+ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_name:string,start_station_id:string,end_station_name:string,end_station_id:string,start_lat:double,start_lng:double,end_lat:double,end_lng:double,member_casual:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [13]: [ride_id#88002, rideable_type#88003, started_at#88004, ended_at#88005, start_station_name#88006, start_station_id#88007, end_station_name#88008, end_station_id#88009, start_lat#88010, start_lng#88011, end_lat#88012, end_lng#88013, member_casual#88014]
+
+

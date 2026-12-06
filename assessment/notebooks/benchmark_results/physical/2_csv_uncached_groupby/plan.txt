@@ -1,7 +1,0 @@
-== Physical Plan ==
-*(2) HashAggregate(keys=[member_casual#10869, rideable_type#10858, start_station_id#10862], functions=[count(1)])
-+- Exchange hashpartitioning(member_casual#10869, rideable_type#10858, start_station_id#10862, 56), ENSURE_REQUIREMENTS, [plan_id=2330]
-   +- *(1) HashAggregate(keys=[member_casual#10869, rideable_type#10858, start_station_id#10862], functions=[partial_count(1)])
-      +- FileScan csv [rideable_type#10858,start_station_id#10862,member_casual#10869] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(34 paths)[file:/opt/spark/data/202603-citibike-tripdata_1.csv, file:/opt/spark/..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<rideable_type:string,start_station_id:string,member_casual:string>
-
-

@@ -1,0 +1,45 @@
+== Physical Plan ==
+* HashAggregate (7)
++- Exchange (6)
+   +- * HashAggregate (5)
+      +- InMemoryTableScan (1)
+            +- InMemoryRelation (2)
+                  +- * ColumnarToRow (4)
+                     +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [3]: [rideable_type#40, start_station_id#44, member_casual#51]
+Arguments: [rideable_type#40, start_station_id#44, member_casual#51]
+
+(2) InMemoryRelation
+Arguments: [ride_id#39, rideable_type#40, started_at#41, ended_at#42, start_station_name#43, start_station_id#44, end_station_name#45, end_station_id#46, start_lat#47, start_lng#48, end_lat#49, end_lng#50, member_casual#51], StorageLevel(memory, 1 replicas)
+
+(3) Scan parquet 
+Output [13]: [ride_id#39, rideable_type#40, started_at#41, ended_at#42, start_station_name#43, start_station_id#44, end_station_name#45, end_station_id#46, start_lat#47, start_lng#48, end_lat#49, end_lng#50, member_casual#51]
+Batched: true
+Location: InMemoryFileIndex [file:/opt/spark/data/df_citibike_base.parquet]
+ReadSchema: struct<ride_id:string,rideable_type:string,started_at:timestamp,ended_at:timestamp,start_station_name:string,start_station_id:string,end_station_name:string,end_station_id:string,start_lat:double,start_lng:double,end_lat:double,end_lng:double,member_casual:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [13]: [ride_id#39, rideable_type#40, started_at#41, ended_at#42, start_station_name#43, start_station_id#44, end_station_name#45, end_station_id#46, start_lat#47, start_lng#48, end_lat#49, end_lng#50, member_casual#51]
+
+(5) HashAggregate [codegen id : 1]
+Input [3]: [rideable_type#40, start_station_id#44, member_casual#51]
+Keys [3]: [member_casual#51, rideable_type#40, start_station_id#44]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#5663L]
+Results [4]: [member_casual#51, rideable_type#40, start_station_id#44, count#5664L]
+
+(6) Exchange
+Input [4]: [member_casual#51, rideable_type#40, start_station_id#44, count#5664L]
+Arguments: hashpartitioning(member_casual#51, rideable_type#40, start_station_id#44, 8), ENSURE_REQUIREMENTS, [plan_id=1457]
+
+(7) HashAggregate [codegen id : 2]
+Input [4]: [member_casual#51, rideable_type#40, start_station_id#44, count#5664L]
+Keys [3]: [member_casual#51, rideable_type#40, start_station_id#44]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#5466L]
+Results [4]: [member_casual#51, rideable_type#40, start_station_id#44, count(1)#5466L AS count#5452L]
+
+

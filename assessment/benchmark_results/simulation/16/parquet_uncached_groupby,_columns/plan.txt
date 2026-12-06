@@ -1,0 +1,36 @@
+== Physical Plan ==
+* HashAggregate (5)
++- Exchange (4)
+   +- * HashAggregate (3)
+      +- * ColumnarToRow (2)
+         +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [rideable_type#64006, start_station_id#64010, member_casual#64017]
+Batched: true
+Location: InMemoryFileIndex [file:/opt/spark/data/df_citibike_base.parquet]
+ReadSchema: struct<rideable_type:string,start_station_id:string,member_casual:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [rideable_type#64006, start_station_id#64010, member_casual#64017]
+
+(3) HashAggregate [codegen id : 1]
+Input [3]: [rideable_type#64006, start_station_id#64010, member_casual#64017]
+Keys [3]: [member_casual#64017, rideable_type#64006, start_station_id#64010]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#64251L]
+Results [4]: [member_casual#64017, rideable_type#64006, start_station_id#64010, count#64252L]
+
+(4) Exchange
+Input [4]: [member_casual#64017, rideable_type#64006, start_station_id#64010, count#64252L]
+Arguments: hashpartitioning(member_casual#64017, rideable_type#64006, start_station_id#64010, 16), ENSURE_REQUIREMENTS, [plan_id=14842]
+
+(5) HashAggregate [codegen id : 2]
+Input [4]: [member_casual#64017, rideable_type#64006, start_station_id#64010, count#64252L]
+Keys [3]: [member_casual#64017, rideable_type#64006, start_station_id#64010]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#64249L]
+Results [4]: [member_casual#64017, rideable_type#64006, start_station_id#64010, count(1)#64249L AS count#64235L]
+
+
