@@ -1,5 +1,29 @@
 # cardiffmet-dat6003-big-data-and-distributed-computing
 
+## Repository Folder Structure
+
+```
+|── README.md                                   <-- This file
+├── assessment                                  <-- Main assessment folder
+│   ├── ai_usage_log                                <-- AI usage log
+│   ├── containers                                  <-- Docker container specifications
+│   │   ├── daemonchild-jupyter-spark-3.5.0
+│   │   └── daemonchild-jupyter-spark-4.2.0
+│   ├── datasets                                    <-- Dataset folder
+│   │   ├── kmeans
+│   │   └── kmeans_pca
+│   ├── git_log                                     <-- Git commit log
+│   ├── notebooks                                   <-- Jupyter notebooks (Writ1)
+│   │   ├── graphs                                      <-- Graph output
+│   │   ├── images                                      <-- Images used in notebook
+│   │   ├── maps                                        <-- Mapping output
+│   │   └── utils                                       <-- Utils python library
+│   └── writ1                                   <-- Writ1 Folder
+│   └── writ2                                   <-- Writ2 Folder
+├── scripts                                     <-- Helper Scripts
+└── uni_documents                               <-- University assessment brief documents
+```
+
 # Writ 1 - Task/Assessment brief:
 The aim of this assessment is to critically evaluate and implement distributed computing paradigms, applying advanced techniques to perform exploratory data analysis (EDA), clustering, and prediction modelling on the NYC Citi Bike Trip History dataset. 
 
