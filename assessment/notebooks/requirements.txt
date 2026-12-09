@@ -6,6 +6,7 @@ seaborn
 pyspark==4.2.0
 pandas
 numpy
+scikit-learn
 folium
 scipy
 openmeteo_requests

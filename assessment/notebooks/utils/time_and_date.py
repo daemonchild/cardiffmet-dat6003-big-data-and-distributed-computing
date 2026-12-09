@@ -24,6 +24,13 @@ def get_current_utc_time() -> str:
     return normalise_timestamp(datetime.now(timezone.utc))
 
 
+def get_current_date() -> str:
+    """
+    Returns the current date as a string in the format: YYYY-MM-DD
+    """
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
 def normalise_timestamp(ts_input=None) -> str:
         """
         Normalises a timestamp to a standardised UTC string format.

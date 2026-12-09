@@ -28,7 +28,7 @@ def show_gradients(palette):
     """
     Visualises the gradients defined in the provided palette dictionary.
     """
-    for key in ['cmap_one', 'cmap_two']:
+    for key in ['cmap_one', 'cmap_two', 'cmap_three', 'cmap_four']:
         if key in palette['figure']:
             fig, ax = plt.subplots(figsize=(6, 1))
             fig.subplots_adjust(bottom=0.5)
@@ -652,7 +652,7 @@ def scatter_graph(x, y, palette, x_label, y_label, title, **kwargs):
   ax.set_facecolor(palette["figure"]["bgcolour"])
 
   # Extract colour pool list
-  colour_pool = list(palette["foreground"].values())
+  colour_pool = list(palette["categorical"].values())
 
   # Determine if plotting discrete categories or a single color
   if c is not None:
