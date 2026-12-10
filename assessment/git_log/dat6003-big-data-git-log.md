@@ -2,6 +2,21 @@
 
 | Date | Commit Message | Size |
 | :--- | :--- | ---: |
+| 2026-12-10 | Created PDFs of notebooks. | +18060 lines (+29441/-11381), 3 bin |
+| 2026-12-09 | KMeans clustering completed to my satisfaction, including ARI and PCA loadings. Writ 1 report needs final edit in desktop Word. | +56392 lines (+165652/-109260), 143 bin |
+| 2026-12-08 | Re ran models | +3 lines (+39/-36) |
+| 2026-12-08 | Rewrote Kmeans pipeline into a function, added second runs for Trip Behaviour and Station Profile clustering models. Still inconclusive. | -23994 lines (+96166/-120160), 101 bin |
+| 2026-12-07 | Editing Writ1. Q5 finished, Q6 added, Tast 2C completed. Graphs | +15402 lines (+16565/-1163), 15 bin |
+| 2026-12-07 | Tiny edits, tidied code in notebook. | -24 lines (+1/-25), 5 bin |
+| 2026-12-07 | Reworking Writ 1 to get under word limit. | -8638 lines (+1422/-10060), 4 bin |
+| 2026-12-06 | Ran benchmarks, including partition count experiments | +27831 lines (+28413/-582), 9 bin |
+| 2026-12-04 | Benchmarks code written and run, with results to interpret. | +2208 lines (+2672/-464), 7 bin |
+| 2026-12-03 | Ran entire notebook, all graphs and maps reproduced. | +328085 lines (+328542/-457), 53 bin |
+| 2026-12-03 | Writ 2 - Completed, Writ 1 - 12K words. Kmeans clustering reworked and completed for two dimensions. | -334978 lines (+1219/-336197), 55 bin |
+| 2026-12-03 | SPlit out report text from Jupyter notebook into a Word document. Needs to be reduced in size! Also added Q6 regarding weather. Adding second KMeans clustering exercise, | -459838 lines (+220801/-680639), 70 bin |
+| 2026-12-02 | Reworked pre-processing pipeline to use 'flag then filter' for efficiency.  All Task 2 questions reworked after findings faults in pipeline. Q4 report sections reworked particularly and new mapping drawn. Also added timers and .explain() and plan discussion. | +13298 lines (+48115/-34817), 35 bin |
+| 2026-11-30 | Adjusted Haversine function Had used degrees for cos() not radians! | 0 lines (+5/-5) |
+| 2026-11-29 | Updated gource video and gitlog (won't be shown in gitlog, funnily enough!) | +1 lines (+1/-0), 4 bin |
 | 2026-11-29 | Final run of Writ 1 notebook, recreated all graphs and maps. Will update git log one more time after this, proof readingin notwithstanding. | +21444 lines (+255185/-233741), 13 bin |
 | 2026-11-29 | Writ 1 completed. Writ 2 completed. AI Use log extracted, checked, tidied and completed. | +8324 lines (+9120/-796), 7 bin |
 | 2026-11-25 | Typo on map location on website. | 0 lines (+1/-1) |

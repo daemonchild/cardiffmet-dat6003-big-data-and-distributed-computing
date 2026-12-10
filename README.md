@@ -6,20 +6,20 @@
 |── README.md                                   <-- This file
 ├── assessment                                  <-- Main assessment folder
 │   ├── ai_usage_log                                <-- AI usage log
+│   ├── benchmark_results                           <-- Results for 750+ benchmark runs
 │   ├── containers                                  <-- Docker container specifications
 │   │   ├── daemonchild-jupyter-spark-3.5.0
 │   │   └── daemonchild-jupyter-spark-4.2.0
 │   ├── datasets                                    <-- Dataset folder
-│   │   ├── kmeans
-│   │   └── kmeans_pca
 │   ├── git_log                                     <-- Git commit log
 │   ├── notebooks                                   <-- Jupyter notebooks (Writ1)
 │   │   ├── graphs                                      <-- Graph output
 │   │   ├── images                                      <-- Images used in notebook
 │   │   ├── maps                                        <-- Mapping output
 │   │   └── utils                                       <-- Utils python library
-│   └── writ1                                   <-- Writ1 Folder
-│   └── writ2                                   <-- Writ2 Folder
+│   └── style-sheets                                <-- CSS for converting Markdown to reports
+│   └── writ1                                       <-- Writ1 Folder
+│   └── writ2                                       <-- Writ2 Folder
 ├── scripts                                     <-- Helper Scripts
 └── uni_documents                               <-- University assessment brief documents
 ```
