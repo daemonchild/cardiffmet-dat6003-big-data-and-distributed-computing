@@ -2,6 +2,9 @@
 
 | Date | Commit Message | Size |
 | :--- | :--- | ---: |
+| 2026-12-10 | Replotted scatter graph and maps for screenshots. | +9170 lines (+131248/-122078), 43 bin |
+| 2026-12-10 | Writ 1 document completed except needs new version of maps with proper legends adding. | +18276 lines (+18276/-0), 1 bin |
+| 2026-12-10 | Updated readme, and git log. | +15 lines (+19/-4) |
 | 2026-12-10 | Created PDFs of notebooks. | +18060 lines (+29441/-11381), 3 bin |
 | 2026-12-09 | KMeans clustering completed to my satisfaction, including ARI and PCA loadings. Writ 1 report needs final edit in desktop Word. | +56392 lines (+165652/-109260), 143 bin |
 | 2026-12-08 | Re ran models | +3 lines (+39/-36) |
