@@ -386,7 +386,7 @@ def heatmap(data, palette, x_label, y_label, title, **kwargs):
     fig, ax = plt.subplots(figsize=(14, 6), facecolor=palette['figure']['bgcolour'])
     ax.set_facecolor(palette['figure']['bgcolour'])
 
-    # Draw the heatmap using a clean sequential colormap (or a custom gradient from your palette)
+    # Draw the heatmap 
     sns.heatmap(
         data, 
         ax=ax, 
@@ -429,8 +429,8 @@ def plot_bubble_chart(data, x_col, y_col, size_col, colour_col, palette, title, 
     - x_col: column name for the x-axis (e.g., 'Launch Year' or 'Hour_of_Day')
     - y_col: column name for the categorical y-axis (e.g., 'Type')
     - size_col: column name controlling bubble sizing
-    - color_col: column name controlling bubble color mapping
-    - palette: Dictionary containing color settings for the graph
+    - colour_col: column name controlling bubble colour mapping
+    - palette: Dictionary containing colour settings for the graph
     - title: Graph title
     - x_label: Label for the x-axis
     - y_label: Label for the y-axis
@@ -446,14 +446,14 @@ def plot_bubble_chart(data, x_col, y_col, size_col, colour_col, palette, title, 
     label_rotation = kwargs.get('label_rotation', 0)
     file_name = kwargs.get('file_name', None)
 
-    # Extract color properties safely from your palette dictionary
-    bg_color = palette['figure']['bgcolour']
-    text_color = palette['figure']['text_colour']
-    line_color = palette['figure']['lines']
+    # Extract colour properties
+    bg_colour = palette['figure']['bgcolour']
+    text_colour = palette['figure']['text_colour']
+    line_colour = palette['figure']['lines']
     
     # Create figure with the palette background
-    fig, ax = plt.subplots(figsize=(14, 8), facecolor=bg_color)
-    ax.set_facecolor(bg_color)
+    fig, ax = plt.subplots(figsize=(14, 8), facecolor=bg_colour)
+    ax.set_facecolor(bg_colour)
 
     # Scatter plot mapping bubbles
     scatter = ax.scatter(
@@ -463,18 +463,18 @@ def plot_bubble_chart(data, x_col, y_col, size_col, colour_col, palette, title, 
         alpha=0.6,
         c=data[colour_col],
         cmap=cmap_choice,          
-        edgecolors=line_color,
+        edgecolors=line_colour,
         linewidths=0.5
     )
 
     # Title and Labels styling
-    ax.set_title(title, fontsize=14, fontweight='bold', pad=15, color=text_color)
-    ax.set_xlabel(x_label, fontsize=11, labelpad=10, color=text_color)
-    ax.set_ylabel(y_label, fontsize=11, labelpad=10, color=text_color)
+    ax.set_title(title, fontsize=14, fontweight='bold', pad=15, color=text_colour)
+    ax.set_xlabel(x_label, fontsize=11, labelpad=10, color=text_colour)
+    ax.set_ylabel(y_label, fontsize=11, labelpad=10, color=text_colour)
 
     # Tick formatting
-    ax.tick_params(axis='x', colors=text_color, labelsize=10, rotation=label_rotation)
-    ax.tick_params(axis='y', colors=text_color, labelsize=10)
+    ax.tick_params(axis='x', colors=text_colour, labelsize=10, rotation=label_rotation)
+    ax.tick_params(axis='y', colors=text_colour, labelsize=10)
 
     # Add padding to y-axis limits if the categorical variable has 3 or fewer unique values to prevent overlap of bubbles with axis labels
     if data[y_col].nunique() <= 3:
@@ -482,21 +482,21 @@ def plot_bubble_chart(data, x_col, y_col, size_col, colour_col, palette, title, 
 
     # Spine styling
     for spine in ax.spines.values():
-        spine.set_color(line_color)
+        spine.set_color(line_colour)
         spine.set_alpha(0.3)
 
     # Gridlines behind bubbles
-    ax.grid(True, color=line_color, alpha=0.15, linestyle='--')
+    ax.grid(True, color=line_colour, alpha=0.15, linestyle='--')
     ax.set_axisbelow(True)
 
     # Colorbar styling with matching text colors
     cbar = plt.colorbar(scatter, ax=ax)
-    cbar.set_label(cbar_label, color=text_color, labelpad=10)
-    cbar.ax.yaxis.set_tick_params(color=text_color)
-    plt.setp(cbar.ax.get_yticklabels(), color=text_color)
+    cbar.set_label(cbar_label, color=text_colour, labelpad=10)
+    cbar.ax.yaxis.set_tick_params(color=text_colour)
+    plt.setp(cbar.ax.get_yticklabels(), color=text_colour)
 
     if file_name:
-        plt.savefig(file_name, bbox_inches='tight', facecolor=bg_color)
+        plt.savefig(file_name, bbox_inches='tight', facecolor=bg_colour)
 
     plt.tight_layout()
     plt.show()
@@ -624,8 +624,7 @@ def line_graph_multi(data, palette, x_label, y_label, title, **kwargs):
 
 def scatter_graph(x, y, palette, x_label, y_label, title, **kwargs):
   """Creates a scatter plot matching the project's custom visual style,
-
-  supporting discrete multi-class color mapping from the foreground color pool.
+  supporting discrete multi-class colour mapping from the categorical colour pool.
   """
   if len(x) == 0 or len(y) == 0:
     print_output(
@@ -643,7 +642,8 @@ def scatter_graph(x, y, palette, x_label, y_label, title, **kwargs):
   colour_index = kwargs.get("colour_index", 0)
   label_rotation = kwargs.get("label_rotation", 0)
   file_name = kwargs.get("file_name", None)
-  c = kwargs.get("c", None)  # Optional array for cluster/category ids
+  c = kwargs.get("c", None)  # Optional sequence of cluster IDs or category labels
+  legend_title = kwargs.get("legend_title", "Clusters")
 
   # Create figure with the palette background
   fig, ax = plt.subplots(
@@ -658,31 +658,35 @@ def scatter_graph(x, y, palette, x_label, y_label, title, **kwargs):
   if c is not None:
     import numpy as np
 
-    c_arr = np.array(c)
-    unique_clusters = np.unique(c_arr)
+    x_arr = np.asarray(x)
+    y_arr = np.asarray(y)
+    c_arr = np.asarray(c, dtype=object)
+    unique_categories = np.unique(c_arr)
 
-    # Plot each cluster separately so we can assign distinct, high-contrast palette colors & legend labels
-    for i, cluster_id in enumerate(unique_clusters):
-      mask = c_arr == cluster_id
-      cluster_color = colour_pool[i % len(colour_pool)]
+    # Plot each category separately so we can assign distinct palette colors & legend labels
+    for i, cat_val in enumerate(unique_categories):
+      mask = c_arr == cat_val
+      cat_color = colour_pool[i % len(colour_pool)]
       ax.scatter(
-          np.array(x)[mask],
-          np.array(y)[mask],
-          color=cluster_color,
+          x_arr[mask],
+          y_arr[mask],
+          color=cat_color,
           s=s,
           alpha=alpha,
           edgecolors="none",
-          label=f"Cluster {int(cluster_id)}",
-          zorder=zorder
+          label=str(cat_val),
+          zorder=zorder,
       )
 
-    # Style the legend for discrete clusters
-    legend = ax.legend(frameon=True, title="Clusters")
+    # Style the legend for discrete categories
+    legend = ax.legend(frameon=True, title=legend_title)
     legend.get_frame().set_facecolor(palette["figure"]["bgcolour"])
     legend.get_frame().set_edgecolor(palette["figure"]["lines"])
 
     # Make legend markers full opacity even when scatter points use low alpha
-    handles = getattr(legend, "legend_handles", None) or getattr(legend, "legendHandles", [])
+    handles = getattr(legend, "legend_handles", None) or getattr(
+        legend, "legendHandles", []
+    )
     for handle in handles:
       handle.set_alpha(1.0)
 

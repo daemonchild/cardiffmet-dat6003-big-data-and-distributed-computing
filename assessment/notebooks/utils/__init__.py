@@ -4,7 +4,7 @@
 #
 
 #
-# This module serves as a central point for importing utility functions from various submodules.
+# This file serves as a central point for importing utility functions from various submodules.
 #
 
 from .display import print_output, list_colours, string_padding
