@@ -2,6 +2,7 @@
 
 | Date | Commit Message | Size |
 | :--- | :--- | ---: |
+| 2026-12-10 | PDF of Writ 1 | -182 lines (+3/-185), 5 bin |
 | 2026-12-10 | Replotted scatter graph and maps for screenshots. | +9170 lines (+131248/-122078), 43 bin |
 | 2026-12-10 | Writ 1 document completed except needs new version of maps with proper legends adding. | +18276 lines (+18276/-0), 1 bin |
 | 2026-12-10 | Updated readme, and git log. | +15 lines (+19/-4) |
